@@ -251,3 +251,9 @@ a, button { -webkit-tap-highlight-color: transparent; }
 [data-theme="lake"] { --color-bg: #eef3f3; --color-surface: #f8fbfb; --color-surface-2: #dbe7e8; --color-border: #c9d9db; --color-primary: #17454f; --color-primary-hover: #0f333b; --color-accent: #1f5f6b; --color-accent-hover: #184c56; }
 [data-theme="indigo"] { --color-bg: #f0f1f5; --color-surface: #f9f9fc; --color-surface-2: #e1e3ec; --color-border: #cfd2de; --color-primary: #232a4d; --color-primary-hover: #171c36; --color-accent: #3a3f86; --color-accent-hover: #2d316b; }
 [data-theme="studio"] { --color-bg: #f3f2f0; --color-surface: #fbfaf9; --color-surface-2: #e6e4e0; --color-border: #d8d5cf; --color-primary: #1a1a1a; --color-primary-hover: #000000; --color-accent: #6b4a1e; --color-accent-hover: #533916; }
+
+/* Google Website Translator: keep its toolbar and tooltips out of sight; our switcher is the UI. */
+body > .skiptranslate, .goog-te-banner-frame, .VIpgJd-ZVi9od-ORHb-OEVmcd, .VIpgJd-ZVi9od-aZ2wEe-wOHMyf { display: none !important; }
+body { top: 0 !important; }
+.goog-tooltip, .goog-tooltip:hover, .VIpgJd-yAWNEb-L7lbkb { display: none !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }

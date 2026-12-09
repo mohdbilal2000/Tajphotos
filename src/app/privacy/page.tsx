@@ -18,6 +18,8 @@ export default function PrivacyPage() {
           <p>When you use our plan-my-trip form, we collect your name, contact details, travel dates, and anything else you choose to share, in order to reply with an itinerary and price. We use Google Analytics and Microsoft Clarity to understand how visitors use this site, and Vercel Analytics for performance monitoring.</p>
           <h2>How we use it</h2>
           <p>We use your enquiry details only to plan and deliver your trip, and to follow up about it. We do not sell your data. We may email you occasional trip-planning tips if you agree to it; you can unsubscribe at any time.</p>
+          <h2>Translation</h2>
+          <p>If you choose a language other than English, your browser loads Google&apos;s Website Translator (translate.google.com) and a language cookie is stored so the choice persists. Nothing is loaded from Google unless you pick a language. Translations are machine-generated.</p>
           <h2>Cookies</h2>
           <p>We use essential cookies to remember your currency preference, and analytics cookies (which you can decline in the consent banner) to understand site usage.</p>
           <h2>Your rights</h2>

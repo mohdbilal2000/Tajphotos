@@ -17,7 +17,7 @@ const travellers = [
 const levels = [
   { name: "Luxury", text: "Palace and five-star hotels, a private Innova or luxury coach, a Government-authorised photographer, every ticket arranged." },
   { name: "Classic", text: "Hand-picked four-star and heritage hotels, a private air-conditioned car with a professional driver, a licensed guide in each city." },
-  { name: "Backpacker", text: "Your own stay and transport, our people: an English-speaking licensed guide for a full day at ₹5,000, or ₹7,000 in another language." },
+  { name: "Backpacker", text: "Your own stay and transport, our people: an English-speaking licensed guide for a full day at ₹5,000, or from ₹6,000 for a French, Spanish or German guide." },
 ];
 
 export function TravelYourWay() {

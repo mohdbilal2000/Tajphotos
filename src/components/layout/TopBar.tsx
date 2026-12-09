@@ -1,6 +1,7 @@
 import { Mail, Headphones, Sparkles } from "lucide-react";
 import { site } from "@/config/site";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
+import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
 
 /**
  * Thin utility strip above the masthead: contact on the left, one
@@ -23,7 +24,7 @@ export function TopBar() {
         <p className="hidden items-center gap-2 font-semibold uppercase tracking-[0.18em] text-white/80 md:flex">
           <Sparkles className="size-3 text-highlight" aria-hidden /> Free itinerary &amp; quote · reply in about 15 minutes
         </p>
-        <p className="hidden font-semibold uppercase tracking-[0.2em] text-white/50 sm:block">Agra · Private travel</p>
+        <LanguageSwitcher className="font-semibold uppercase tracking-[0.12em] text-white/80" />
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ import { useCurrency } from "@/context/CurrencyContext";
 export function Price({ usd, className, showUsdReference = false }: { usd: number; className?: string; showUsdReference?: boolean }) {
   const { format, currency } = useCurrency();
   return (
-    <span className={className}>
+    <span className={className} translate="no">
       {format(usd)}
       {showUsdReference && currency !== "USD" && <span className="ml-1 text-xs font-normal text-muted">(≈ ${usd} USD)</span>}
     </span>

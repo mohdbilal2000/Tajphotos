@@ -28,7 +28,7 @@ const nav = [
       { label: "Cars & transfers", href: "/tours#transfer", blurb: "Private chauffeur-driven cars" },
     ],
   },
-  { label: "Stays", href: "/stays" },
+  { label: "Hotels", href: "/stays" },
   { label: "Services", href: "/services" },
   { label: "Destinations", href: "/destinations" },
   { label: "Guides", href: "/guides" },
@@ -39,7 +39,7 @@ const nav = [
 /** Letterspaced sans wordmark over a hairline, with the one fact that matters under it. */
 function Wordmark({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("group block leading-none", className)} aria-label={`${site.name} home`}>
+    <Link href="/" translate="no" className={cn("group block leading-none", className)} aria-label={`${site.name} home`}>
       <span className="block text-[0.95rem] font-semibold uppercase tracking-[0.34em] text-ink transition-colors group-hover:text-accent">
         Tajphotos
       </span>
