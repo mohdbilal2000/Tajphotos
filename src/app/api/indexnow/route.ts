@@ -11,8 +11,7 @@ import { absoluteUrl } from "@/lib/utils";
  * Requires INDEXNOW_KEY to be set and public/<INDEXNOW_KEY>.txt to exist (see scripts/write-indexnow-key.mjs).
  */
 export async function POST(req: NextRequest) {
-  const key = process.env.INDEXNOW_KEY;
-  if (!key) return NextResponse.json({ error: "INDEXNOW_KEY not configured" }, { status: 501 });
+  const key = site.indexNowKey;
 
   let urls: string[] | undefined;
   try {

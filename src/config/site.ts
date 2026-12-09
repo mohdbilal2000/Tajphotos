@@ -76,6 +76,8 @@ export const site = {
     // or TripAdvisor listing) — never mark up your own placeholder/testimonial numbers as schema.
     ratingVerified: false,
   },
+  /** IndexNow ownership key: public by design (the matching file lives at /<key>.txt). */
+  indexNowKey: env("INDEXNOW_KEY", "05a410760e86497a9fa453c71fa5d13b"),
   verification: {
     google: env("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION", ""),
     bing: env("NEXT_PUBLIC_BING_SITE_VERIFICATION", ""),

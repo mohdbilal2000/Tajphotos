@@ -46,3 +46,23 @@ export function tierQuantity(label: string): { min: number; max?: number } | und
   if (!m) return undefined;
   return { min: Number(m[1]), ...(m[2] ? { max: Number(m[2]) } : {}) };
 }
+
+/**
+ * The headline "starting from" price: the lowest per-person rate the tour publishes (its largest
+ * group tier, or priceFrom when it has none). Every tour is custom-quoted, so this is where a quote
+ * starts, never a fixed rate.
+ */
+export function startingPrice(tour: Tour): number {
+  return priceRange(tour).low;
+}
+
+/** What the starting price is based on, e.g. "groups of 6", read from the tier that sets it. */
+export function startingBasis(tour: Tour): string | undefined {
+  if (/per day/i.test(tour.priceNote)) return "per day";
+  const low = startingPrice(tour);
+  const tier = tour.priceTiers?.find((t) => t.usd === low);
+  return tier ? tier.label.replace(/^solo traveller$/i, "1 traveller").toLowerCase() : priceBasis(tour);
+}
+
+/** The one sentence every price surface shares, so the custom-quote message is identical everywhere. */
+export const CUSTOM_QUOTE_LINE = "Every tour is custom: the final price depends on your dates, group size and hotels, and is quoted on WhatsApp.";

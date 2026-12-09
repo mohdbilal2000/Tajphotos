@@ -3,7 +3,7 @@ import { site, sameAs } from "@/config/site";
 import { absoluteUrl } from "@/lib/utils";
 import type { FAQ, Tour, Destination, Guide, Review, TeamMember } from "@/content/types";
 import { entities, entitySameAs, entityForAttraction, destinationEntity, knowsAboutKeys } from "@/content/entities";
-import { cancellationWindowHours, priceRange, tierQuantity } from "@/lib/tour";
+import { cancellationWindowHours, startingPrice } from "@/lib/tour";
 
 /* ---------------------------------- Metadata --------------------------------- */
 
@@ -324,46 +324,24 @@ export function stripInline(text: string) {
 }
 
 /**
- * One Offer per group-size tier (each a per-person UnitPriceSpecification), wrapped in an
- * AggregateOffer so search and AI engines see the real low/high range rather than only the
- * best-case two-traveller price. Cancellation terms ride along as a machine-readable property.
+ * A single starting-price AggregateOffer. Tours are custom-quoted, so the markup states the lowest
+ * per-person rate and nothing fixed above it; the custom-quote and cancellation terms ride along as
+ * plain description text for search and AI engines.
  */
 function tourOffers(tour: Tour, url: string) {
-  const { low, high } = priceRange(tour);
+  const low = startingPrice(tour);
   const hours = cancellationWindowHours(tour);
-  const base = {
+  return {
+    "@type": "AggregateOffer",
+    lowPrice: low,
+    offerCount: 1,
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     priceValidUntil: priceValidUntil(),
     validFrom: tour.datePublished,
     url,
     seller: { "@id": ORG_ID },
-  };
-  const tiers = tour.priceTiers ?? [{ label: tour.priceNote, usd: tour.priceFrom.usd }];
-  return {
-    "@type": "AggregateOffer",
-    lowPrice: low,
-    highPrice: high,
-    offerCount: tiers.length,
-    ...base,
-    ...(hours ? { description: tour.cancellation } : {}),
-    offers: tiers.map((t) => {
-      const q = tierQuantity(t.label);
-      return {
-        "@type": "Offer",
-        name: t.label,
-        ...(t.note ? { description: t.note } : {}),
-        price: t.usd,
-        ...base,
-        priceSpecification: {
-          "@type": "UnitPriceSpecification",
-          price: t.usd,
-          priceCurrency: "USD",
-          unitText: /per day/i.test(tour.priceNote) ? "per vehicle per day" : "per person",
-          ...(q && !/per day/i.test(tour.priceNote) ? { eligibleQuantity: { "@type": "QuantitativeValue", minValue: q.min, ...(q.max ? { maxValue: q.max } : { maxValue: q.min }), unitText: "travellers" } } : {}),
-        },
-      };
-    }),
+    description: `Starting price per ${/per day/i.test(tour.priceNote) ? "day" : "person"}. Every tour is custom-quoted for dates, group size and hotels.${hours ? ` ${tour.cancellation}.` : ""}`,
   };
 }
 

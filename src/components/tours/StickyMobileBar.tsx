@@ -1,5 +1,6 @@
 "use client";
 import { MessageCircle } from "lucide-react";
+import { startingPrice } from "@/lib/tour";
 import type { Tour } from "@/content/types";
 import { Price } from "@/components/ui/Price";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -13,8 +14,8 @@ export function StickyMobileBar({ tour }: { tour: Tour }) {
     <div id="sticky-mobile-bar" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-white/95 px-4 pb-[calc(env(safe-area-inset-bottom)+0.75rem)] pt-3 shadow-lift backdrop-blur lg:hidden">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <p className="text-[0.65rem] uppercase tracking-wide text-muted">From</p>
-          <p className="text-lg font-semibold text-accent"><Price usd={tour.priceFrom.usd} /></p>
+          <p className="text-[0.65rem] uppercase tracking-wide text-muted">Starting from</p>
+          <p className="text-lg font-semibold text-accent"><Price usd={startingPrice(tour)} /></p>
         </div>
         <WhatsAppLink message={message} event="whatsapp_click_sticky_bar" className="btn-whatsapp flex-1 justify-center">
           <MessageCircle className="size-4" aria-hidden /> Check availability

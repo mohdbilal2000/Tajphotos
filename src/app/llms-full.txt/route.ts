@@ -2,6 +2,7 @@ import { site } from "@/config/site";
 import { tours, destinations, guides, team, getTeamMember } from "@/content";
 import { absoluteUrl } from "@/lib/utils";
 import { stripInline } from "@/lib/seo";
+import { startingPrice } from "@/lib/tour";
 import type { Block, FAQ } from "@/content/types";
 
 function blocksToText(blocks: Block[]): string {
@@ -36,7 +37,7 @@ export function GET() {
   ];
   out.push(`---`, `# About ${site.legalName}`, `URL: ${absoluteUrl("/about")}`, `Based in: ${site.address.addressLocality}, ${site.address.addressRegion}, India · Contact: ${site.contact.email}`, "", "## Team", ...team.map((m) => `- ${m.name}, ${m.role} (${m.years > 0 ? `${m.years} yrs; ` : ""}${m.languages.join(", ")}): ${stripInline(m.bio)}`), "");
   for (const t of tours) {
-    out.push(`---`, `# ${t.title}`, `URL: ${absoluteUrl(`/tours/${t.slug}`)}`, `Duration: ${t.durationLabel} · Starts: ${t.startCity} · Ends: ${t.endCity}`, `Price: from USD ${t.priceFrom.usd} ${t.priceNote}`, "", t.summary, "", "## Highlights", ...t.highlights.map((h) => `- ${h}`), "", blocksToText(t.description), "", "## Itinerary", ...t.itinerary.map((d) => `Day ${d.day}: ${d.title} — ${stripInline(d.summary)}\n${d.details.map((x) => `  - ${stripInline(x)}`).join("\n")}`), "", "## Inclusions", ...t.inclusions.map((x) => `- ${x}`), "## Exclusions", ...t.exclusions.map((x) => `- ${x}`), "", "## FAQ", faqsToText(t.faqs), "");
+    out.push(`---`, `# ${t.title}`, `URL: ${absoluteUrl(`/tours/${t.slug}`)}`, `Duration: ${t.durationLabel} · Starts: ${t.startCity} · Ends: ${t.endCity}`, `Price: starting from USD ${startingPrice(t)} (${/per day/i.test(t.priceNote) ? "per day" : "per person"}); every tour is custom-quoted for dates, group size and hotels`, "", t.summary, "", "## Highlights", ...t.highlights.map((h) => `- ${h}`), "", blocksToText(t.description), "", "## Itinerary", ...t.itinerary.map((d) => `Day ${d.day}: ${d.title} — ${stripInline(d.summary)}\n${d.details.map((x) => `  - ${stripInline(x)}`).join("\n")}`), "", "## Inclusions", ...t.inclusions.map((x) => `- ${x}`), "## Exclusions", ...t.exclusions.map((x) => `- ${x}`), "", "## FAQ", faqsToText(t.faqs), "");
   }
   for (const d of destinations) {
     out.push(`---`, `# ${d.title}`, `URL: ${absoluteUrl(`/destinations/${d.slug}`)}`, "", d.summary, "", ...d.quickFacts.map((q) => `${q.label}: ${stripInline(q.value)}`), "", blocksToText(d.intro), "", "## Top attractions", ...d.attractions.map((a) => `- ${a.name}: ${stripInline(a.summary)}${a.timings ? ` Timings: ${a.timings}.` : ""}${a.tickets ? ` Tickets: ${a.tickets}.` : ""}`), "", "## Best time to visit", blocksToText(d.bestTime), "", "## Getting there", blocksToText(d.gettingThere), "", "## FAQ", faqsToText(d.faqs), "");

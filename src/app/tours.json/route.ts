@@ -2,6 +2,7 @@ import { tours } from "@/content";
 import { site, whatsappLink } from "@/config/site";
 import { absoluteUrl } from "@/lib/utils";
 import { priceValidUntil } from "@/lib/seo";
+import { startingPrice, startingBasis } from "@/lib/tour";
 import { getImage } from "@/content/images";
 
 /**
@@ -34,9 +35,9 @@ export function GET() {
       startCity: t.startCity,
       endCity: t.endCity,
       destinations: t.destinations,
-      priceFromUsd: t.priceFrom.usd,
-      priceNote: t.priceNote,
-      priceTiers: t.priceTiers ?? null,
+      startingPriceUsd: startingPrice(t),
+      priceBasis: startingBasis(t) ?? null,
+      pricing: "Starting price per person (or per day for car hire). Every tour is custom: the final price depends on dates, group size and hotels and is quoted on WhatsApp.",
       image: absoluteUrl(getImage(t.heroImage).src.src),
       enquiryAction: {
         description: "Prices vary by group size, season and hotel category and are confirmed by a person, not booked instantly — message us to get an exact quote.",

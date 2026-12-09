@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
   title: "Golden Triangle, Taj Mahal & Rajasthan Tours",
-  description: "Private, guided tours of Agra, Delhi, Jaipur and Udaipur, from same-day Taj Mahal trips to multi-day Golden Triangle and Rajasthan itineraries. Priced honestly, per person.",
+  description: "Private, guided tours of Agra, Delhi, Jaipur and Udaipur, from same-day Taj Mahal trips to multi-day Golden Triangle and Rajasthan itineraries. Starting-from prices; every tour is custom-quoted.",
   path: "/tours",
 });
 
@@ -37,7 +37,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
         crumbs={[{ name: "Tours", path: "/tours" }]}
         eyebrow="The journeys"
         title="Every way we do this"
-        text={`${tours.length} private, guided tours across Agra, Delhi, Jaipur and Rajasthan — each one priced per person with the drives, closures and monument tickets written in.`}
+        text={`${tours.length} private, guided tours across Agra, Delhi, Jaipur and Rajasthan — every one custom-built around your dates and group, with the drives, closures and monument tickets written in. Prices shown are where a quote starts.`}
       >
         <form action="/tours" className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-border bg-bg pl-4 text-ink py-1.5 pr-1.5 focus-within:border-ink/40">
           <Search className="size-4 shrink-0 text-muted" aria-hidden />

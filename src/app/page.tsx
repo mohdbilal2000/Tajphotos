@@ -29,6 +29,7 @@ import { FaqList } from "@/components/content/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, faqJsonLd, graph, webPageJsonLd } from "@/lib/seo";
 import { withoutBlur } from "@/lib/utils";
+import { startingPrice } from "@/lib/tour";
 
 const homeTitle = `Private Taj Mahal & Golden Triangle Tours | ${site.name}`;
 
@@ -170,7 +171,7 @@ export default function Home() {
     ].filter(Boolean) as string[];
     const img = getImage(t.heroImage);
     return {
-      slug: t.slug, name: t.shortTitle ?? t.title, tagline: t.tagline, usd: t.priceFrom.usd, durationLabel: t.durationLabel,
+      slug: t.slug, name: t.shortTitle ?? t.title, tagline: t.tagline, usd: startingPrice(t), durationLabel: t.durationLabel,
       // a few tours store minutes in durationDays (e.g. a 30-minute photoshoot); anything implausible counts as a day trip
       days: t.durationDays > 21 ? 1 : t.durationDays,
       interests, image: withoutBlur(img.src), alt: img.alt, udaipur: t.destinations.includes("udaipur"),
@@ -323,7 +324,7 @@ export default function Home() {
         <SectionHeader
           eyebrow="The journeys"
           title="Pick a trip, see the real price"
-          text="Every one is private, guided and priced per person with the drives and monument tickets written into the plan — no per-pax surprise halfway down the page."
+          text="Every one is private, guided and custom-quoted, with the drives and monument tickets written into the plan. The price shown is where your quote starts."
           aside={<Link href="/tours" className="arrow-link">All {tours.length} tours <ArrowRight className="size-4" aria-hidden /></Link>}
         />
         <div className="mt-12">

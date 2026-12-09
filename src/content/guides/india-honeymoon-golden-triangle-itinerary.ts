@@ -14,7 +14,7 @@ const guide: Guide = {
     "Sleep in Agra the night before your Taj Mahal visit — sunrise entry is the only way to see it at its quietest, and it is impossible on a same-day drive from Delhi.",
     "Fly from Jaipur to Udaipur: about an hour in the air replaces a 6–7 hour drive and buys you a full extra afternoon on Lake Pichola.",
     "Plan the week so your Agra day is not a Friday, when the Taj Mahal is closed to visitors.",
-    "The private 7-day tour this itinerary follows is published from $780 per person for two travellers sharing.",
+    "The private 7-day tour this itinerary follows starts from $590 per person and is custom-quoted for a couple.",
   ],
   body: [
     { type: "p", text: "The ideal India honeymoon itinerary spends 7 days on the Golden Triangle with Udaipur: two nights in Delhi, sunrise at the Taj Mahal from Agra, two nights in Jaipur, then a short flight to Udaipur for two nights on Lake Pichola. October to March gives the most reliable weather." },
@@ -30,7 +30,7 @@ const guide: Guide = {
       ["6", "Udaipur", "City Palace, Jagdish Temple, then a sunset boat ride on Lake Pichola past Jag Mandir"],
       ["7", "Udaipur", "Slow morning, fly out via Delhi or Mumbai"],
     ] },
-    { type: "p", text: "This is the same shape as our [7-day Golden Triangle tour with Udaipur](/tours/golden-triangle-tour-7-days-with-udaipur), which runs it as a private tour — car and driver for the road legs, the Jaipur–Udaipur flight, and local guides in each city — published from $780 per person for two travellers sharing." },
+    { type: "p", text: "This is the same shape as our [7-day Golden Triangle tour with Udaipur](/tours/golden-triangle-tour-7-days-with-udaipur), which runs it as a private tour — car and driver for the road legs, the Jaipur–Udaipur flight, and local guides in each city — starting from $590 per person, custom-quoted for a couple." },
     { type: "h2", text: "How do you make the Taj Mahal morning special?" },
     { type: "p", text: "Sleep in Agra the night before. Gates open 30 minutes before sunrise, and the first hour — soft pink light, thin crowds, the dome mirrored in the reflecting pool — is the honeymoon photograph everyone wants. A Government-authorised photographer can shoot the visit handheld and deliver edited photos within days; sessions are published from $49. If there is a question still to be asked, read our [Taj Mahal proposal guide](/guides/taj-mahal-proposal-guide) first, and for poses and outfits see the [couple photoshoot guide](/guides/taj-mahal-couple-photoshoot-guide)." },
     { type: "callout", variant: "warning", title: "Check the Friday rule before booking flights", text: "The Taj Mahal is closed to visitors every Friday. Anchor the week so day 3 is not a Friday — shift the whole itinerary by a day rather than lose the sunrise visit." },
@@ -39,7 +39,7 @@ const guide: Guide = {
     { type: "h2", text: "When should a honeymoon do this route?" },
     { type: "p", text: "October to March is the season this itinerary is built for: dry, clear days of roughly 8–33°C, mildest from November to February, with Udaipur's lakes full after the monsoon. December and January bring morning fog to Agra, so keep the sunrise plan flexible in those months. April to June is very hot and July to September humid and wet — doable, but a compromise. The month-by-month detail is in our [best time for an India honeymoon](/guides/best-time-for-honeymoon-in-india) guide." },
     { type: "h2", text: "What does a 7-day honeymoon cost?" },
-    { type: "p", text: "The published private tour price is from $780 per person for two sharing, covering hotels with breakfast, the car and driver, the Jaipur–Udaipur flight leg, and local guides. On top of that, budget the $25 e-Visa each, monument tickets (the Taj Mahal is ₹1,300, about $16, for foreign nationals), meals beyond breakfast, and tips. International flights are the biggest variable — our [India trip cost from the USA](/guides/india-trip-cost-from-usa) guide builds full example budgets, and [where to stay in Agra](/guides/where-to-stay-in-agra) covers the room-with-a-Taj-view question." },
+    { type: "p", text: "The private tour starts from $590 per person and is custom-quoted for a couple, covering hotels with breakfast, the car and driver, the Jaipur–Udaipur flight leg, and local guides. On top of that, budget the $25 e-Visa each, monument tickets (the Taj Mahal is ₹1,300, about $16, for foreign nationals), meals beyond breakfast, and tips. International flights are the biggest variable — our [India trip cost from the USA](/guides/india-trip-cost-from-usa) guide builds full example budgets, and [where to stay in Agra](/guides/where-to-stay-in-agra) covers the room-with-a-Taj-view question." },
     { type: "cta", title: "Make the honeymoon effortless", text: "One WhatsApp message, and the 7-day route — hotels, car, flight leg, guides and a sunrise photographer — is confirmed piece by piece before you pay.", tour: "golden-triangle-tour-7-days-with-udaipur", label: "See the 7-day tour with Udaipur" },
   ],
   faqs: [

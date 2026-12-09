@@ -6,6 +6,7 @@ import { CurrencySwitcher } from "@/components/ui/CurrencySwitcher";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/config/site";
+import { startingPrice, startingBasis, CUSTOM_QUOTE_LINE } from "@/lib/tour";
 
 export function BookingCard({ tour }: { tour: Tour }) {
   const message = `Hi ${site.name}! I'd like to check availability for "${tour.title}". My dates: ___. Number of travellers: ___.`;
@@ -13,9 +14,10 @@ export function BookingCard({ tour }: { tour: Tour }) {
     <div className="rounded-3xl border border-border bg-white p-6 shadow-lift">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-xs uppercase tracking-wide text-muted">From</p>
-          <p className="font-display text-3xl font-semibold text-accent"><Price usd={tour.priceFrom.usd} showUsdReference /></p>
-          <p className="text-xs text-muted">{tour.priceNote}</p>
+          <p className="text-xs uppercase tracking-wide text-muted">Starting from</p>
+          <p className="font-display text-3xl font-semibold text-accent"><Price usd={startingPrice(tour)} showUsdReference /></p>
+          <p className="text-xs text-muted">{/per day/i.test(tour.priceNote) ? "per day" : "per person"}{startingBasis(tour) && startingBasis(tour) !== "per day" ? `, ${startingBasis(tour)}` : ""}</p>
+          <p className="mt-2 max-w-[16rem] text-xs text-ink/70">{CUSTOM_QUOTE_LINE}</p>
         </div>
         <CurrencySwitcher />
       </div>
@@ -30,7 +32,7 @@ export function BookingCard({ tour }: { tour: Tour }) {
         <WhatsAppLink message={message} event="whatsapp_click_booking_card" className="btn-whatsapp w-full">
           <MessageCircle className="size-4" aria-hidden /> Check availability on WhatsApp
         </WhatsAppLink>
-        <ButtonLink href="/plan-my-trip" variant="secondary" className="w-full">Request a custom quote</ButtonLink>
+        <ButtonLink href="/plan-my-trip" variant="secondary" className="w-full">Get my custom quote</ButtonLink>
       </div>
       {tour.rating && (
         <p className="mt-4 text-center text-xs text-muted">★ {tour.rating.value.toFixed(1)} from {tour.rating.count} travellers</p>

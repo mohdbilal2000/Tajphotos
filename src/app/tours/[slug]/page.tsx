@@ -10,7 +10,8 @@ import { ChipRow } from "@/components/tours/ChipRow";
 import { ItineraryTimeline } from "@/components/tours/ItineraryTimeline";
 import { RouteMap } from "@/components/tours/RouteMap";
 import { IncludedExcluded } from "@/components/tours/IncludedExcluded";
-import { PriceTable } from "@/components/tours/PriceTable";
+import { Price } from "@/components/ui/Price";
+import { startingPrice, startingBasis, CUSTOM_QUOTE_LINE } from "@/lib/tour";
 import { BookingCard } from "@/components/tours/BookingCard";
 import { StickyMobileBar } from "@/components/tours/StickyMobileBar";
 import { RichText, FaqList } from "@/components/content/RichText";
@@ -112,13 +113,14 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
             <IncludedExcluded inclusions={tour.inclusions} exclusions={tour.exclusions} className="mt-6" />
           </div>
 
-          {tour.priceTiers && (
-            <div>
-              <h2 className="text-2xl font-semibold sm:text-3xl">Pricing by group size</h2>
-              <p className="mt-2 text-sm text-muted">{tour.priceNote}</p>
-              <PriceTable tiers={tour.priceTiers} className="mt-6" />
-            </div>
-          )}
+          <div>
+            <h2 className="text-2xl font-semibold sm:text-3xl">Custom pricing</h2>
+            <p className="mt-2 text-sm text-muted">
+              Starting from <strong className="text-ink"><Price usd={startingPrice(tour)} /></strong>{" "}
+              {/per day/i.test(tour.priceNote) ? "per day" : "per person"}
+              {startingBasis(tour) && startingBasis(tour) !== "per day" ? `, for ${startingBasis(tour)}` : ""}. {CUSTOM_QUOTE_LINE}
+            </p>
+          </div>
 
           {tourReviews.length > 0 && (
             <div>
