@@ -13,7 +13,7 @@ const YEAR = new Date().getFullYear();
 
 export const metadata: Metadata = buildMetadata({
   title: `Taj Mahal Sunrise Time ${YEAR}: Gates & Golden Hour`,
-  description: `Exact sunrise, gate-opening and golden-hour times at the Taj Mahal for every month of ${YEAR}, computed for the monument's coordinates. Gates open 30 minutes before sunrise.`,
+  description: `Taj Mahal sunrise, gate-opening and golden-hour times for every month of ${YEAR}, computed for the monument. Gates open 30 minutes before sunrise.`,
   path: "/tools/taj-mahal-sunrise-time",
 });
 

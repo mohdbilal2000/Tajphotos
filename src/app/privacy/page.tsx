@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { site } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildMetadata({ title: "Privacy Policy", description: `How ${site.name} collects, uses and protects your data.`, path: "/privacy" });
+export const metadata: Metadata = buildMetadata({ title: "Privacy Policy", description: `How ${site.name} collects, uses and protects your personal data, including cookies, analytics, enquiries and the optional Google translation feature.`, path: "/privacy" });
 
 export default function PrivacyPage() {
   return (

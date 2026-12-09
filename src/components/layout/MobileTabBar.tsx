@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Map, BookOpen, Wrench, MessageCircle } from "lucide-react";
+import { Home, Map, BookOpen, Compass, MessageCircle } from "lucide-react";
 import { whatsappLink, defaultWhatsappMessage } from "@/config/site";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -11,7 +11,7 @@ const tabs = [
   { href: "/", label: "Home", icon: Home, exact: true },
   { href: "/tours", label: "Journeys", icon: Map, exact: false },
   null, // centre slot: WhatsApp
-  { href: "/tools", label: "Tools", icon: Wrench, exact: false },
+  { href: "/discover", label: "Discover", icon: Compass, exact: false },
   { href: "/guides", label: "Guides", icon: BookOpen, exact: false },
 ] as const;
 

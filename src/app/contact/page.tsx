@@ -9,7 +9,7 @@ import { site, defaultWhatsappMessage } from "@/config/site";
 import { buildMetadata, graph, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
-export const metadata: Metadata = buildMetadata({ title: "Contact Us", description: `Reach ${site.name} by WhatsApp, phone or email — or use our trip-planning form.`, path: "/contact" });
+export const metadata: Metadata = buildMetadata({ title: "Contact Our Agra Team: WhatsApp, Phone, Email", description: `Reach the ${site.name} team in Agra by WhatsApp, phone or email, or send your dates through our trip-planning form. We reply in about 15 minutes.`, path: "/contact" });
 
 export default function ContactPage() {
   return (

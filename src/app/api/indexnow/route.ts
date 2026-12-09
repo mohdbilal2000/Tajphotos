@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
 
   if (!urls?.length) {
     const r = allRoutes();
-    urls = [...r.staticPages, ...r.tourPaths, ...r.destinationPaths, ...r.guidePaths].map((p) => absoluteUrl(p));
+    urls = [...r.staticPages, ...r.tourPaths, ...r.destinationPaths, ...r.guidePaths, ...r.marketPaths].map((p) => absoluteUrl(p));
   }
 
   const host = new URL(site.url).hostname;

@@ -1,6 +1,7 @@
 import { tours } from "@/content/tours";
 import { destinations } from "@/content/destinations";
 import { guides } from "@/content/guides";
+import { markets } from "@/content/markets";
 import type { Tour, Destination, Guide, TourCategory } from "@/content/types";
 
 export { tours, destinations, guides };
@@ -40,11 +41,12 @@ export const latestContentDate = () =>
 
 /** Static list of all crawlable routes (used by sitemap + llms.txt). */
 export function allRoutes() {
-  const staticPages = ["/", "/tours", "/stays", "/services", "/destinations", "/guides", "/tools", "/tools/taj-mahal-sunrise-time", "/tools/taj-mahal-full-moon-calendar", "/plan-my-trip", "/about", "/contact", "/reviews", "/faq", "/credits", "/privacy", "/terms"];
+  const staticPages = ["/", "/tours", "/stays", "/services", "/destinations", "/guides", "/discover", "/for", "/tools", "/tools/taj-mahal-sunrise-time", "/tools/taj-mahal-full-moon-calendar", "/plan-my-trip", "/about", "/contact", "/reviews", "/faq", "/credits", "/privacy", "/terms"];
   return {
     staticPages,
     tourPaths: tours.map((t) => `/tours/${t.slug}`),
     destinationPaths: destinations.map((d) => `/destinations/${d.slug}`),
     guidePaths: guides.map((g) => `/guides/${g.slug}`),
+    marketPaths: markets.map((m) => `/for/${m.slug}`),
   };
 }

@@ -12,7 +12,7 @@ import { buildMetadata, graph, personJsonLd, webPageJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = buildMetadata({
   title: "About Us: Agra Guides & Photographers",
-  description: `${site.legalName} is a small, Agra-based team of licensed guides, drivers and photographers running private Golden Triangle and Taj Mahal tours, launched in ${site.foundingYear}.`,
+  description: `${site.name} is a new Agra travel company running private Golden Triangle and Taj Mahal tours with licensed guides, drivers and photographers.`,
   path: "/about",
 });
 

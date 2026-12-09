@@ -14,7 +14,7 @@ const YEARS = [YEAR, YEAR + 1];
 
 export const metadata: Metadata = buildMetadata({
   title: `Taj Mahal Full Moon Dates ${YEAR}–${YEAR + 1}`,
-  description: `Every Taj Mahal night-viewing window for ${YEAR} and ${YEAR + 1}: the full-moon night plus two nights either side, with Friday closures marked. Confirm final dates with the ASI.`,
+  description: `Every Taj Mahal night-viewing window in ${YEAR} and ${YEAR + 1}: the full-moon night plus two nights either side, Fridays marked closed. Confirm with the ASI.`,
   path: "/tools/taj-mahal-full-moon-calendar",
 });
 

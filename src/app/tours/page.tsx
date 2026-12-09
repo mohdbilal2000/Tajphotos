@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 
 export const metadata: Metadata = buildMetadata({
   title: "Golden Triangle, Taj Mahal & Rajasthan Tours",
-  description: "Private, guided tours of Agra, Delhi, Jaipur and Udaipur, from same-day Taj Mahal trips to multi-day Golden Triangle and Rajasthan itineraries. Starting-from prices; every tour is custom-quoted.",
+  description: "Private guided tours of Agra, Delhi, Jaipur and Udaipur, from same-day Taj Mahal trips to Golden Triangle itineraries. Custom-quoted, with starting-from prices.",
   path: "/tours",
 });
 

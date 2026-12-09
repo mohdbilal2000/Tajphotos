@@ -40,8 +40,7 @@ const faqs = [
 
 export const metadata: Metadata = buildMetadata({
   title: "Where You Stay: Palace, Heritage & Luxury Hotels We Book",
-  description:
-    "The palace, heritage and modern luxury hotels we book for private Golden Triangle and Rajasthan itineraries — Agra, Delhi, Jaipur, Udaipur, Jodhpur and Ranthambore. Rooms held and confirmed before you pay.",
+  description: "The palace, heritage and luxury hotels we book for private Golden Triangle trips in Agra, Delhi, Jaipur and Udaipur, and how to choose between them.",
   path: "/stays",
   keywords: ["luxury hotels Golden Triangle", "palace hotels Rajasthan", "Taj Mahal view hotel Agra", "heritage hotels India", "Taj Lake Palace", "Rambagh Palace", "Oberoi Amarvilas"],
 });

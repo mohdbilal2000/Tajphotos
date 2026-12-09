@@ -4,7 +4,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { site } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildMetadata({ title: "Terms & Cancellation Policy", description: `Booking terms, payment and cancellation policy for ${site.name}.`, path: "/terms" });
+export const metadata: Metadata = buildMetadata({ title: "Terms & Cancellation Policy", description: `Booking terms for ${site.name} tours: deposits, payment, cancellation, changes, and what happens if a service is unavailable on your dates.`, path: "/terms" });
 
 export default function TermsPage() {
   return (

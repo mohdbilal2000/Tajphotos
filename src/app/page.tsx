@@ -13,6 +13,7 @@ import { JourneyStory, type Chapter } from "@/components/sections/JourneyStory";
 import { TripFinder, type FinderTour } from "@/components/sections/TripFinder";
 import { SlideDeck } from "@/components/ui/SlideDeck";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { StoriesRow } from "@/components/sections/StoriesRow";
 import { TravelYourWay } from "@/components/sections/TravelYourWay";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { TourCardGrid } from "@/components/tours/TourCardGrid";
@@ -36,7 +37,7 @@ const homeTitle = `Private Taj Mahal & Golden Triangle Tours | ${site.name}`;
 
 export const metadata: Metadata = buildMetadata({
   title: homeTitle, // already branded; buildMetadata emits it without a second suffix
-  description: site.description,
+  description: "Private Taj Mahal and Golden Triangle tours from Agra, with Government-licensed guides, professional drivers and authorised photographers.",
   path: "/",
 });
 
@@ -193,6 +194,8 @@ export default function Home() {
         primaryHref="/tours"
         primaryLabel="See the journeys"
       />
+
+      <StoriesRow />
 
       {/* ------------------------------ Promises ----------------------------- */}
       <Section>

@@ -32,7 +32,7 @@ const nav = [
   { label: "Services", href: "/services" },
   { label: "Destinations", href: "/destinations" },
   { label: "Guides", href: "/guides" },
-  { label: "Tools", href: "/tools" },
+  { label: "Discover", href: "/discover" },
   { label: "About", href: "/about" },
 ] as const;
 

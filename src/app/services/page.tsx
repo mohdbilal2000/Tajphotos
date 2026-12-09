@@ -49,8 +49,7 @@ const faqs = [
 
 export const metadata: Metadata = buildMetadata({
   title: "Services & Availability: Cars, Guides, Access & Photography",
-  description:
-    "Every service we arrange for private India itineraries — chauffeur-driven cars, the Gatimaan Express, licensed guides by language, Taj Mahal sunrise and night-viewing access, photography, accessibility — with the real availability and notice we need.",
+  description: "Chauffeur-driven cars, licensed guides, Taj Mahal sunrise access and photographers: what we arrange for private India trips, and the notice we need.",
   path: "/services",
   keywords: ["private car and driver India", "Taj Mahal night viewing booking", "licensed guide Agra", "Gatimaan Express booking", "Taj Mahal sunrise tickets", "wheelchair access Taj Mahal"],
 });

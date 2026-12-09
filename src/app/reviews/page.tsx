@@ -9,7 +9,7 @@ import { buildMetadata } from "@/lib/seo";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Reviews",
+  title: "Traveller Reviews of TajPhotos Tours in India",
   description: site.stats.ratingVerified
     ? "Genuine traveller reviews from Google and TripAdvisor."
     : "TajPhotos is a new Agra tour company. Reviews from our first travellers will appear here, unedited.",
