@@ -14,6 +14,7 @@ import { TripFinder, type FinderTour } from "@/components/sections/TripFinder";
 import { SlideDeck } from "@/components/ui/SlideDeck";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { StoriesRow } from "@/components/sections/StoriesRow";
+import { ArrivalPlanner } from "@/components/sections/ArrivalPlanner";
 import { TravelYourWay } from "@/components/sections/TravelYourWay";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { TourCardGrid } from "@/components/tours/TourCardGrid";
@@ -196,6 +197,7 @@ export default function Home() {
       />
 
       <StoriesRow />
+      <ArrivalPlanner />
 
       {/* ------------------------------ Promises ----------------------------- */}
       <Section>
