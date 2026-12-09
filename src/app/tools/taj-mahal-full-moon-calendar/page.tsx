@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import Link from "next/link";
 import { Moon } from "lucide-react";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 
 export default function FullMoonPage() {
   return (
-    <>
+    <Theme name={"indigo"}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "Taj Mahal full-moon night-viewing calendar", applicationCategory: "TravelApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: 0, priceCurrency: "USD" }, url: absoluteUrl("/tools/taj-mahal-full-moon-calendar") }} />
       <PageHeader
         image="taj-mahal-moonlight-1"
@@ -74,6 +75,6 @@ export default function FullMoonPage() {
           <Link href={"/tools/taj-mahal-sunrise-time" as "/tools"} className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40">Sunrise time calculator</Link>
         </div>
       </Section>
-    </>
+    </Theme>
   );
 }

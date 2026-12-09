@@ -11,7 +11,7 @@ import { Price } from "@/components/ui/Price";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { site } from "@/config/site";
 import { cn, withoutBlur } from "@/lib/utils";
-import { cancellationShort, startingPrice, startingBasis } from "@/lib/tour";
+import { cancellationShort, startingPrice, startingBasis, isQuoteOnly } from "@/lib/tour";
 
 /**
  * Up to three benefits, each derived from the tour's own data — never a blanket claim stamped on
@@ -70,7 +70,7 @@ export function TourCard({ tour, className, preload, blur = true }: { tour: Tour
             <Sparkles className="size-3 text-accent" aria-hidden /> {tour.badges[0]}
           </span>
         )}
-        <ShortlistButton item={{ slug: tour.slug, name, usd: startingPrice(tour) }} className="absolute right-3 top-3" />
+        <ShortlistButton item={{ slug: tour.slug, name, usd: isQuoteOnly(tour) ? 0 : startingPrice(tour) }} className="absolute right-3 top-3" />
         <span aria-hidden className="absolute bottom-3 right-3 inline-flex translate-y-2 items-center gap-1.5 rounded-full bg-white/90 px-3.5 py-2 text-xs font-semibold text-ink opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
           View tour <ArrowUpRight className="size-3.5" />
         </span>
@@ -119,11 +119,21 @@ export function TourCard({ tour, className, preload, blur = true }: { tour: Tour
 
         <div className="mt-auto flex items-end justify-between gap-3 pt-5">
           <div>
+            {isQuoteOnly(tour) ? (
+              <>
+                <p className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted">Tailor-made</p>
+                <p className="mt-0.5 text-[1.375rem] font-bold leading-none text-ink">Custom quote</p>
+                <p className="mt-1 text-[0.6875rem] text-muted">Priced for your dates and group</p>
+              </>
+            ) : (
+              <>
             <p className="text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-muted">Starting from</p>
             <p className="mt-0.5 text-[1.375rem] font-bold leading-none text-ink">
               <Price usd={startingPrice(tour)} /> <span className="text-xs font-normal text-muted">{/per day/i.test(tour.priceNote) ? "/ day" : "/ person"}</span>
             </p>
             <p className="mt-1 text-[0.6875rem] text-muted">Custom-quoted{startingBasis(tour) && startingBasis(tour) !== "per day" ? ` · rate for ${startingBasis(tour)}` : ""}</p>
+              </>
+            )}
           </div>
           <div className="relative z-10 flex items-center gap-2">
             <WhatsAppLink

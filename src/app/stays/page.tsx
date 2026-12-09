@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -54,7 +55,7 @@ export default function StaysPage() {
     .filter((g) => g.list.length > 0);
 
   return (
-    <>
+    <Theme name={"palace"}>
       <JsonLd
         data={graph({
           "@type": "CollectionPage",
@@ -138,6 +139,6 @@ export default function StaysPage() {
           label="Plan my trip"
         />
       </Section>
-    </>
+    </Theme>
   );
 }

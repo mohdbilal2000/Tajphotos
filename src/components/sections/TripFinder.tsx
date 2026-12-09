@@ -115,7 +115,7 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
                   {t.partial && <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-white/45">Also fits your time</span>}
                   <span className="block font-display text-xl leading-tight">{t.name}</span>
                   <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-white/65">{t.tagline}</span>
-                  <span className="mt-2 block text-xs text-white/80">{t.durationLabel} · from <Price usd={t.usd} className="font-semibold text-white" /></span>
+                  <span className="mt-2 block text-xs text-white/80">{t.durationLabel} · {t.usd > 0 ? <>from <Price usd={t.usd} className="font-semibold text-white" /></> : "custom quote"}</span>
                 </span>
                 <ArrowRight className="mt-2 size-4 shrink-0 text-white/50 transition group-hover:translate-x-1 group-hover:text-highlight" aria-hidden />
               </Link>

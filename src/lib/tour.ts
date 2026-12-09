@@ -66,3 +66,6 @@ export function startingBasis(tour: Tour): string | undefined {
 
 /** The one sentence every price surface shares, so the custom-quote message is identical everywhere. */
 export const CUSTOM_QUOTE_LINE = "Every tour is custom: the final price depends on your dates, group size and hotels, and is quoted on WhatsApp.";
+
+/** True when the tour publishes no rate at all and is sold by quote only. */
+export const isQuoteOnly = (tour: Tour) => Boolean(tour.quoteOnly);

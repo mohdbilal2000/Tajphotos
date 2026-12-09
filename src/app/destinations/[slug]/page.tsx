@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import { notFound } from "next/navigation";
 import { destinations, getDestination, toursForDestination, relatedGuides as relatedGuidesFn, guides as allGuides } from "@/content";
 import { getImage } from "@/content/images";
@@ -38,7 +39,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
   const guides = explicitGuides.length ? explicitGuides : allGuides.filter((g) => g.relatedTours.some((s) => relatedTours.some((t) => t.slug === s))).slice(0, 3);
 
   return (
-    <>
+    <Theme name={({ jaipur: "rose", udaipur: "lake", delhi: "indigo" } as const)[d.slug as "jaipur" | "udaipur" | "delhi"] ?? "sandstone"}>
       <JsonLd data={graph(webPageJsonLd({ path: `/destinations/${d.slug}`, name: d.title, description: d.summary, dateModified: d.dateModified, mainEntityId: `${absoluteUrl(`/destinations/${d.slug}`)}#place` }), destinationJsonLd(d, heroImg.src.src), faqJsonLd(d.faqs))} />
 
       <Hero image={heroImg.src} alt={heroImg.alt} eyebrow={d.region} title={d.title} subtitle={d.tagline} primaryHref={`/tours#${d.slug}`} primaryLabel={`See ${d.name} tours`} />
@@ -114,6 +115,6 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       <Section tone="surface">
         <CtaCard title={`Plan your ${d.name} trip`} text="Tell us your dates and we'll build an itinerary around them." className="mx-auto" />
       </Section>
-    </>
+    </Theme>
   );
 }

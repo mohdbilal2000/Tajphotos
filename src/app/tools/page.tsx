@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import Link from "next/link";
 import { ArrowRight, Sunrise, Moon } from "lucide-react";
 import { Section } from "@/components/ui/Section";
@@ -28,7 +29,7 @@ const tools = [
 
 export default function ToolsPage() {
   return (
-    <>
+    <Theme name={"indigo"}>
       <PageHeader
         image="taj-mahal-mist-1"
         crumbs={[{ name: "Tools", path: "/tools" }]}
@@ -51,6 +52,6 @@ export default function ToolsPage() {
           Built and kept current by the TajPhotos team in Agra. Found them useful? They are free to link to from your own article or guide.
         </p>
       </Section>
-    </>
+    </Theme>
   );
 }

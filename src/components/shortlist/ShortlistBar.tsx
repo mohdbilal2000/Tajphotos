@@ -19,7 +19,7 @@ export function ShortlistBar() {
   const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
   const message = `Hi ${site.name}! I've shortlisted these — could you check availability for my dates?\n${items
-    .map((it, i) => `${i + 1}. ${it.name} (from $${it.usd})`)
+    .map((it, i) => `${i + 1}. ${it.name}${it.usd > 0 ? ` (from $${it.usd})` : ""}`)
     .join("\n")}`;
   return (
     <div className="shortlist-bar fixed left-4 z-40 w-[min(22rem,calc(100vw-6.5rem))] sm:left-6">
@@ -30,7 +30,7 @@ export function ShortlistBar() {
             {items.map((it) => (
               <li key={it.slug} className="flex items-center gap-3 px-4 py-3 text-sm">
                 <Link href={`/tours/${it.slug}` as "/tours"} className="min-w-0 flex-1 truncate font-medium text-ink hover:text-accent">{it.name}</Link>
-                <span className="shrink-0 text-xs text-muted">from <Price usd={it.usd} /></span>
+                <span className="shrink-0 text-xs text-muted">{it.usd > 0 ? <>from <Price usd={it.usd} /></> : "quote"}</span>
                 <button type="button" onClick={() => remove(it.slug)} aria-label={`Remove ${it.name}`} className="shrink-0 rounded-full p-1 text-muted hover:bg-bg hover:text-ink"><X className="size-4" aria-hidden /></button>
               </li>
             ))}

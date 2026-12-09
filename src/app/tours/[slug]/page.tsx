@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import { notFound } from "next/navigation";
 import { CalendarCheck, ShieldCheck } from "lucide-react";
 import { tours, getTour, destinations, relatedTours as relatedToursFn, relatedGuides as relatedGuidesFn, reviewsForTour, guides as allGuides } from "@/content";
@@ -11,7 +12,7 @@ import { ItineraryTimeline } from "@/components/tours/ItineraryTimeline";
 import { RouteMap } from "@/components/tours/RouteMap";
 import { IncludedExcluded } from "@/components/tours/IncludedExcluded";
 import { Price } from "@/components/ui/Price";
-import { startingPrice, startingBasis, CUSTOM_QUOTE_LINE } from "@/lib/tour";
+import { startingPrice, startingBasis, isQuoteOnly, CUSTOM_QUOTE_LINE } from "@/lib/tour";
 import { BookingCard } from "@/components/tours/BookingCard";
 import { StickyMobileBar } from "@/components/tours/StickyMobileBar";
 import { RichText, FaqList } from "@/components/content/RichText";
@@ -59,7 +60,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
   const tourReviews = reviewsForTour(tour.slug);
 
   return (
-    <>
+    <Theme name={tour.category === "photography" ? "studio" : tour.badges?.includes("Luxury") || tour.badges?.includes("Groups") ? "palace" : "sandstone"}>
       <JsonLd data={graph(webPageJsonLd({ path: `/tours/${tour.slug}`, name: tour.title, description: tour.summary, datePublished: tour.datePublished, dateModified: tour.dateModified, mainEntityId: `${absoluteUrl(`/tours/${tour.slug}`)}#trip` }), tourJsonLd(tour, { image: img.src.src, destinationNames: destNames, reviews: tourReviews }), faqJsonLd(tour.faqs))} />
 
       <div className="border-b border-border bg-surface pb-6 pt-5">
@@ -116,9 +117,15 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
           <div>
             <h2 className="text-2xl font-semibold sm:text-3xl">Custom pricing</h2>
             <p className="mt-2 text-sm text-muted">
+              {isQuoteOnly(tour) ? (
+                <>This experience is priced for your date, group size and add-ons. Send us the details on WhatsApp and we reply with one clear total before you pay anything.</>
+              ) : (
+                <>
               Starting from <strong className="text-ink"><Price usd={startingPrice(tour)} /></strong>{" "}
               {/per day/i.test(tour.priceNote) ? "per day" : "per person"}
               {startingBasis(tour) && startingBasis(tour) !== "per day" ? `, for ${startingBasis(tour)}` : ""}. {CUSTOM_QUOTE_LINE}
+                </>
+              )}
             </p>
           </div>
 
@@ -160,6 +167,6 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
       </div>
 
       <StickyMobileBar tour={tour} />
-    </>
+    </Theme>
   );
 }

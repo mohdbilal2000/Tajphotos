@@ -124,6 +124,7 @@ export const services: Service[] = [
     leadTime: "English: 48 hours. Other languages: 7–10 days",
     availability: "on-request",
     includedInTours: true,
+    note: "Booked on its own: an English-speaking licensed guide is ₹5,000 for a full day; a guide in another language (French, German, Spanish, Italian, Japanese) is ₹7,000 a day, subject to availability. Cars are priced by model and size, from a sedan to a 13-seat luxury coach.",
   },
   {
     slug: "photographer",

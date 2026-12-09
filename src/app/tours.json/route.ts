@@ -35,7 +35,7 @@ export function GET() {
       startCity: t.startCity,
       endCity: t.endCity,
       destinations: t.destinations,
-      startingPriceUsd: startingPrice(t),
+      startingPriceUsd: t.quoteOnly ? null : startingPrice(t),
       priceBasis: startingBasis(t) ?? null,
       pricing: "Starting price per person (or per day for car hire). Every tour is custom: the final price depends on dates, group size and hotels and is quoted on WhatsApp.",
       image: absoluteUrl(getImage(t.heroImage).src.src),

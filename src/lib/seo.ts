@@ -186,7 +186,7 @@ export function tourJsonLd(tour: Tour, opts: { image: string; destinationNames: 
       return key ? { "@type": "City", name: entities[key].name, sameAs: entitySameAs(key) } : { "@type": "Place", name: opts.destinationNames[i] ?? slug };
     }),
     ...(tour.startTime ? { additionalProperty: [{ "@type": "PropertyValue", name: "Start time", value: tour.startTime }, { "@type": "PropertyValue", name: "Cancellation policy", value: tour.cancellation }, { "@type": "PropertyValue", name: "Group size", value: tour.groupSize }] } : {}),
-    offers: tourOffers(tour, url),
+    ...(tour.quoteOnly ? {} : { offers: tourOffers(tour, url) }),
     // Same rule as above: tour.rating only ever comes from real imported reviews (see reviewsForTour),
     // never fabricated — safe to emit whenever it's present.
     ...(tour.rating

@@ -240,3 +240,14 @@
 /* App-feel: no grey tap flash, and a uniform press-down on every button-shaped control. */
 a, button { -webkit-tap-highlight-color: transparent; }
 .btn-primary:active, .btn-secondary:active, .btn-ghost:active, .btn-whatsapp:active { transform: scale(0.98); }
+
+/*
+ * Page themes. Each page family gets its own paper, primary and accent while type, spacing and
+ * components stay shared, so the site reads as one brand with distinct rooms. Every accent and
+ * primary below keeps at least 5.5:1 on its own paper; ink and muted are untouched.
+ */
+[data-theme="palace"] { --color-bg: #f6f1e7; --color-surface: #fdfaf3; --color-surface-2: #ece2cf; --color-border: #dccfb6; --color-primary: #2a2118; --color-primary-hover: #17110b; --color-accent: #7a5a14; --color-accent-hover: #5f460f; }
+[data-theme="rose"] { --color-bg: #f7efec; --color-surface: #fdf8f6; --color-surface-2: #efdcd7; --color-border: #e3ccc5; --color-primary: #5e2a33; --color-primary-hover: #471f26; --color-accent: #9a3d4a; --color-accent-hover: #7f313c; }
+[data-theme="lake"] { --color-bg: #eef3f3; --color-surface: #f8fbfb; --color-surface-2: #dbe7e8; --color-border: #c9d9db; --color-primary: #17454f; --color-primary-hover: #0f333b; --color-accent: #1f5f6b; --color-accent-hover: #184c56; }
+[data-theme="indigo"] { --color-bg: #f0f1f5; --color-surface: #f9f9fc; --color-surface-2: #e1e3ec; --color-border: #cfd2de; --color-primary: #232a4d; --color-primary-hover: #171c36; --color-accent: #3a3f86; --color-accent-hover: #2d316b; }
+[data-theme="studio"] { --color-bg: #f3f2f0; --color-surface: #fbfaf9; --color-surface-2: #e6e4e0; --color-border: #d8d5cf; --color-primary: #1a1a1a; --color-primary-hover: #000000; --color-accent: #6b4a1e; --color-accent-hover: #533916; }

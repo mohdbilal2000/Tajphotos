@@ -77,6 +77,8 @@ export interface Tour {
   endCity: string;
   destinations: string[]; // destination slugs in visiting order
   priceFrom: Price;
+  /** No rate is published for this tour: every surface shows "Custom quote" and the schema carries no offer. priceFrom.usd is 0. */
+  quoteOnly?: boolean;
   priceNote: string; // "per person · private tour · 2 travellers"
   priceTiers?: PriceTier[];
   heroImage: ImageId;

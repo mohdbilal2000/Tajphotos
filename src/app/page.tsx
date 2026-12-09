@@ -13,6 +13,7 @@ import { JourneyStory, type Chapter } from "@/components/sections/JourneyStory";
 import { TripFinder, type FinderTour } from "@/components/sections/TripFinder";
 import { SlideDeck } from "@/components/ui/SlideDeck";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { TravelYourWay } from "@/components/sections/TravelYourWay";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { TourCardGrid } from "@/components/tours/TourCardGrid";
 import { TourTabs } from "@/components/tours/TourTabs";
@@ -171,7 +172,7 @@ export default function Home() {
     ].filter(Boolean) as string[];
     const img = getImage(t.heroImage);
     return {
-      slug: t.slug, name: t.shortTitle ?? t.title, tagline: t.tagline, usd: startingPrice(t), durationLabel: t.durationLabel,
+      slug: t.slug, name: t.shortTitle ?? t.title, tagline: t.tagline, usd: t.quoteOnly ? 0 : startingPrice(t), durationLabel: t.durationLabel,
       // a few tours store minutes in durationDays (e.g. a 30-minute photoshoot); anything implausible counts as a day trip
       days: t.durationDays > 21 ? 1 : t.durationDays,
       interests, image: withoutBlur(img.src), alt: img.alt, udaipur: t.destinations.includes("udaipur"),
@@ -294,6 +295,16 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* --------------------------- Travel your way -------------------------- */}
+      <Section tone="surface" id="your-way">
+        <SectionHeader
+          eyebrow="Travel your way"
+          title={<>From palace suites to a guide for the day, <em className="text-accent">built around you.</em></>}
+          text="Start from who is travelling. Each card opens the tour and the reading written for that kind of trip."
+        />
+        <div className="mt-12"><TravelYourWay /></div>
+      </Section>
 
       {/* ------------------------------ The story ---------------------------- */}
       <Section id="story">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Theme } from "@/components/ui/Theme";
 import Link from "next/link";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -19,7 +20,7 @@ export const metadata: Metadata = buildMetadata({
 export default function SunrisePage() {
   const table = sunTable(YEAR);
   return (
-    <>
+    <Theme name={"indigo"}>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "WebApplication", name: "Taj Mahal sunrise time calculator", applicationCategory: "TravelApplication", operatingSystem: "Web", offers: { "@type": "Offer", price: 0, priceCurrency: "USD" }, url: absoluteUrl("/tools/taj-mahal-sunrise-time") }} />
       <PageHeader
         image="taj-mahal-sunrise-1"
@@ -82,6 +83,6 @@ export default function SunrisePage() {
           <Link href={"/guides/best-time-to-visit-taj-mahal" as "/guides"} className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40">Best time of year to visit</Link>
         </div>
       </Section>
-    </>
+    </Theme>
   );
 }

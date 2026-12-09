@@ -16,7 +16,7 @@ export function GET() {
     `${site.name} is an Agra-based tour operator running private Golden Triangle tours (Delhi–Agra–Jaipur), same-day Taj Mahal tours from Delhi, Taj Mahal photography experiences, and custom Rajasthan itineraries (Udaipur, Jodhpur, Ranthambore). Prices are per person in USD; enquiries are answered on WhatsApp (${site.contact.phoneDisplay}) and email (${site.contact.email}).`,
     "",
     "## Tours",
-    ...tours.map((t) => `- [${t.title}](${absoluteUrl(`/tours/${t.slug}`)}): ${t.summary} Starting from USD ${startingPrice(t)}; custom-quoted for your dates and group.`),
+    ...tours.map((t) => `- [${t.title}](${absoluteUrl(`/tours/${t.slug}`)}): ${t.summary} ${t.quoteOnly ? "Price: custom quote on WhatsApp." : `Starting from USD ${startingPrice(t)}; custom-quoted for your dates and group.`}`),
     "",
     "## Stays & services",
     `- [Where you stay](${absoluteUrl("/stays")}): The palace, heritage and modern luxury hotels we book across Agra, Delhi, Jaipur, Udaipur, Jodhpur and Ranthambore, with what each building actually is.`,
