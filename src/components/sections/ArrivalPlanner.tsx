@@ -197,7 +197,7 @@ export function ArrivalPlanner() {
           </div>
 
           <div className="mt-6 space-y-3">
-            <Bubble from="us">Namaste. Where are you right now?</Bubble>
+            <Bubble from="us">Hi, welcome. Where are you right now?</Bubble>
             {!origin && <Chips label="Where you are" options={ORIGINS} onPick={(k) => say(() => setOrigin(k))} />}
             {origin && <Bubble from="you">{originLabel}</Bubble>}
 
