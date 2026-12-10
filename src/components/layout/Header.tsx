@@ -6,6 +6,7 @@ import { Menu, X, ChevronDown, Phone } from "lucide-react";
 import { site, defaultWhatsappMessage } from "@/config/site";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
+import { Logo } from "@/components/ui/Logo";
 import { cn } from "@/lib/utils";
 
 /**
@@ -36,20 +37,6 @@ const nav = [
   { label: "About", href: "/about" },
 ] as const;
 
-/** Letterspaced sans wordmark over a hairline, with the one fact that matters under it. */
-function Wordmark({ className }: { className?: string }) {
-  return (
-    <Link href="/" translate="no" className={cn("group block leading-none", className)} aria-label={`${site.name} home`}>
-      <span className="block text-[0.95rem] font-semibold uppercase tracking-[0.34em] text-white transition-colors group-hover:text-highlight">
-        Tajphotos
-      </span>
-      <span className="mt-1.5 block border-t border-white/25 pt-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.28em] text-white/60">
-        Agra · India
-      </span>
-    </Link>
-  );
-}
-
 export function Header() {
   const [open, setOpen] = useState(false);
   // Lazy initial value (not an effect) so there's nothing to set synchronously on mount — only the
@@ -78,7 +65,7 @@ export function Header() {
   return (
     <header className={cn("sticky top-0 z-50 bg-ink text-white transition-[border-color] duration-300", scrolled || open ? "border-b border-white/15" : "border-b border-transparent")}>
       <div className="container-site flex h-20 items-center justify-between gap-6 lg:h-24">
-        <Wordmark />
+        <Logo />
 
         <nav aria-label="Main" className="hidden items-center gap-7 lg:flex">
           {nav.map((item) => {

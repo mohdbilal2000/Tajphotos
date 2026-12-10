@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/ui/Logo";
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from "@/components/ui/BrandIcons";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
 import { site } from "@/config/site";
@@ -23,7 +24,7 @@ export function Footer() {
     <footer className="mt-16 border-t border-border bg-bg">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
         <div>
-          <p className="text-[0.95rem] font-semibold uppercase tracking-[0.34em] text-ink">Tajphotos</p>
+          <Logo tone="light" />
           <p className="mt-5 max-w-sm font-display text-xl leading-snug text-ink">
             Private Taj Mahal and Golden Triangle journeys, photographed by the people who live there.
           </p>
@@ -98,7 +99,7 @@ export function Footer() {
       {/* The wordmark set as a full-width rule of type — the one piece of unashamed display typography
           in the footer, and the cheapest way to make a page end deliberately rather than just stop. */}
       <div className="container-site overflow-hidden pb-6" aria-hidden>
-        <p className="select-none whitespace-nowrap font-display text-[13vw] leading-[0.82] tracking-[-0.03em] text-ink/[0.07]">TajPhotos</p>
+        <p className="select-none whitespace-nowrap text-[11.5vw] font-extrabold leading-[0.82] tracking-[0.02em] text-ink/[0.07]">TAJPHOTOS</p>
       </div>
 
       <div className="border-t border-border">
