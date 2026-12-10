@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils";
 export function Hero({
   image,
   alt,
-  eyebrow,
   title,
   subtitle,
   primaryHref = "/tours",
@@ -29,7 +28,6 @@ export function Hero({
 }: {
   image: StaticImageData;
   alt: string;
-  eyebrow: string;
   title: string;
   subtitle: string;
   primaryHref?: string;
@@ -67,8 +65,7 @@ export function Hero({
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/92 from-8% via-ink/62 via-52% to-transparent to-95%" />
 
       <div className="container-site relative pb-10 pt-32 sm:pb-12 lg:pb-14 lg:pt-40">
-        <p className="text-shadow-hero text-label font-semibold uppercase text-white">{eyebrow}</p>
-        <h1 className="mt-6 max-w-[22ch] text-display-1 font-normal text-shadow-hero">{title}</h1>
+        <h1 className="max-w-[22ch] text-display-1 font-normal text-shadow-hero">{title}</h1>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/85 sm:text-xl">{subtitle}</p>
         {/* Search, the way booking sites lead: a plain GET form to /tours?q=, which already filters
             server-side — so it works with JavaScript off and backs the SearchAction in the JSON-LD. */}
@@ -91,11 +88,10 @@ export function Hero({
       </div>
 
       <div className="relative border-t border-white/20">
-        <div className="container-site grid grid-cols-1 divide-y divide-white/15 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+        <div className="container-site flex flex-wrap gap-x-8">
           {rail.map((m, i) => (
-            <div key={m.label} className={cn("py-4 sm:py-5", i > 0 && "sm:pl-6", i < rail.length - 1 && "sm:pr-6")}>
-              <p className="text-[0.5625rem] font-semibold uppercase tracking-[0.26em] text-white/55">{m.label}</p>
-              <p className="mt-1.5 text-sm text-white/90">{m.value}</p>
+            <div key={m.label} className={cn("py-3 sm:py-4", i > 0 && "hidden sm:block")}>
+              <p className="text-sm text-white/90"><span className="text-white/60">{m.label}:</span> {m.value}</p>
             </div>
           ))}
         </div>

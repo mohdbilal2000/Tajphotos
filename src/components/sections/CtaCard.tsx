@@ -36,7 +36,7 @@ export function CtaCard({
     <aside className={cn("overflow-hidden rounded-3xl bg-ink px-6 py-12 text-bg shadow-lift sm:px-12 sm:py-14", className)}>
       <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
         <div>
-          <p className="border-t border-white/25 pt-4 text-label font-semibold uppercase text-highlight">Plan it with a local</p>
+          
           <Heading className="mt-6 max-w-2xl font-display text-display-3 font-normal">{title}</Heading>
           {text && (
             <p className="mt-5 max-w-xl leading-relaxed text-bg/75">

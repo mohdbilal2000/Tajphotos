@@ -21,10 +21,10 @@ export function TopBar() {
             <Headphones className="size-3.5" aria-hidden /> Travel support
           </TrackedContactLink>
         </div>
-        <p className="hidden items-center gap-2 font-semibold uppercase tracking-[0.18em] text-white/80 md:flex">
+        <p className="hidden items-center gap-2 font-medium text-white/80 md:flex">
           <Sparkles className="size-3 text-highlight" aria-hidden /> Free itinerary &amp; quote · reply in about 15 minutes
         </p>
-        <LanguageSwitcher className="font-semibold uppercase tracking-[0.12em] text-white/80" />
+        <LanguageSwitcher className="font-medium text-white/80" />
       </div>
     </div>
   );

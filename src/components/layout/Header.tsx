@@ -73,7 +73,7 @@ export function Header() {
     return () => { document.body.style.overflow = ""; };
   }, [open]);
 
-  const linkBase = "text-label font-semibold uppercase transition-colors";
+  const linkBase = "text-[0.9375rem] font-medium transition-colors";
 
   return (
     <header className={cn("sticky top-0 z-50 bg-bg transition-[border-color] duration-300", scrolled || open ? "border-b border-border" : "border-b border-transparent")}>

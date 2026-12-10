@@ -42,7 +42,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
     <Theme name={({ jaipur: "rose", udaipur: "lake", delhi: "indigo" } as const)[d.slug as "jaipur" | "udaipur" | "delhi"] ?? "sandstone"}>
       <JsonLd data={graph(webPageJsonLd({ path: `/destinations/${d.slug}`, name: d.title, description: d.summary, dateModified: d.dateModified, mainEntityId: `${absoluteUrl(`/destinations/${d.slug}`)}#place` }), destinationJsonLd(d, heroImg.src.src), faqJsonLd(d.faqs))} />
 
-      <Hero image={heroImg.src} alt={heroImg.alt} eyebrow={d.region} title={d.title} subtitle={d.tagline} primaryHref={`/tours#${d.slug}`} primaryLabel={`See ${d.name} tours`} />
+      <Hero image={heroImg.src} alt={heroImg.alt} title={d.title} subtitle={d.tagline} primaryHref={`/tours#${d.slug}`} primaryLabel={`See ${d.name} tours`} />
 
       <div className="border-b border-border bg-surface py-4">
         <div className="container-site"><Breadcrumbs items={[{ name: "Destinations", path: "/destinations" }, { name: d.name, path: `/destinations/${d.slug}` }]} /></div>

@@ -16,12 +16,12 @@
    below are measured against --color-bg unless stated. Token NAMES are stable across redesigns.
 ------------------------------------------------------------------------------------------------ */
 @theme {
-  --color-bg: #f4f1ec;          /* warm paper */
-  --color-surface: #fbf9f6;     /* raised paper — used where a panel must separate from the ground */
+  --color-bg: #fdfcfa;          /* warm paper */
+  --color-surface: #f5f2ec;     /* raised paper — used where a panel must separate from the ground */
   --color-surface-2: #eae4da;   /* sandstone tint */
   --color-ink: #141210;         /* 16.9:1 on bg */
   --color-muted: #58524a;       /* 7.0:1 on bg */
-  --color-border: #ddd5c8;      /* hairline rules */
+  --color-border: #e6e0d6;      /* hairline rules */
   --color-primary: #1b3a34;     /* Mughal green — interaction; 10.6:1 on bg, white on it 9.9:1 */
   --color-primary-hover: #122924;
   --color-primary-fg: #fbf9f6;
@@ -132,7 +132,7 @@
   .link { @apply text-primary underline decoration-primary/35 underline-offset-[5px] transition-colors hover:decoration-primary; }
 
   /* The micro-label that opens most sections: small, wide-tracked, uppercase, sandstone. */
-  .eyebrow { @apply font-sans text-label font-semibold uppercase text-accent; }
+  .eyebrow { @apply font-sans text-sm font-semibold text-accent; }
 
   /* Kept for compatibility with pages not individually restyled — now a hairline-ruled panel
      rather than a rounded, shadowed card. */
@@ -151,7 +151,7 @@
 
   /* An arrow link: the quiet default CTA of an editorial layout. */
   .arrow-link {
-    @apply inline-flex items-center gap-2 text-label font-semibold uppercase text-ink transition-colors hover:text-accent;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-ink underline decoration-ink/25 underline-offset-[6px] transition-colors hover:text-accent;
   }
   .arrow-link svg { @apply transition-transform duration-300; }
   .arrow-link:hover svg { @apply translate-x-1; }

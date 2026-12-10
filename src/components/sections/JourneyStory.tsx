@@ -64,13 +64,13 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
           ))}
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
           <div className="absolute inset-x-0 top-0 flex items-center justify-between p-6 text-white">
-            <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] ring-1 ring-white/25 backdrop-blur">{chapters[active].time}</span>
+            <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">{chapters[active].time}</span>
             <span className="text-xs font-semibold tabular-nums tracking-[0.2em] text-white/70">
               {String(active + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
             </span>
           </div>
           <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-white/75"><MapPin className="size-3.5" aria-hidden /> {chapters[active].place}</p>
+            <p className="flex items-center gap-1.5 text-xs font-semibold text-white/75"><MapPin className="size-3.5" aria-hidden /> {chapters[active].place}</p>
             <p className="mt-3 max-w-md font-display text-4xl leading-[1.05]">{chapters[active].title}</p>
             {/* progress: one segment per chapter */}
             <div className="mt-6 flex gap-1.5">
@@ -93,9 +93,9 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
           >
             <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-[1.25rem] lg:hidden">
               <Image src={c.image} alt={c.alt} fill sizes="92vw" className="object-cover" />
-              <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-3 py-1 text-[0.6875rem] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">{c.time}</span>
+              <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{c.time}</span>
             </div>
-            <p className="flex items-center gap-2 text-label font-semibold uppercase text-accent">
+            <p className="flex items-center gap-2 text-sm font-semibold text-accent">
               <span className="hidden lg:inline">{c.time} ·</span> {c.place}
             </p>
             <h3 className="mt-3 font-display text-[1.875rem] font-normal leading-tight text-ink sm:text-[2.25rem]">{c.title}</h3>

@@ -7,9 +7,9 @@ import { cn } from "@/lib/utils";
  * has to be generous enough to actually read as separation.
  */
 export function Section({ className, children, tone = "bg", bleed, ...props }: ComponentProps<"section"> & { tone?: "bg" | "surface" | "ink"; bleed?: boolean }) {
-  const tones = { bg: "bg-bg", surface: "bg-surface border-y border-border", ink: "bg-ink text-bg" };
+  const tones = { bg: "bg-bg", surface: "bg-surface", ink: "bg-ink text-bg" };
   return (
-    <section className={cn("py-20 sm:py-24 lg:py-32", tones[tone], className)} {...props}>
+    <section className={cn("py-16 sm:py-20 lg:py-24", tones[tone], className)} {...props}>
       {bleed ? children : <div className="container-site">{children}</div>}
     </section>
   );
@@ -21,7 +21,6 @@ export function Section({ className, children, tone = "bg", bleed, ...props }: C
  * sections read as one document.
  */
 export function SectionHeader({
-  eyebrow,
   title,
   text,
   align = "left",
@@ -40,16 +39,11 @@ export function SectionHeader({
 }) {
   return (
     <div className={cn(align === "center" && "text-center", className)}>
-      {eyebrow && (
-        <div className={cn("flex items-center gap-4 border-t border-border pt-4", align === "center" && "justify-center")}>
-          <p className="eyebrow">{eyebrow}</p>
-        </div>
-      )}
-      <div className={cn("mt-6 gap-8 lg:flex lg:items-end lg:justify-between", align === "center" && "lg:block")}>
+      <div className={cn("gap-8 lg:flex lg:items-end lg:justify-between", align === "center" && "lg:block")}>
         <h2 id={id} className={cn("text-display-2 font-normal", align === "center" ? "mx-auto max-w-3xl" : "max-w-3xl")}>{title}</h2>
         {aside && <div className="mt-6 shrink-0 lg:mt-0">{aside}</div>}
       </div>
-      {text && <p className={cn("mt-6 max-w-2xl text-lg leading-relaxed text-muted", align === "center" && "mx-auto")}>{text}</p>}
+      {text && <p className={cn("mt-4 max-w-2xl text-lg leading-relaxed text-muted", align === "center" && "mx-auto")}>{text}</p>}
     </div>
   );
 }
