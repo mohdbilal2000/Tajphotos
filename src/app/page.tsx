@@ -5,10 +5,9 @@ import { ArrowRight, CalendarCheck, Wallet, BadgeCheck, MessageCircle } from "lu
 import { site } from "@/config/site";
 import { guides, tours, destinations, latestGuides, reviews, tourCategories } from "@/content";
 import { getImage } from "@/content/images";
-import { Hero } from "@/components/sections/Hero";
+import { DayHero, type DayStop } from "@/components/sections/DayHero";
 import { transport, tajMahal } from "@/content/facts";
 import { JourneyStory, type Chapter } from "@/components/sections/JourneyStory";
-import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { StoriesRow } from "@/components/sections/StoriesRow";
 import { ArrivalPlanner } from "@/components/sections/ArrivalPlanner";
 import { Section, SectionHeader } from "@/components/ui/Section";
@@ -49,8 +48,20 @@ const homeFaqs = [
   { q: "Is it safe to book directly instead of through a marketplace?", a: "We're a new Agra-based company, so judge us on what you can check: you talk to a real person on WhatsApp, you get your driver's and guide's details before the trip, and nothing is paid in full up front. You can reach us on WhatsApp before paying anything, and we take a modest deposit with the balance due on arrival." },
 ];
 
+const dayDefs = [
+  { time: "5:45 AM", place: "Sunrise", note: "First light on the marble, before the coaches arrive.", id: "taj-mahal-sunrise-1", tint: "rgb(190 110 60 / 0.25)" },
+  { time: "7:00 AM", place: "The reflecting pool", note: "The front-on frame everyone comes for.", id: "taj-mahal-wide-1", tint: "rgb(230 190 120 / 0.15)" },
+  { time: "9:30 AM", place: "Pietra dura", note: "Semi-precious stone inlay, close enough to touch.", id: "taj-mahal-detail-1", tint: "rgb(60 80 110 / 0.15)" },
+  { time: "1:00 PM", place: "Agra Fort", note: "The window view Shah Jahan is said to have kept.", id: "taj-mahal-couple-1", tint: "rgb(80 120 160 / 0.15)" },
+  { time: "5:30 PM", place: "Mehtab Bagh", note: "Across the Yamuna as the light softens.", id: "taj-mahal-mist-1", tint: "rgb(200 130 90 / 0.25)" },
+  { time: "Evening", place: "After hours", note: "The dome against the last of the sky.", id: "taj-mahal-moonlight-1", tint: "rgb(70 60 120 / 0.3)" },
+] as const;
+
 export default function Home() {
-  const hero = getImage("taj-mahal-sunrise-1");
+  const dayStops: DayStop[] = dayDefs.map((d) => {
+    const img = getImage(d.id);
+    return { time: d.time, place: d.place, note: d.note, tint: d.tint, image: img.src, alt: img.alt, credit: `${img.credit.author} / ${img.credit.source}` };
+  });
   // Four trips that cover the range: a day, a day with a photographer, the classic circuit, the long one.
   const featured = ["taj-mahal-sunrise-tour-from-delhi", "taj-mahal-sunrise-tour-with-photographer", "golden-triangle-tour-4-days", "golden-triangle-tour-7-days-with-udaipur"]
     .map((slug) => tours.find((t) => t.slug === slug))
@@ -112,34 +123,31 @@ export default function Home() {
     <>
       <JsonLd data={graph({ ...webPageJsonLd({ path: "/", name: homeTitle, description: site.description }), about: { "@id": `${site.url}/#organization` } }, faqJsonLd(homeFaqs))} />
 
-      <Hero
-        image={withoutBlur(hero.src)}
-        alt={hero.alt}
-        title="The Taj Mahal, at the hour it is worth waking up for."
-        subtitle="Private tours from Agra with a Government-licensed guide, a professional driver and a photographer who knows where the light lands."
-        primaryHref="/tours"
-        primaryLabel="All tours"
-      />
+      <DayHero stops={dayStops} title="Private tours from Agra, timed to the light." />
 
       <StoriesRow />
       <ArrivalPlanner />
 
       {/* -------------------------------- Tours ------------------------------- */}
-      <Section id="journeys" className="pt-4 sm:pt-6 lg:pt-8">
-        <SectionHeader
-          title="Four ways to see it"
-          text="Every tour is private and quoted for your dates. The price shown is where your quote starts."
-          aside={<Link href="/tours" className="arrow-link">All {tours.length} tours <ArrowRight className="size-4" aria-hidden /></Link>}
-        />
-        <div className="-mx-5 mt-10 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-2 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-10 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-          {featured.map((t, i) => <TourCard key={t.slug} tour={t} blur={false} preload={i === 0} className="w-[76vw] shrink-0 snap-start sm:w-auto" />)}
+      <section id="journeys" className="bg-ink py-20 text-white sm:py-28">
+        <div className="container-site">
+          <h2 className="max-w-[14ch] font-display text-[clamp(2.75rem,8vw,6.5rem)] font-normal leading-[0.92] tracking-tight">Pick your hour.</h2>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
+            Every tour is private and quoted for your dates. The price shown is where your quote starts.
+          </p>
         </div>
-        <p className="mt-10 max-w-3xl text-base leading-relaxed text-muted">
-          Landing in a day or two? We take late bookings, subject to availability, and we usually have a guide, a car and a
-          photographer free. <Link href={"/tours/last-minute-golden-triangle-tour" as "/tours"} className="link font-semibold">See the last-minute tour</Link> or{" "}
-          <WhatsAppLink message="Hi TajPhotos! I'm arriving in India soon and would like a tour at short notice. My dates: " event="whatsapp_click_last_minute" className="link font-semibold">ask on WhatsApp</WhatsAppLink>.
-        </p>
-      </Section>
+        <div className="container-site mt-12">
+          <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+            {featured.map((t, i) => <TourCard key={t.slug} tour={t} dark blur={false} preload={i === 0} className="w-[76vw] shrink-0 snap-start sm:w-auto" />)}
+          </div>
+          <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link href="/tours" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">All {tours.length} tours <ArrowRight className="size-4" aria-hidden /></Link>
+            <p className="max-w-md text-sm leading-relaxed text-white/65">
+              Landing in a day or two? We take late bookings, subject to availability. <Link href={"/tours/last-minute-golden-triangle-tour" as "/tours"} className="font-semibold text-white underline decoration-white/40 underline-offset-4">See the last-minute tour</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
 
       {/* ------------------------------ The story ---------------------------- */}
       <Section id="story" tone="surface">

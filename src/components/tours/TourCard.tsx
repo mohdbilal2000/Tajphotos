@@ -39,7 +39,7 @@ function perksFor(tour: Tour): { icon: LucideIcon; label: string }[] {
  * sits above it (`relative z-10`) because links cannot nest.
  */
 /** `blur={false}` drops the inlined blur placeholder — use it for cards that render below the fold. */
-export function TourCard({ tour, className, preload, blur = true }: { tour: Tour; className?: string; preload?: boolean; blur?: boolean }) {
+export function TourCard({ tour, className, preload, blur = true, dark = false }: { tour: Tour; className?: string; preload?: boolean; blur?: boolean; dark?: boolean }) {
   const img = getImage(tour.heroImage);
   // Start city first (a Delhi day trip to Agra should read "Delhi · Agra", not just "Agra"), then the
   // destinations in visiting order, de-duplicated.
@@ -74,26 +74,26 @@ export function TourCard({ tour, className, preload, blur = true }: { tour: Tour
       </div>
 
       <div className="flex flex-1 flex-col pt-3.5">
-        <h3 className="font-sans text-lg font-semibold leading-snug tracking-tight text-ink">
+        <h3 className={cn("font-sans text-lg font-semibold leading-snug tracking-tight", dark ? "text-white" : "text-ink")}>
           <Link href={`/tours/${tour.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:underline group-hover:decoration-ink/30 group-hover:underline-offset-4">
             {name}
           </Link>
         </h3>
-        {route && <p className="mt-1 truncate text-sm text-muted">{route}</p>}
-        {perks.length > 0 && <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink/80">{perks.map((p) => p.label).join(" · ")}</p>}
+        {route && <p className={cn("mt-1 truncate text-sm", dark ? "text-white/60" : "text-muted")}>{route}</p>}
+        {perks.length > 0 && <p className={cn("mt-2 text-[0.8125rem] leading-relaxed", dark ? "text-white/70" : "text-ink/80")}>{perks.map((p) => p.label).join(" · ")}</p>}
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-4">
-          <p className="text-sm text-muted">
+          <p className={cn("text-sm", dark ? "text-white/60" : "text-muted")}>
             {quote ? (
-              <span className="text-base font-semibold text-ink">Custom quote</span>
+              <span className={cn("text-base font-semibold", dark ? "text-white" : "text-ink")}>Custom quote</span>
             ) : (
-              <>From <span className="text-lg font-bold text-ink"><Price usd={startingPrice(tour)} /></span> {/per day/i.test(tour.priceNote) ? "a day" : "a person"}</>
+              <>From <span className={cn("text-lg font-bold", dark ? "text-white" : "text-ink")}><Price usd={startingPrice(tour)} /></span> {/per day/i.test(tour.priceNote) ? "a day" : "a person"}</>
             )}
           </p>
           <WhatsAppLink
             message={`Hi ${site.name}! I'm interested in "${name}". Is it available on my dates?`}
             event="whatsapp_click_card"
-            className="relative z-10 inline-flex items-center gap-1.5 rounded-full bg-bg px-3.5 py-2 text-[0.8125rem] font-semibold text-whatsapp-ink ring-1 ring-border transition hover:bg-whatsapp-ink hover:text-white hover:ring-whatsapp-ink"
+            className={cn("relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.8125rem] font-semibold transition", dark ? "bg-white text-ink hover:bg-whatsapp hover:text-ink" : "bg-bg text-whatsapp-ink ring-1 ring-border hover:bg-whatsapp-ink hover:text-white hover:ring-whatsapp-ink")}
             aria-label={`Ask about ${name} on WhatsApp`}
           >
             <MessageCircle className="size-4" aria-hidden /> Ask

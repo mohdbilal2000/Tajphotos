@@ -264,3 +264,13 @@ body { top: 0 !important; }
 .planner-pop { animation: planner-pop 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 .planner-dot { animation: planner-dot 1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .planner-pop, .planner-dot { animation: none; } }
+
+/* Day scrubber: a thin track with a large, easy-to-grab thumb. */
+.day-scrub { -webkit-appearance: none; appearance: none; height: 2.25rem; background: transparent; cursor: grab; }
+.day-scrub:active { cursor: grabbing; }
+.day-scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
+.day-scrub::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
+.day-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.8rem; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.4); transition: box-shadow .2s; }
+.day-scrub::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.4); }
+.day-scrub:focus-visible { outline: none; }
+.day-scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 8px rgb(255 255 255 / 0.4); }
