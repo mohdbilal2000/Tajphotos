@@ -50,8 +50,8 @@ export function TourCard({ tour, className, preload, blur = true, dark = false }
   const name = tour.shortTitle ?? tour.title;
   const quote = isQuoteOnly(tour);
   return (
-    <article className={cn("group relative flex h-full flex-col", className)}>
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface-2">
+    <article className={cn("group relative flex h-full flex-col rounded-[2rem] p-2.5 pb-4 transition-transform duration-500 hover:-translate-y-1", dark ? "bg-white/[0.07]" : "bg-surface", className)}>
+      <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-surface-2">
         <Image
           src={blur ? img.src : withoutBlur(img.src)}
           alt={img.alt}
@@ -73,7 +73,7 @@ export function TourCard({ tour, className, preload, blur = true, dark = false }
         </p>
       </div>
 
-      <div className="flex flex-1 flex-col pt-3.5">
+      <div className="flex flex-1 flex-col px-2.5 pt-4">
         <h3 className={cn("font-sans text-lg font-semibold leading-snug tracking-tight", dark ? "text-white" : "text-ink")}>
           <Link href={`/tours/${tour.slug}`} className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none group-hover:underline group-hover:decoration-ink/30 group-hover:underline-offset-4">
             {name}

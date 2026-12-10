@@ -9,6 +9,7 @@ import { DayHero, type DayStop } from "@/components/sections/DayHero";
 import { transport, tajMahal } from "@/content/facts";
 import { JourneyStory, type Chapter } from "@/components/sections/JourneyStory";
 import { StoriesRow } from "@/components/sections/StoriesRow";
+import { GuestWall } from "@/components/sections/GuestWall";
 import { ArrivalPlanner } from "@/components/sections/ArrivalPlanner";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { TourCard } from "@/components/tours/TourCard";
@@ -146,6 +147,18 @@ export default function Home() {
               Landing in a day or two? We take late bookings, subject to availability. <Link href={"/tours/last-minute-golden-triangle-tour" as "/tours"} className="font-semibold text-white underline decoration-white/40 underline-offset-4">See the last-minute tour</Link>.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* ------------------------------ Real mornings ------------------------- */}
+      <section className="overflow-hidden bg-bg py-20 sm:py-28">
+        <div className="container-site">
+          <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] font-normal leading-[0.95] tracking-tight">Real mornings at the Taj.</h2>
+          <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">Photographs from our own sessions at the Taj Mahal, taken by the photographers who will be walking with you.</p>
+        </div>
+        <div className="mt-12"><GuestWall /></div>
+        <div className="container-site mt-10">
+          <Link href="/tours/taj-mahal-photoshoot" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 text-sm font-semibold text-primary-fg transition hover:-translate-y-0.5">Book a photoshoot <ArrowRight className="size-4" aria-hidden /></Link>
         </div>
       </section>
 

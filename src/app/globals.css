@@ -1,3 +1,4 @@
+@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------------------------------
@@ -274,3 +275,8 @@ body { top: 0 !important; }
 .day-scrub::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.4); }
 .day-scrub:focus-visible { outline: none; }
 .day-scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 8px rgb(255 255 255 / 0.4); }
+
+/* Leaflet tooltips styled to match the site. */
+.atlas-tip { background: #141210; color: #fff; border: 0; border-radius: 9999px; padding: 4px 10px; font: 600 12px/1.2 var(--font-archivo, sans-serif); box-shadow: 0 4px 12px rgb(0 0 0 / .3); }
+.atlas-tip::before { display: none; }
+.leaflet-container { font-family: inherit; }

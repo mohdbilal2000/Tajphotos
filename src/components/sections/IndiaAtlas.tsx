@@ -3,7 +3,8 @@ import { getImage } from "@/content/images";
 import { site } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { withoutBlur } from "@/lib/utils";
-import { AtlasClient, type AtlasStop, type AtlasRoute } from "./AtlasClient";
+import type { AtlasStop, AtlasRoute } from "./AtlasClient";
+import { LeafletAtlas } from "./LeafletAtlas";
 
 /**
  * Seven places we actually drive to, and the four routes our itineraries take between them. Every
@@ -102,7 +103,7 @@ export function IndiaAtlas() {
           })),
         }}
       />
-      <AtlasClient stops={stops} routes={routes} />
+      <LeafletAtlas stops={stops} routes={routes} />
     </>
   );
 }

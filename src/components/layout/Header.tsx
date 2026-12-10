@@ -40,10 +40,10 @@ const nav = [
 function Wordmark({ className }: { className?: string }) {
   return (
     <Link href="/" translate="no" className={cn("group block leading-none", className)} aria-label={`${site.name} home`}>
-      <span className="block text-[0.95rem] font-semibold uppercase tracking-[0.34em] text-ink transition-colors group-hover:text-accent">
+      <span className="block text-[0.95rem] font-semibold uppercase tracking-[0.34em] text-white transition-colors group-hover:text-highlight">
         Tajphotos
       </span>
-      <span className="mt-1.5 block border-t border-border pt-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.28em] text-muted">
+      <span className="mt-1.5 block border-t border-white/25 pt-1.5 text-[0.5625rem] font-medium uppercase tracking-[0.28em] text-white/60">
         Agra · India
       </span>
     </Link>
@@ -76,7 +76,7 @@ export function Header() {
   const linkBase = "text-[0.9375rem] font-medium transition-colors";
 
   return (
-    <header className={cn("sticky top-0 z-50 bg-bg transition-[border-color] duration-300", scrolled || open ? "border-b border-border" : "border-b border-transparent")}>
+    <header className={cn("sticky top-0 z-50 bg-ink text-white transition-[border-color] duration-300", scrolled || open ? "border-b border-white/15" : "border-b border-transparent")}>
       <div className="container-site flex h-20 items-center justify-between gap-6 lg:h-24">
         <Wordmark />
 
@@ -85,7 +85,7 @@ export function Header() {
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return "children" in item ? (
               <div key={item.label} className="group relative">
-                <Link href={item.href} className={cn(linkBase, "flex items-center gap-1.5 py-2 text-ink hover:text-accent", active && "text-accent")}>
+                <Link href={item.href} className={cn(linkBase, "flex items-center gap-1.5 py-2 text-white/85 hover:text-white", active && "text-highlight")}>
                   {item.label} <ChevronDown className="size-3 opacity-50 transition-transform duration-300 group-hover:rotate-180" aria-hidden />
                 </Link>
                 <div className="invisible absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 transition-opacity duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
@@ -100,7 +100,7 @@ export function Header() {
                 </div>
               </div>
             ) : (
-              <Link key={item.label} href={item.href} className={cn(linkBase, "py-2 text-ink hover:text-accent", active && "text-accent")}>
+              <Link key={item.label} href={item.href} className={cn(linkBase, "py-2 text-white/85 hover:text-white", active && "text-highlight")}>
                 {item.label}
               </Link>
             );
@@ -108,11 +108,11 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-4">
-          <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="hidden items-center gap-2 text-xs font-medium tabular-nums text-muted transition-colors hover:text-ink xl:flex" aria-label={`Call ${site.contact.phoneDisplay}`}>
+          <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="hidden items-center gap-2 text-xs font-medium tabular-nums text-white/70 transition-colors hover:text-white xl:flex" aria-label={`Call ${site.contact.phoneDisplay}`}>
             <Phone className="size-3.5" aria-hidden /> {site.contact.phoneDisplay}
           </TrackedContactLink>
-          <Link href="/plan-my-trip" className="btn-primary hidden px-6 py-3 sm:inline-flex">Enquire</Link>
-          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 p-2 text-ink lg:hidden">
+          <Link href="/plan-my-trip" className="hidden rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:-translate-y-0.5 sm:inline-flex">Enquire</Link>
+          <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "Close menu" : "Open menu"} className="-mr-2 p-2 text-white lg:hidden">
             {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
           </button>
         </div>
@@ -120,15 +120,15 @@ export function Header() {
 
       {/* Mobile drawer — a full-height paper sheet with the nav set large, the way a printed contents page reads. */}
       <div id="mobile-nav" hidden={!open} className="lg:hidden">
-        <div className="container-site max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border pb-10 pt-6">
+        <div className="container-site max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-white/15 pb-10 pt-6">
           <ul>
             {nav.map((item) => (
-              <li key={item.label} className="border-b border-border py-4">
-                <Link href={item.href} className="font-display text-3xl font-normal text-ink">{item.label}</Link>
+              <li key={item.label} className="border-b border-white/15 py-4">
+                <Link href={item.href} className="font-display text-3xl font-normal text-white">{item.label}</Link>
                 {"children" in item && (
                   <ul className="mt-3 space-y-2">
                     {item.children.map((c) => (
-                      <li key={c.href}><Link href={c.href as "/tours"} className="text-sm text-muted hover:text-ink">{c.label}</Link></li>
+                      <li key={c.href}><Link href={c.href as "/tours"} className="text-sm text-white/60 hover:text-white">{c.label}</Link></li>
                     ))}
                   </ul>
                 )}
@@ -136,10 +136,10 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-7 grid gap-3">
-            <Link href="/plan-my-trip" className="btn-primary">Plan my trip</Link>
+            <Link href="/plan-my-trip" className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-ink">Plan my trip</Link>
             <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_menu" className="btn-whatsapp">WhatsApp us</WhatsAppLink>
           </div>
-          <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="mt-5 flex items-center justify-center gap-2 text-sm text-muted"><Phone className="size-4" aria-hidden /> {site.contact.phoneDisplay}</TrackedContactLink>
+          <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="mt-5 flex items-center justify-center gap-2 text-sm text-white/70"><Phone className="size-4" aria-hidden /> {site.contact.phoneDisplay}</TrackedContactLink>
         </div>
       </div>
     </header>

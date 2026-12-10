@@ -44,7 +44,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
 
       <Hero image={heroImg.src} alt={heroImg.alt} title={d.title} subtitle={d.tagline} primaryHref={`/tours#${d.slug}`} primaryLabel={`See ${d.name} tours`} />
 
-      <div className="border-b border-border bg-surface py-4">
+      <div className="pt-6">
         <div className="container-site"><Breadcrumbs items={[{ name: "Destinations", path: "/destinations" }, { name: d.name, path: `/destinations/${d.slug}` }]} /></div>
       </div>
 
@@ -56,10 +56,10 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
             <RichText blocks={d.intro} />
             <p className="mt-6 text-xs text-muted">Updated <time dateTime={d.dateModified}>{formatDate(d.dateModified)}</time></p>
           </div>
-          <dl className="grid h-fit gap-3 rounded-2xl border border-border bg-surface p-6 sm:grid-cols-2 lg:grid-cols-1">
+          <dl className="grid h-fit gap-5 rounded-[2rem] bg-surface p-7 sm:grid-cols-2 lg:grid-cols-1">
             {d.quickFacts.map((f) => (
               <div key={f.label}>
-                <dt className="text-xs font-semibold uppercase tracking-wide text-muted">{f.label}</dt>
+                <dt className="text-sm text-muted">{f.label}</dt>
                 <dd className="mt-0.5 text-sm font-medium text-ink"><InlineText text={f.value} /></dd>
               </div>
             ))}

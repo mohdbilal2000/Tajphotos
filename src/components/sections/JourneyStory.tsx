@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { StaticImageData } from "next/image";
-import { ArrowRight, BookOpen, MapPin, Compass } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, MapPin } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface Chapter {
@@ -20,107 +20,88 @@ export interface Chapter {
 }
 
 /**
- * "A day, then a week" — scroll-led storytelling instead of a grid of rectangles.
- *
- * Desktop: the photograph is pinned (sticky) on the left while the chapters scroll past on the right;
- * whichever chapter is centred in the viewport becomes active, and its photo cross-fades in with a
- * slow push-in, so the page feels like moving through the place rather than past a list of it.
- * Every chapter is also a crossroads: a fact, the city guide, a travel guide (blog) and a tour — the
- * story is how people discover the information, not decoration on top of it.
- *
- * Mobile: no pinning (it fights small screens); each chapter carries its own photo inline.
- * One IntersectionObserver, no scroll listeners; reduced-motion users get instant swaps.
+ * A swipeable rail of full-height story cards: one photograph, one moment, a fact and three ways
+ * onward (city, reading, tour). Native scroll-snap does the swiping, so it is smooth on a phone and
+ * works with a trackpad, arrow keys and the two buttons. Cards beyond the active one sit slightly
+ * back so the eye lands on one at a time.
  */
 export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
   const [active, setActive] = useState(0);
-  const refs = useRef<(HTMLElement | null)[]>([]);
+  const rail = useRef<HTMLUListElement>(null);
+  const cards = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
+    const root = rail.current;
+    if (!root) return;
     const io = new IntersectionObserver(
       (entries) => {
-        for (const e of entries) if (e.isIntersecting) setActive(Number((e.target as HTMLElement).dataset.i));
+        for (const e of entries) if (e.isIntersecting && e.intersectionRatio > 0.6) setActive(Number((e.target as HTMLElement).dataset.i));
       },
-      { rootMargin: "-45% 0px -45% 0px" },
+      { root, threshold: [0.6] },
     );
-    refs.current.forEach((el) => el && io.observe(el));
+    cards.current.forEach((el) => el && io.observe(el));
     return () => io.disconnect();
   }, []);
 
-  return (
-    <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
-      {/* Pinned photograph (desktop) */}
-      <div className="relative hidden lg:block">
-        <div className="sticky top-28 h-[calc(100svh-9rem)] max-h-[46rem] overflow-hidden rounded-[2rem] bg-ink shadow-lift">
-          {chapters.map((c, i) => (
-            <div key={c.title} aria-hidden={i !== active} className={cn("absolute inset-0 transition-opacity duration-1000 ease-out motion-reduce:transition-none", i === active ? "opacity-100" : "opacity-0")}>
-              <Image
-                src={c.image}
-                alt={c.alt}
-                fill
-                sizes="55vw"
-                className={cn("object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none", i === active ? "scale-110" : "scale-100")}
-              />
-            </div>
-          ))}
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-ink/30" />
-          <div className="absolute inset-x-0 top-0 flex items-center justify-between p-6 text-white">
-            <span className="rounded-full bg-white/15 px-3 py-1.5 text-xs font-semibold ring-1 ring-white/25 backdrop-blur">{chapters[active].time}</span>
-            <span className="text-xs font-semibold tabular-nums tracking-[0.2em] text-white/70">
-              {String(active + 1).padStart(2, "0")} / {String(chapters.length).padStart(2, "0")}
-            </span>
-          </div>
-          <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-            <p className="flex items-center gap-1.5 text-xs font-semibold text-white/75"><MapPin className="size-3.5" aria-hidden /> {chapters[active].place}</p>
-            <p className="mt-3 max-w-md font-display text-4xl leading-[1.05]">{chapters[active].title}</p>
-            {/* progress: one segment per chapter */}
-            <div className="mt-6 flex gap-1.5">
-              {chapters.map((c, i) => (
-                <span key={c.title} className={cn("h-1 flex-1 rounded-full transition-colors duration-500", i <= active ? "bg-highlight" : "bg-white/20")} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+  const go = (n: number) => {
+    const el = cards.current[Math.max(0, Math.min(chapters.length - 1, n))];
+    el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  };
 
-      {/* Chapters */}
-      <ol className="relative space-y-6 lg:space-y-[30vh] lg:py-[18vh]">
+  return (
+    <div>
+      <ul ref={rail} aria-label="The trip, one stop at a time" className="-mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12">
         {chapters.map((c, i) => (
           <li
             key={c.title}
             data-i={i}
-            ref={(el) => { refs.current[i] = el; }}
-            className={cn("rounded-[1.75rem] border bg-surface p-6 shadow-soft transition-all duration-700 sm:p-8", i === active ? "border-accent/30 lg:shadow-lift" : "border-border lg:opacity-50")}
+            ref={(el) => { cards.current[i] = el; }}
+            className={cn("relative aspect-[3/4.4] w-[82vw] max-w-[26rem] shrink-0 snap-center overflow-hidden rounded-[2rem] bg-ink text-white transition-all duration-500 sm:w-[24rem]", i === active ? "scale-100" : "scale-[0.96] opacity-80")}
           >
-            <div className="relative mb-6 aspect-[16/10] overflow-hidden rounded-[1.25rem] lg:hidden">
-              <Image src={c.image} alt={c.alt} fill sizes="92vw" className="object-cover" />
-              <span className="absolute left-3 top-3 rounded-full bg-ink/60 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{c.time}</span>
+            <Image src={c.image} alt={c.alt} fill sizes="(min-width:640px) 24rem, 82vw" className={cn("object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none", i === active ? "scale-110" : "scale-100")} />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/10" />
+            <div className="absolute inset-x-0 top-0 flex gap-1.5 p-4" aria-hidden>
+              {chapters.map((x, n) => <span key={x.title} className={cn("h-[3px] flex-1 rounded-full", n <= i ? "bg-white" : "bg-white/30")} />)}
             </div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-accent">
-              <span className="hidden lg:inline">{c.time} ·</span> {c.place}
-            </p>
-            <h3 className="mt-3 font-display text-[1.875rem] font-normal leading-tight text-ink sm:text-[2.25rem]">{c.title}</h3>
-            <p className="mt-4 leading-relaxed text-muted">{c.body}</p>
-            <p className="mt-5 flex gap-3 rounded-2xl bg-bg p-4 text-sm leading-relaxed text-ink">
-              <Compass className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden /> {c.fact}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              <Link href={c.destination.href as "/destinations"} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink/40">
-                <MapPin className="size-3.5 text-accent" aria-hidden /> {c.destination.label}
-              </Link>
-              {c.guide && (
-                <Link href={c.guide.href as "/guides"} className="inline-flex items-center gap-1.5 rounded-full border border-border bg-bg px-3.5 py-2 text-xs font-semibold text-ink transition hover:border-ink/40">
-                  <BookOpen className="size-3.5 text-primary" aria-hidden /> {c.guide.label}
+            <div className="absolute inset-x-0 top-8 flex items-center justify-between px-5 text-sm font-semibold">
+              <span className="rounded-full bg-black/35 px-3 py-1.5 backdrop-blur">{c.time}</span>
+              <span className="inline-flex items-center gap-1 text-white/85"><MapPin className="size-3.5" aria-hidden />{c.place}</span>
+            </div>
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+              <h3 className="font-display text-[1.875rem] font-normal leading-[1.05] sm:text-[2.125rem]">{c.title}</h3>
+              <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-white/80">{c.body}</p>
+              <p className="mt-3 text-[0.8125rem] leading-relaxed text-white/60">{c.fact}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href={c.destination.href as "/destinations"} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 text-xs font-semibold backdrop-blur transition hover:bg-white hover:text-ink">
+                  <MapPin className="size-3.5" aria-hidden /> {c.destination.label}
                 </Link>
-              )}
-              {c.tour && (
-                <Link href={c.tour.href as "/tours"} className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-fg transition hover:bg-primary-hover">
-                  {c.tour.label} <ArrowRight className="size-3.5" aria-hidden />
-                </Link>
-              )}
+                {c.guide && (
+                  <Link href={c.guide.href as "/guides"} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 text-xs font-semibold backdrop-blur transition hover:bg-white hover:text-ink">
+                    <BookOpen className="size-3.5" aria-hidden /> Read first
+                  </Link>
+                )}
+                {c.tour && (
+                  <Link href={c.tour.href as "/tours"} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-semibold text-ink transition hover:-translate-y-0.5">
+                    {c.tour.label} <ArrowRight className="size-3.5" aria-hidden />
+                  </Link>
+                )}
+              </div>
             </div>
           </li>
         ))}
-      </ol>
+      </ul>
+
+      <div className="mt-6 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2" role="group" aria-label="Choose a stop">
+          {chapters.map((c, i) => (
+            <button key={c.title} type="button" onClick={() => go(i)} aria-label={`${c.place}, ${c.time}`} aria-current={i === active} className={cn("h-2.5 rounded-full transition-all", i === active ? "w-8 bg-ink" : "w-2.5 bg-ink/25 hover:bg-ink/50")} />
+          ))}
+        </div>
+        <div className="hidden gap-2 sm:flex">
+          <button type="button" onClick={() => go(active - 1)} disabled={active === 0} aria-label="Previous stop" className="grid size-12 place-items-center rounded-full bg-surface ring-1 ring-border transition hover:bg-ink hover:text-white disabled:opacity-30"><ArrowLeft className="size-5" aria-hidden /></button>
+          <button type="button" onClick={() => go(active + 1)} disabled={active === chapters.length - 1} aria-label="Next stop" className="grid size-12 place-items-center rounded-full bg-surface ring-1 ring-border transition hover:bg-ink hover:text-white disabled:opacity-30"><ArrowRight className="size-5" aria-hidden /></button>
+        </div>
+      </div>
     </div>
   );
 }
