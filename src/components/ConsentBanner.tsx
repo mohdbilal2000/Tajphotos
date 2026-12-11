@@ -83,7 +83,7 @@ export function ConsentBanner() {
         <p className="text-[0.8125rem] leading-relaxed text-ink/85">
           We use cookies for analytics to improve this site. Read our <Link href="/privacy" className="link">privacy policy</Link>. You can change your choice at any time.
         </p>
-        <div className="flex shrink-0 gap-2">
+        <div className="flex shrink-0 gap-2 [&_button]:px-4 [&_button]:py-2 [&_button]:text-sm">
           <Button variant="secondary" onClick={() => choose("denied")}>Reject</Button>
           <Button onClick={() => choose("granted")}>Accept</Button>
         </div>

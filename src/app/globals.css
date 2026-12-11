@@ -306,3 +306,10 @@ body {
   .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
 }
 @media (prefers-reduced-motion: reduce) { .stagger > *, .reveal { animation: none; } }
+
+/* Stories: progress fills over 5s; the photo drifts in slowly. */
+@keyframes story-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes story-drift { from { transform: scale(1); } to { transform: scale(1.08); } }
+.story-bar { animation: story-fill 5s linear forwards; }
+.story-zoom { animation: story-drift 6s ease-out forwards; }
+@media (prefers-reduced-motion: reduce) { .story-bar { animation: none; transform: scaleX(1); } .story-zoom { animation: none; } }
