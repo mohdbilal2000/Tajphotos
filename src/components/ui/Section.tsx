@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * has to be generous enough to actually read as separation.
  */
 export function Section({ className, children, tone = "bg", bleed, ...props }: ComponentProps<"section"> & { tone?: "bg" | "surface" | "ink"; bleed?: boolean }) {
-  const tones = { bg: "bg-bg", surface: "bg-surface", ink: "bg-ink text-bg" };
+  const tones = { bg: "", surface: "bg-surface", ink: "bg-ink text-bg" };
   return (
     <section className={cn("py-16 sm:py-20 lg:py-24", tones[tone], className)} {...props}>
       {bleed ? children : <div className="container-site">{children}</div>}
@@ -38,7 +38,7 @@ export function SectionHeader({
   aside?: ReactNode;
 }) {
   return (
-    <div className={cn(align === "center" && "text-center", className)}>
+    <div className={cn("reveal", align === "center" && "text-center", className)}>
       <div className={cn("gap-8 lg:flex lg:items-end lg:justify-between", align === "center" && "lg:block")}>
         <h2 id={id} className={cn("text-display-2 font-normal", align === "center" ? "mx-auto max-w-3xl" : "max-w-3xl")}>{title}</h2>
         {aside && <div className="mt-6 shrink-0 lg:mt-0">{aside}</div>}

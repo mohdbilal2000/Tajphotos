@@ -56,10 +56,10 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
             key={c.title}
             data-i={i}
             ref={(el) => { cards.current[i] = el; }}
-            className={cn("relative aspect-[3/4.4] w-[82vw] max-w-[26rem] shrink-0 snap-center overflow-hidden rounded-[2rem] bg-ink text-white transition-all duration-500 sm:w-[24rem]", i === active ? "scale-100" : "scale-[0.96] opacity-80")}
+            className={cn("relative aspect-[3/5] w-[82vw] max-w-[26rem] shrink-0 snap-center overflow-hidden rounded-[2rem] bg-ink text-white transition-all duration-500 sm:aspect-[3/4.4] sm:w-[24rem]", i === active ? "scale-100" : "scale-[0.96] opacity-80")}
           >
             <Image src={c.image} alt={c.alt} fill sizes="(min-width:640px) 24rem, 82vw" className={cn("object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none", i === active ? "scale-110" : "scale-100")} />
-            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-ink/10" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 via-45% to-ink/0" />
             <div className="absolute inset-x-0 top-0 flex gap-1.5 p-4" aria-hidden>
               {chapters.map((x, n) => <span key={x.title} className={cn("h-[3px] flex-1 rounded-full", n <= i ? "bg-white" : "bg-white/30")} />)}
             </div>
@@ -68,9 +68,9 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
               <span className="inline-flex items-center gap-1 text-white/85"><MapPin className="size-3.5" aria-hidden />{c.place}</span>
             </div>
             <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
-              <h3 className="font-display text-[1.875rem] font-normal leading-[1.05] sm:text-[2.125rem]">{c.title}</h3>
-              <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-white/80">{c.body}</p>
-              <p className="mt-3 text-[0.8125rem] leading-relaxed text-white/60">{c.fact}</p>
+              <h3 className="font-display text-[1.75rem] leading-[1.05] sm:text-[2.125rem]">{c.title}</h3>
+              <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-white/90">{c.body}</p>
+              <p className="mt-3 hidden text-[0.8125rem] leading-relaxed text-white/65 sm:block">{c.fact}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={c.destination.href as "/destinations"} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 text-xs font-semibold backdrop-blur transition hover:bg-white hover:text-ink">
                   <MapPin className="size-3.5" aria-hidden /> {c.destination.label}
