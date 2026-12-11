@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { guestPhotos, type GuestPhoto } from "@/content/guest-photos";
 import { cn } from "@/lib/utils";
 
@@ -12,10 +13,11 @@ function Row({ photos, reverse }: { photos: GuestPhoto[]; reverse?: boolean }) {
   const strip = (hidden: boolean) => (
     <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-5 pr-5">
       {photos.map((p, i) => (
-        <li key={p.id + hidden} className={cn("shrink-0 rounded-[1.75rem] bg-white p-2 shadow-lift transition-transform duration-500 hover:rotate-0 hover:scale-[1.03]", tilt[i % 4], i % 3 === 0 ? "w-56" : "w-48")}>
+        <li key={p.id + hidden} className={cn("relative shrink-0 rounded-[1.75rem] bg-white p-2 shadow-lift transition-transform duration-500 hover:rotate-0 hover:scale-[1.03]", tilt[i % 4], i % 3 === 0 ? "w-56" : "w-48")}>
           <div className={cn("relative overflow-hidden rounded-[1.25rem] bg-surface-2", i % 2 ? "aspect-[3/4]" : "aspect-[4/5]")}>
             <Image src={p.src} alt={hidden ? "" : p.alt} fill sizes="240px" className="object-cover" />
           </div>
+          <Link href="/tours/taj-mahal-photoshoot" aria-label={hidden ? undefined : `Book a photoshoot: ${p.alt}`} tabIndex={hidden ? -1 : undefined} className="absolute inset-0 rounded-[1.75rem]" />
         </li>
       ))}
     </ul>

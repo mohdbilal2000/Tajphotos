@@ -23,26 +23,26 @@ export default function ContactPage() {
       />
       <Section>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <MessageCircle className="size-6 text-whatsapp-ink" aria-hidden />
             <p className="mt-3 font-semibold text-ink">WhatsApp</p>
             <p className="mt-1 text-sm text-muted">Fastest response, {site.contact.hoursNote.toLowerCase()}</p>
-            <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_page" className="btn-whatsapp mt-4 w-full justify-center">Chat now</WhatsAppLink>
+            <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_page" className="btn-whatsapp mt-4 w-full justify-center after:absolute after:inset-0 after:rounded-[2rem] after:content-['']">Chat now</WhatsAppLink>
           </div>
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <Phone className="size-6 text-primary" aria-hidden />
             <p className="mt-3 font-semibold text-ink">Phone</p>
-            <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="mt-1 block text-sm text-muted hover:text-ink">{site.contact.phoneDisplay}</TrackedContactLink>
+            <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="mt-1 block text-sm text-muted after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] hover:text-ink">{site.contact.phoneDisplay}</TrackedContactLink>
           </div>
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <Mail className="size-6 text-primary" aria-hidden />
             <p className="mt-3 font-semibold text-ink">Email</p>
-            <TrackedContactLink event="email_click" href={`mailto:${site.contact.email}`} className="mt-1 block text-sm text-muted hover:text-ink">{site.contact.email}</TrackedContactLink>
+            <TrackedContactLink event="email_click" href={`mailto:${site.contact.email}`} className="mt-1 block text-sm text-muted after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] hover:text-ink">{site.contact.email}</TrackedContactLink>
           </div>
-          <div className="rounded-2xl border border-border bg-surface p-6">
+          <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <MapPin className="size-6 text-primary" aria-hidden />
             <p className="mt-3 font-semibold text-ink">Office</p>
-            <p className="mt-1 text-sm text-muted">{site.address.streetAddress}, {site.address.addressLocality} {site.address.postalCode}, India</p>
+            <a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${site.address.streetAddress ?? ""} ${site.address.addressLocality} ${site.address.postalCode ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-muted after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] hover:text-ink">{site.address.streetAddress}, {site.address.addressLocality} {site.address.postalCode}, India</a>
           </div>
         </div>
         <div className="mt-8 flex items-center gap-2 text-sm text-muted"><Clock className="size-4" aria-hidden /> {site.contact.hoursNote}</div>

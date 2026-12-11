@@ -60,6 +60,7 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
           >
             <Image src={c.image} alt={c.alt} fill sizes="(min-width:640px) 24rem, 82vw" className={cn("object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none", i === active ? "scale-110" : "scale-100")} />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/85 via-45% to-ink/0" />
+            <Link href={(c.tour?.href ?? c.destination.href) as "/tours"} aria-label={`${c.place}: ${c.title}`} tabIndex={-1} className="absolute inset-0" />
             <div className="absolute inset-x-0 top-0 flex gap-1.5 p-4" aria-hidden>
               {chapters.map((x, n) => <span key={x.title} className={cn("h-[3px] flex-1 rounded-full", n <= i ? "bg-white" : "bg-white/30")} />)}
             </div>
@@ -67,7 +68,7 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
               <span className="rounded-full bg-black/35 px-3 py-1.5 backdrop-blur">{c.time}</span>
               <span className="inline-flex items-center gap-1 text-white/85"><MapPin className="size-3.5" aria-hidden />{c.place}</span>
             </div>
-            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6 [&_a]:pointer-events-auto">
               <h3 className="font-display text-[1.75rem] leading-[1.05] sm:text-[2.125rem]">{c.title}</h3>
               <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-white/90">{c.body}</p>
               <p className="mt-3 hidden text-[0.8125rem] leading-relaxed text-white/65 sm:block">{c.fact}</p>
