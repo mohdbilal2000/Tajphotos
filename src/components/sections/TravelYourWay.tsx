@@ -25,13 +25,13 @@ export function TravelYourWay() {
     <div>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {travellers.map((t) => (
-          <li key={t.who} className="flex flex-col rounded-[1.375rem] border border-border bg-surface p-5 shadow-soft">
+          <li key={t.who} className="relative flex flex-col rounded-[2rem] bg-surface p-6 transition-transform duration-500 active:scale-[0.98] hover:-translate-y-1">
             <span className="flex size-11 items-center justify-center rounded-2xl bg-primary text-primary-fg"><t.icon className="size-5" aria-hidden /></span>
             <h3 className="mt-4 font-display text-xl font-normal text-ink">{t.who}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted">{t.line}</p>
             <div className="mt-auto space-y-1.5 pt-4 text-sm font-semibold">
-              <Link href={t.tour.href as "/tours"} className="flex items-center justify-between gap-2 text-primary hover:underline underline-offset-4">{t.tour.label} <ArrowUpRight className="size-4 shrink-0" aria-hidden /></Link>
-              <Link href={t.guide.href as "/guides"} className="flex items-center justify-between gap-2 text-ink/80 hover:text-ink hover:underline underline-offset-4">{t.guide.label} <ArrowUpRight className="size-4 shrink-0" aria-hidden /></Link>
+              <Link href={t.tour.href as "/tours"} className="flex items-center justify-between gap-2 text-primary after:absolute after:inset-0 after:content-[''] hover:underline underline-offset-4">{t.tour.label} <ArrowUpRight className="size-4 shrink-0" aria-hidden /></Link>
+              <Link href={t.guide.href as "/guides"} className="relative z-10 flex items-center justify-between gap-2 text-ink/80 hover:text-ink hover:underline underline-offset-4">{t.guide.label} <ArrowUpRight className="size-4 shrink-0" aria-hidden /></Link>
             </div>
           </li>
         ))}

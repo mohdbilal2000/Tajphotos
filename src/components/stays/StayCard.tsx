@@ -1,5 +1,7 @@
 import Image from "next/image";
 import { MapPin } from "lucide-react";
+import { WhatsAppLink } from "@/components/WhatsAppLink";
+import { site } from "@/config/site";
 import type { Stay } from "@/content/types";
 import { stayTierLabel } from "@/content/stays";
 import { getImage } from "@/content/images";
@@ -22,7 +24,7 @@ import { cn, withoutBlur } from "@/lib/utils";
 export function StayCard({ stay, className, eager, blur = true }: { stay: Stay; className?: string; eager?: boolean; blur?: boolean }) {
   const img = getImage(stay.image);
   return (
-    <article className={cn("group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift", className)}>
+    <article className={cn("group relative flex flex-col overflow-hidden rounded-[2rem] bg-surface transition-all duration-500 active:scale-[0.99] hover:-translate-y-1", className)}>
       <div className="figure relative aspect-[4/3] w-full">
         <Image
           src={blur ? img.src : withoutBlur(img.src)}
@@ -39,9 +41,12 @@ export function StayCard({ stay, className, eager, blur = true }: { stay: Stay; 
       <div className="flex flex-1 flex-col p-5">
       <p className="text-[0.6875rem] italic leading-relaxed text-muted">Pictured: {img.subject.charAt(0).toLowerCase() + img.subject.slice(1)}.</p>
 
-      <h3 className="mt-3 font-sans text-lg font-semibold leading-snug tracking-tight text-ink">{stay.name}</h3>
+      <h3 className="mt-3 font-sans text-lg font-semibold leading-snug tracking-tight text-ink">
+        <WhatsAppLink message={`Hi ${site.name}! Is ${stay.name} in ${stay.city} available on my dates?`} event="whatsapp_click_stay" className="after:absolute after:inset-0 after:content-['']">{stay.name}</WhatsAppLink>
+      </h3>
       <p className="mt-2.5 font-display text-lg italic leading-snug text-ink/80">{stay.oneLine}</p>
       <p className="mt-4 grow text-sm leading-relaxed text-muted">{stay.detail}</p>
+      <p className="mt-4 text-sm font-semibold text-whatsapp-ink">Ask if it is free on your dates →</p>
 
       <div className="mt-5 rounded-xl bg-bg p-3.5">
         <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-muted">What you remember</p>
