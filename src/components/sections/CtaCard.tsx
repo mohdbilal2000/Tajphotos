@@ -32,23 +32,23 @@ export function CtaCard({
    */
   headingLevel?: "h2" | "h3";
 }) {
+  const msg = `Hi ${site.name}! I'm interested in ${tourSlug ? `the ${tourSlug.replace(/-/g, " ")}` : "planning a trip"}. Could you help?`;
   return (
-    <aside className={cn("overflow-hidden rounded-3xl bg-ink px-6 py-12 text-bg shadow-lift sm:px-12 sm:py-14", className)}>
-      <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+    <aside className={cn("overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-10", className)}>
+      <div className="grid gap-6">
         <div>
-          
-          <Heading className="mt-6 max-w-2xl font-display text-display-3 font-normal">{title}</Heading>
+          <Heading className="!mt-0 max-w-2xl !font-display text-display-3 !font-light !text-white">{title}</Heading>
           {text && (
-            <p className="mt-5 max-w-xl leading-relaxed text-bg/75">
+            <p className="mt-3 max-w-xl !text-[0.9375rem] leading-relaxed !text-white/75">
               <InlineText text={text} />
             </p>
           )}
         </div>
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
-          <WhatsAppLink message={`Hi ${site.name}! I'm interested in ${tourSlug ? `the ${tourSlug.replace(/-/g, " ")}` : "planning a trip"}. Could you help?`} className="btn-whatsapp" event="whatsapp_click_cta">
+        <div className="flex flex-wrap items-center gap-3">
+          <WhatsAppLink message={msg} event="whatsapp_click_cta" className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold !text-ink !no-underline transition hover:-translate-y-0.5">
             Chat on WhatsApp
           </WhatsAppLink>
-          <ButtonLink href={tourSlug ? (`/tours/${tourSlug}` as "/tours") : "/plan-my-trip"} variant="secondary" className="border-white/30 bg-white text-ink hover:border-white">
+          <ButtonLink href={tourSlug ? (`/tours/${tourSlug}` as "/tours") : "/plan-my-trip"} variant="secondary" className="!rounded-full !border-white/30 !bg-white !px-6 !py-3.5 !text-ink !no-underline">
             {label ?? (tourSlug ? "See this tour" : "Plan my trip")} <ArrowRight className="size-4" aria-hidden />
           </ButtonLink>
         </div>
