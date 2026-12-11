@@ -8,7 +8,7 @@ const destination: Destination = {
   tagline: "Home to the Taj Mahal, Agra Fort and Fatehpur Sikri on India's Golden Triangle.",
   summary: "Agra is home to the Taj Mahal, Agra Fort and Fatehpur Sikri, 230 km from Delhi. Get opening hours, ticket prices, and the best way to visit in a day.",
   heroImage: "taj-mahal-wide-1",
-  gallery: ["agra-fort-1", "agra-itimad-1", "agra-fatehpur-sikri-1", "taj-mahal-sunrise-1"],
+  gallery: ["agra-fort-1", "agra-itimad-1", "agra-fatehpur-sikri-1", "taj-mahal-sunrise-1", "agra-fatehpur-sikri-2", "agra-fort-2"],
   region: "Uttar Pradesh, India",
   geo: { latitude: 27.1767, longitude: 78.0081 },
   quickFacts: [{ label: "Best time to visit", value: "October to March" }, { label: "Nearest airport", value: "Agra Airport (AGR), 13 km from the city centre; most visitors fly into Delhi instead" }, { label: "Distance from Delhi", value: "230-240 km (3-4 hours by road)" }, { label: "Time zone", value: "IST (UTC+5:30)" }, { label: "Taj Mahal weekly closure", value: "Closed every Friday" }, { label: "Fastest train from Delhi", value: "Gatimaan Express, 1h 40m" }],

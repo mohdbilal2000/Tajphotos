@@ -14,12 +14,8 @@ const tour: Tour = {
   "destinations": [
     "agra"
   ],
-  "heroImage": "taj-mahal-couple-1",
-  "gallery": [
-    "taj-mahal-sunrise-1",
-    "taj-mahal-mist-1",
-    "taj-mahal-wide-1"
-  ],
+  "heroImage": "taj-photoshoot-arch-1",
+  "gallery": ["taj-photoshoot-steps-1", "taj-photoshoot-corridor-1", "taj-photoshoot-dance-1", "taj-photoshoot-couple-1"],
   "highlights": [
     "A session of two hours or more, timed for sunrise",
     "200+ high-resolution photos, with 30 edited images that you choose",

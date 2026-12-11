@@ -8,7 +8,7 @@ const destination: Destination = {
   tagline: "The Pink City of Rajasthan — forts, palaces and bazaars, 280 km from Delhi and Agra.",
   summary: "Plan your Jaipur trip: Amber Fort, City Palace, Hawa Mahal and Jantar Mantar, best months to visit, and how to reach Jaipur from Delhi by road, rail or air.",
   heroImage: "jaipur-hawa-mahal-1",
-  gallery: ["jaipur-amber-fort-1", "jaipur-city-palace-1", "jaipur-jantar-mantar-1", "jaipur-nahargarh-1"],
+  gallery: ["jaipur-amber-fort-1", "jaipur-city-palace-1", "jaipur-jantar-mantar-1", "jaipur-nahargarh-1", "jaipur-hawa-mahal-2", "jaipur-hawa-mahal-3", "jaipur-jal-mahal-1", "jaipur-patrika-gate-1", "jaipur-albert-hall-1"],
   region: "Rajasthan, India",
   geo: { latitude: 26.9124, longitude: 75.7873 },
   quickFacts: [{ label: "Best time to visit", value: "October to March" }, { label: "Nearest airport", value: "Jaipur International Airport (JAI), 13 km from city centre" }, { label: "Distance from Delhi", value: "280 km (5-6 hours by road)" }, { label: "Distance from Agra", value: "240 km (5 hours by road)" }, { label: "Time zone", value: "IST (UTC+5:30)" }, { label: "Known for", value: "Amber Fort, City Palace, Hawa Mahal, Jantar Mantar" }],

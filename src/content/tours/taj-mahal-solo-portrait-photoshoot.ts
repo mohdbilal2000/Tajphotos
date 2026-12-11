@@ -14,12 +14,8 @@ const tour: Tour = {
   "destinations": [
     "agra"
   ],
-  "heroImage": "taj-mahal-sunrise-2",
-  "gallery": [
-    "taj-mahal-wide-1",
-    "taj-mahal-detail-1",
-    "taj-mahal-sunrise-1"
-  ],
+  "heroImage": "taj-photoshoot-portrait-1",
+  "gallery": ["taj-photoshoot-lehenga-1", "taj-photoshoot-lawn-1", "taj-photoshoot-arch-1"],
   "highlights": [
     "One-hour private session for one person",
     "A Government-authorised photographer who directs pose, hands and expression",

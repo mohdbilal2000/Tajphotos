@@ -21,7 +21,7 @@ const tour: Tour = {
   priceNote: "starting price per person; every tour is custom-quoted on WhatsApp for your dates, group and hotels",
   priceTiers: [{ label: "Solo traveller", usd: 680, note: "1 traveller, private car" }, { label: "2 travellers", usd: 420, note: "per person, twin-sharing" }, { label: "4 travellers", usd: 365, note: "per person, group of 4" }, { label: "6 travellers", usd: 325, note: "per person, group of 6" }],
   heroImage: "taj-mahal-sunrise-1",
-  gallery: ["delhi-humayun-tomb-1", "agra-fort-1", "jaipur-amber-fort-1"],
+  gallery: ["delhi-humayun-tomb-3", "agra-fort-2", "jaipur-hawa-mahal-2", "jaipur-jal-mahal-1"],
   highlights: [
     "Bookings taken even 1–2 days before you start, for the guide, the car and the hotels",
     "Government-licensed guide at every city, and a professional chauffeur-driver for all 4 days",

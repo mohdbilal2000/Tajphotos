@@ -16,7 +16,7 @@ const tour: Tour = {
   priceNote: "per person, private tour, based on 2 travellers sharing",
   priceTiers: [{ label: "Solo traveller", usd: 1180, note: "1 person, private car and guide throughout" }, { label: "2 travellers", usd: 780, note: "most booked - private car and guide throughout" }, { label: "4 travellers", usd: 650, note: "private car/SUV, shared per person" }, { label: "6 travellers", usd: 590, note: "private tempo traveller, shared per person" }],
   heroImage: "udaipur-lake-pichola-1",
-  gallery: ["taj-mahal-wide-1", "jaipur-city-palace-1", "udaipur-city-palace-1"],
+  gallery: ["delhi-humayun-tomb-3", "agra-fort-2", "jaipur-hawa-mahal-2", "jaipur-jal-mahal-1"],
   highlights: ["Golden Triangle plus Udaipur in 7 days - Delhi, Agra, Jaipur and Udaipur, start to finish", "Sunrise visit to the Taj Mahal on day 3, avoiding the Friday closure by design", "Amber Fort by jeep, not elephant - the ethical way up the hill", "Jaipur to Udaipur by air, cutting a 6-7 hour road transfer to about 1 hour", "Sunset boat ride on Lake Pichola with City Palace views from the water", "City Palace visits in both Jaipur and Udaipur, plus Fatehpur Sikri en route", "Private air-conditioned car and English-speaking local guides in every city", "6 nights in 3-4 star hotels with daily breakfast included"],
   itinerary: [
     { day: 1, title: "Arrive Delhi", summary: "Airport pickup and a half-day orientation tour of Old and New Delhi.", details: ["Private pickup from IGI Airport or your Delhi hotel on arrival", "Afternoon tour: Humayun's Tomb, a drive past India Gate and Rashtrapati Bhavan, and Chandni Chowk in Old Delhi", "Check in to your Delhi hotel; evening at leisure", "Overnight in Delhi"], meals: "Breakfast not included on day 1", stay: "Delhi" },

@@ -15,8 +15,8 @@ const tour: Tour = {
   priceFrom: { usd: 49 },
   priceNote: "per person, private session, tiered by duration and number of edited photos",
   priceTiers: [{ label: "Quick Capture", usd: 49, note: "30 minutes, 1 location, 15 edited photos, delivered in 24-48 hours" }, { label: "Sunrise Session", usd: 99, note: "1 hour at gate-opening, 2-3 locations, 30 edited photos" }, { label: "Couple / Pre-Wedding", usd: 199, note: "2 hours, multiple locations, 1 outfit change, 50+ edited photos, photographer plus assistant" }],
-  heroImage: "taj-mahal-detail-1",
-  gallery: ["taj-mahal-couple-1", "taj-mahal-sunrise-2", "taj-mahal-wide-1"],
+  heroImage: "taj-photoshoot-couple-1",
+  gallery: ["taj-photoshoot-proposal-1", "taj-photoshoot-dance-1", "taj-photoshoot-lehenga-1", "taj-photoshoot-lawn-1"],
   highlights: ["Private photoshoot with a professional local photographer, no group tour attached", "Three tiers from a 30-minute Quick Capture ($49) to a 2-hour Couple/Pre-wedding session ($199)", "Sunrise sessions timed to the Taj Mahal's gate-opening, 30 minutes before sunrise, for soft light and thin crowds", "Coverage of iconic vantage points including the marble bench, reflecting pool and Charbagh gardens", "Fully edited, high-resolution digital photos delivered within 24-48 hours", "Ideal for proposals, honeymooners, families and solo travellers already in Agra", "All shots handheld and ASI-compliant - no tripods, monopods or drones needed", "Optional add-ons: extra locations, an outfit change and a Mehtab Bagh sunset backdrop"],
   itinerary: [
     { day: 1, title: "Quick Capture Package (30 Minutes) - $49", summary: "A fast, focused session at one iconic spot, ideal for solo travellers and quick keepsake shots.", details: ["06:00 AM - Meet your photographer at the Taj Mahal's West or East Gate (your choice at booking)", "06:05 AM - Walk together to the marble bench or reflecting pool for a 20-minute guided shot session", "06:25 AM - Session wraps; you are free to continue exploring the complex on your own", "Within 24-48 hours - Receive 15 fully edited, high-resolution digital photos via download link"] },

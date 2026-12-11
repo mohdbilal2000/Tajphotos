@@ -8,7 +8,7 @@ const destination: Destination = {
   tagline: "Mughal forts, colonial avenues, and the gateway to your Golden Triangle trip",
   summary: "Plan your Delhi visit: top attractions like Red Fort and Humayun's Tomb, best months to go, and how to reach Agra by Gatimaan Express or road.",
   heroImage: "delhi-red-fort-1",
-  gallery: ["delhi-humayun-tomb-1", "delhi-qutub-minar-1", "delhi-india-gate-1", "delhi-chandni-chowk-1"],
+  gallery: ["delhi-humayun-tomb-1", "delhi-qutub-minar-1", "delhi-india-gate-1", "delhi-chandni-chowk-1", "delhi-humayun-tomb-2", "delhi-humayun-tomb-3", "delhi-humayun-tomb-4", "delhi-humayun-tomb-5"],
   region: "National Capital Territory, India",
   geo: { latitude: 28.6139, longitude: 77.209 },
   quickFacts: [{ label: "Best time to visit", value: "October to March" }, { label: "Nearest airport", value: "Indira Gandhi International Airport (DEL)" }, { label: "Distance to Agra", value: "230-240 km (3-4 hrs by road, 1h 40m by Gatimaan Express)" }, { label: "Time zone", value: "IST (UTC+5:30)" }, { label: "Languages", value: "Hindi and English widely spoken" }, { label: "UNESCO sites in Delhi", value: "Red Fort, Humayun's Tomb, Qutub Minar" }],

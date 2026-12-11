@@ -14,12 +14,8 @@ const tour: Tour = {
   "destinations": [
     "agra"
   ],
-  "heroImage": "taj-mahal-couple-1",
-  "gallery": [
-    "taj-mahal-wide-1",
-    "agra-fort-1",
-    "taj-mahal-mist-1"
-  ],
+  "heroImage": "taj-photoshoot-guests-1",
+  "gallery": ["taj-photoshoot-couple-1", "taj-photoshoot-steps-1", "taj-photoshoot-lawn-1"],
   "highlights": [
     "Government-licensed guide for Agra Fort, Mehtab Bagh and Itimad-ud-Daulah",
     "Government-authorised photographer with you at every monument",
