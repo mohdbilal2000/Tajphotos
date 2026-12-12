@@ -99,7 +99,7 @@ export function Footer() {
       {/* The wordmark set as a full-width rule of type — the one piece of unashamed display typography
           in the footer, and the cheapest way to make a page end deliberately rather than just stop. */}
       <div className="container-site overflow-hidden pb-6" aria-hidden>
-        <p className="select-none whitespace-nowrap font-display text-[16vw] leading-[0.85] tracking-[-0.03em] text-ink/[0.07]">Taj<i className="font-light">photos</i></p>
+        <p className="select-none whitespace-nowrap text-[17vw] font-extrabold leading-[0.9] tracking-[-0.05em] text-ink/[0.07]">tajphotos</p>
       </div>
 
       <div className="border-t border-border">

@@ -50,7 +50,7 @@ const display = Newsreader({
   // photograph (the LCP element) for bandwidth on mobile. `display: swap` still paints text at once.
   preload: false,
 });
-const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo", display: "optional", weight: "variable" });
+const archivo = Archivo({ subsets: ["latin", "latin-ext"], variable: "--font-archivo", display: "optional", weight: "variable" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

@@ -15,13 +15,22 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-/** Mark and wordmark. `tone` is the ground it sits on: dark ground gets brass and white, light ground sandstone and ink. */
+/**
+ * The wordmark: lowercase "tajphotos" in heavy Archivo, where the dot over the j is a brass sun.
+ * The j is the dotless ȷ (latin-ext) with a drawn dot, so screen readers get "TajPhotos" from the
+ * sr-only text instead. `tone` is the ground it sits on.
+ */
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   return (
-    <Link href="/" translate="no" aria-label={`${site.name} home`} className={cn("group inline-flex items-center gap-3", tone === "dark" ? "text-white" : "text-ink", className)}>
-      <LogoMark className={cn("size-9 transition-transform duration-500 group-hover:rotate-[-12deg]", tone === "dark" ? "text-highlight" : "text-accent")} />
-      <span className="font-display text-[1.75rem] leading-none tracking-[-0.015em]">
-        Taj<i className="font-light">photos</i>
+    <Link href="/" translate="no" aria-label={`${site.name} home`} className={cn("group inline-flex items-center", tone === "dark" ? "text-white" : "text-ink", className)}>
+      <span className="sr-only">{site.name}</span>
+      <span aria-hidden className="font-sans text-[2rem] font-extrabold leading-none tracking-[-0.04em]">
+        ta
+        <span className="relative inline-block">
+          ȷ
+          <span className={cn("absolute left-[0.075em] top-[0.02em] size-[0.19em] rounded-full transition-transform duration-500 group-hover:-translate-y-1", tone === "dark" ? "bg-highlight" : "bg-accent")} />
+        </span>
+        <span className="font-medium">photos</span>
       </span>
     </Link>
   );
