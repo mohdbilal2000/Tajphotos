@@ -10,7 +10,7 @@ Copy everything below exactly as written. Google and AI engines match the busine
 | Name | **TajPhotos** (no extra keywords, or Google may suspend the listing) |
 | Phone | +91 89097 41833 |
 | Website | https://tajphotos.com |
-| Email | hello@tajphotos.com (set up mailbox first; see section 7) |
+| Email | info@tajphotos.com (set up mailbox first; see section 7) |
 | Address | **Your real address.** Use a service-area business with the address hidden if you work from home. Then send it to me so the website matches. |
 | Service area | Agra, Delhi, Jaipur, Udaipur |
 | Hours | Every day, 7:00 AM – 11:00 PM |
