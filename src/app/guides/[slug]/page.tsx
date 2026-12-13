@@ -9,11 +9,12 @@ import { RichText, FaqList } from "@/components/content/RichText";
 import { TourCardRow } from "@/components/tours/TourCard";
 import { ArticleCard } from "@/components/guides/ArticleCard";
 import { CtaCard } from "@/components/sections/CtaCard";
+import { ReaderControls } from "@/components/guides/ReaderControls";
 import { JsonLd } from "@/components/JsonLd";
+import { slugify } from "@/lib/utils";
 import Link from "next/link";
 import { buildMetadata, articleJsonLd, faqJsonLd, graph, webPageJsonLd } from "@/lib/seo";
 import { absoluteUrl, blockWordCount, formatDate, readingTime } from "@/lib/utils";
-import { CalendarClock, RefreshCcw } from "lucide-react";
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }));
@@ -50,62 +51,67 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         )}
       />
 
-      <div className="relative flex min-h-[46vh] items-end overflow-hidden bg-ink">
+      <div aria-hidden className="read-progress" />
+
+      <header className="relative flex min-h-[62svh] items-end overflow-hidden bg-ink">
         <Image src={heroImg.src} alt={heroImg.alt} preload fetchPriority="high" sizes="100vw" className="absolute inset-0 -z-20 size-full object-cover" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
-        <div className="container-site relative py-10 text-white">
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/5" />
+        <div className="container-site relative pb-12 pt-28 text-white">
           <Breadcrumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} light />
-          <h1 className="mt-3 max-w-3xl text-shadow-hero text-3xl font-semibold sm:text-5xl">{g.title}</h1>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/85">
-            <span>By <Link href={`/about#${author.slug}`} rel="author" className="underline-offset-4 hover:underline">{author.name}</Link>, {author.role}</span>
-            <span className="inline-flex items-center gap-1.5"><RefreshCcw className="size-3.5" aria-hidden /> Updated <time dateTime={g.dateModified}>{formatDate(g.dateModified)}</time></span>
-            <span className="inline-flex items-center gap-1.5"><CalendarClock className="size-3.5" aria-hidden /> {readingTime(words)} min read</span>
-          </div>
+          <p className="mt-6 text-sm font-semibold capitalize text-highlight">{g.category.replace(/-/g, " ")} · {readingTime(words)} min read</p>
+          <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-tight text-shadow-hero">{g.title}</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{g.summary}</p>
         </div>
-      </div>
+      </header>
 
-      <div className="container-site grid gap-12 py-12 lg:grid-cols-[1fr_18rem]">
-        <article className="min-w-0 max-w-[720px]">
-          <div className="rounded-2xl border border-accent/30 bg-accent/5 p-5">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent">Key takeaways</p>
-            <ul className="speakable mt-2.5 space-y-1.5 text-sm text-ink/90">
-              {g.keyTakeaways.map((k, i) => <li key={i}>• {k}</li>)}
-            </ul>
-          </div>
-
-          <RichText blocks={g.body} className="mt-8" />
-
-          <div className="mt-10">
-            <h2 className="text-2xl font-semibold">Frequently asked questions</h2>
-            <FaqList items={g.faqs} className="mt-6" />
-          </div>
-
-          {g.sources && g.sources.length > 0 && (
-            <div className="mt-8 border-t border-border pt-6 text-sm text-muted">
-              <p className="font-semibold text-ink">Sources</p>
-              <ul className="mt-2 space-y-1">
-                {g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.title}</a></li>)}
-              </ul>
-            </div>
-          )}
-        </article>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-6">
-            <div className="rounded-2xl border border-border bg-surface p-5">
-              <p className="text-sm font-semibold text-ink"><Link href={`/about#${author.slug}`} rel="author" className="hover:underline">{author.name}</Link></p>
-              <p className="text-xs text-muted">{author.role} · {author.years} yrs experience</p>
-            </div>
-            {related.length > 0 && (
-              <div className="rounded-2xl border border-border bg-surface p-5">
-                <p className="text-sm font-semibold text-ink">Related tour</p>
-                {related.slice(0, 1).map((t) => (
-                  <Link key={t.slug} href={`/tours/${t.slug}`} className="mt-2 block text-sm font-medium text-primary hover:underline">{t.shortTitle ?? t.title} →</Link>
+      <div id="reader" data-size="m" data-mode="day" className="reader">
+        <div className="container-site grid gap-10 py-10 lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-16 lg:py-16">
+          <aside className="hidden lg:block">
+            <nav aria-label="In this guide" className="sticky top-28 text-sm">
+              <p className="font-semibold text-[var(--reader-ink)]">In this guide</p>
+              <ol className="reader-toc mt-3 space-y-2.5">
+                {g.body.filter((b): b is Extract<typeof b, { type: "h2" }> => b.type === "h2").map((h) => (
+                  <li key={h.text}><a href={`#${h.id ?? slugify(h.text)}`} className="block leading-snug text-[var(--reader-muted)] transition hover:text-[var(--reader-ink)]">{h.text}</a></li>
                 ))}
+              </ol>
+            </nav>
+          </aside>
+
+          <article className="reader-col min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[var(--reader-rule)] pb-5 text-sm text-[var(--reader-muted)]">
+              <span>
+                By <Link href={`/about#${author.slug}`} rel="author" className="font-semibold text-[var(--reader-ink)] hover:underline">{author.name}</Link>
+                {" · "}Updated <time dateTime={g.dateModified}>{formatDate(g.dateModified)}</time>
+              </span>
+              <ReaderControls />
+            </div>
+
+            <section aria-label="In 30 seconds" className="reader-tldr mt-8">
+              <p className="text-sm font-semibold text-highlight">In 30 seconds</p>
+              <ol className="speakable mt-4 space-y-3">
+                {g.keyTakeaways.map((k, i) => (
+                  <li key={i} className="flex gap-4"><span className="font-display text-2xl leading-none text-highlight">{i + 1}</span><span>{k}</span></li>
+                ))}
+              </ol>
+            </section>
+
+            <RichText blocks={g.body} className="reader-body mt-10" />
+
+            <div className="mt-14">
+              <h2 className="font-display text-3xl text-[var(--reader-ink)]">Questions people ask</h2>
+              <FaqList items={g.faqs} className="mt-6" />
+            </div>
+
+            {g.sources && g.sources.length > 0 && (
+              <div className="mt-10 border-t border-[var(--reader-rule)] pt-6 text-sm text-[var(--reader-muted)]">
+                <p className="font-semibold text-[var(--reader-ink)]">Sources</p>
+                <ul className="mt-2 space-y-1">
+                  {g.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.title}</a></li>)}
+                </ul>
               </div>
             )}
-          </div>
-        </aside>
+          </article>
+        </div>
       </div>
 
       {related.length > 0 && (
