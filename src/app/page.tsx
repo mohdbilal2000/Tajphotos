@@ -10,6 +10,8 @@ import { transport, tajMahal } from "@/content/facts";
 import { JourneyStory, type Chapter } from "@/components/sections/JourneyStory";
 import { StoriesRow } from "@/components/sections/StoriesRow";
 import { GuestWall } from "@/components/sections/GuestWall";
+import { PinGrid } from "@/components/discover/DiscoverFeed";
+import { buildFeed } from "@/lib/feed";
 import { ArrivalPlanner } from "@/components/sections/ArrivalPlanner";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { TourCard } from "@/components/tours/TourCard";
@@ -146,6 +148,20 @@ export default function Home() {
             <p className="max-w-md text-sm leading-relaxed text-white/65">
               Landing in a day or two? We take late bookings, subject to availability. <Link href={"/tours/last-minute-golden-triangle-tour" as "/tours"} className="font-semibold text-white underline decoration-white/40 underline-offset-4">See the last-minute tour</Link>.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------ The wall ------------------------------ */}
+      <section className="py-16 sm:py-24">
+        <div className="container-site">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-tight">Save what moves you.</h2>
+            <Link href="/discover" className="arrow-link">Open the full wall <ArrowRight className="size-4" aria-hidden /></Link>
+          </div>
+          <PinGrid items={buildFeed().slice(0, 15)} className="mt-10" />
+          <div className="mt-6 text-center">
+            <Link href="/discover" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5">See more pins <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
         </div>
       </section>

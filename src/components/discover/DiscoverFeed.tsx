@@ -9,7 +9,7 @@ import { ShortlistButton } from "@/components/shortlist/ShortlistButton";
 import { cn } from "@/lib/utils";
 
 export interface FeedItem {
-  kind: "guide" | "tour";
+  kind: "guide" | "tour" | "photo";
   href: string;
   slug: string;
   title: string;
@@ -36,9 +36,57 @@ export const TOPICS = [
   { key: "tours", label: "Tours" },
 ] as const;
 
-// Varied heights are what make a masonry wall read as a feed rather than a grid of rectangles.
-const SHAPES = ["aspect-[4/5]", "aspect-square", "aspect-[3/4]", "aspect-[4/3]", "aspect-[2/3]", "aspect-[5/6]"];
-const shape = (slug: string) => SHAPES[[...slug].reduce((n, c) => n + c.charCodeAt(0), 0) % SHAPES.length];
+/**
+ * Real Pinterest proportions: photos keep their own shape (tall or wide, clamped so nothing is a
+ * sliver); tours and guides take a varied shape from their slug, so the wall mixes vertical and
+ * horizontal pins.
+ */
+const SHAPES = [3 / 4, 2 / 3, 4 / 5, 1, 4 / 3, 3 / 2];
+function ratio(it: FeedItem) {
+  if (it.kind === "photo") return Math.min(1.5, Math.max(2 / 3, it.image.width / it.image.height));
+  return SHAPES[[...it.slug].reduce((n, c) => n + c.charCodeAt(0), 0) % SHAPES.length];
+}
+
+/** The pin wall itself, without filters: used by /discover and the homepage preview. */
+export function PinGrid({ items, className }: { items: FeedItem[]; className?: string }) {
+  return (
+    <ul className={cn("columns-2 gap-3 sm:columns-3 sm:gap-4 lg:columns-4 xl:columns-5", className)}>
+      {items.map((it) => (
+        <li key={it.href + it.slug} className="group relative mb-3 break-inside-avoid sm:mb-4">
+          <div className="relative overflow-hidden rounded-[1.25rem] bg-surface-2 transition-transform duration-300 group-active:scale-[0.98]" style={{ aspectRatio: ratio(it) }}>
+            <Image src={it.image} alt={it.alt} fill sizes="(min-width: 1280px) 18vw, (min-width: 1024px) 22vw, (min-width: 640px) 31vw, 47vw" className="object-cover transition-transform duration-[900ms] group-hover:scale-105" />
+            <div aria-hidden className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/20" />
+            {it.kind !== "photo" && (
+              <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[0.6875rem] font-semibold text-ink">
+                {it.kind === "tour" ? <Map className="size-3" aria-hidden /> : <BookOpen className="size-3" aria-hidden />}
+                {it.kind === "tour" ? "Tour" : "Guide"}
+              </span>
+            )}
+            {it.kind === "photo" && (
+              <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2.5 pt-8 text-[0.8125rem] font-semibold leading-snug text-white">
+                {it.title}<span className="block text-[0.6875rem] font-normal opacity-80">{it.meta}</span>
+              </p>
+            )}
+            {it.kind === "tour" && <ShortlistButton item={{ slug: it.slug, name: it.title, usd: it.usd ?? 0 }} className="absolute right-2 top-2 z-10 !size-9" />}
+          </div>
+          {it.kind === "photo" ? (
+            <Link href={it.href as "/guides"} aria-label={`${it.title}, ${it.meta}`} className="absolute inset-0" />
+          ) : (
+            <div className="px-1 pt-2">
+              <h3 className="line-clamp-2 font-sans text-[0.9375rem] font-semibold leading-snug text-ink">
+                <Link href={it.href as "/guides"} className="after:absolute after:inset-0 after:content-['']">{it.title}</Link>
+              </h3>
+              <p className="mt-0.5 flex items-center justify-between text-xs text-muted">
+                <span>{it.meta}</span>
+                <ArrowUpRight className="size-3.5 opacity-0 transition group-hover:opacity-100" aria-hidden />
+              </p>
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
 export function DiscoverFeed({ items }: { items: FeedItem[] }) {
   const [topic, setTopic] = useState<string>("all");
@@ -79,32 +127,7 @@ export function DiscoverFeed({ items }: { items: FeedItem[] }) {
 
       <p className="mt-4 text-sm text-muted" aria-live="polite">{shown.length} {shown.length === 1 ? "pin" : "pins"}</p>
 
-      <ul className="mt-4 columns-2 gap-4 sm:columns-3 lg:columns-4">
-        {shown.map((it) => (
-          <li key={it.href} className="group relative mb-4 break-inside-avoid">
-            <article className="overflow-hidden rounded-[1.25rem] border border-border bg-surface shadow-soft transition duration-500 hover:-translate-y-0.5 hover:shadow-lift">
-              <div className={cn("relative overflow-hidden", shape(it.slug))}>
-                <Image src={it.image} alt={it.alt} fill sizes="(min-width: 1024px) 22vw, (min-width: 640px) 31vw, 46vw" className="object-cover transition-transform duration-[900ms] group-hover:scale-105" />
-                <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-[0.625rem] font-semibold uppercase tracking-wide text-white backdrop-blur">
-                  {it.kind === "tour" ? <Map className="size-3" aria-hidden /> : <BookOpen className="size-3" aria-hidden />}
-                  {it.kind === "tour" ? "Journey" : "Guide"}
-                </span>
-                {it.kind === "tour" && <ShortlistButton item={{ slug: it.slug, name: it.title, usd: it.usd ?? 0 }} className="absolute right-2 top-2 !size-9" />}
-              </div>
-              <div className="p-3.5">
-                <h2 className="font-display text-[1.0625rem] font-normal leading-snug text-ink">
-                  <Link href={it.href as "/guides"} className="after:absolute after:inset-0 after:content-['']">{it.title}</Link>
-                </h2>
-                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-muted">{it.blurb}</p>
-                <p className="mt-2.5 flex items-center justify-between text-xs font-semibold text-primary">
-                  <span>{it.meta ?? (it.kind === "tour" ? "Custom quote" : "Read the guide")}</span>
-                  <ArrowUpRight className="size-4" aria-hidden />
-                </p>
-              </div>
-            </article>
-          </li>
-        ))}
-      </ul>
+      <PinGrid items={shown} className="mt-4" />
     </div>
   );
 }
