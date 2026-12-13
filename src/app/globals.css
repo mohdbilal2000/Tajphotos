@@ -1,4 +1,3 @@
-@import "leaflet/dist/leaflet.css";
 @import "tailwindcss";
 
 /* ------------------------------------------------------------------------------------------------
@@ -276,10 +275,19 @@ body { top: 0 !important; }
 .day-scrub:focus-visible { outline: none; }
 .day-scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 8px rgb(255 255 255 / 0.4); }
 
-/* Leaflet tooltips styled to match the site. */
-.atlas-tip { background: #141210; color: #fff; border: 0; border-radius: 9999px; padding: 4px 10px; font: 600 12px/1.2 var(--font-archivo, sans-serif); box-shadow: 0 4px 12px rgb(0 0 0 / .3); }
-.atlas-tip::before { display: none; }
-.leaflet-container { font-family: inherit; }
+/* Atlas map pins (MapLibre DOM markers). City pills always; monument photos only when zoomed in. */
+.atlas-city { background: #141210; color: #fff; border: 2px solid #fff; border-radius: 9999px; padding: 5px 12px; font: 700 12px/1.2 var(--font-archivo, sans-serif); box-shadow: 0 6px 16px rgb(0 0 0 / .3); cursor: pointer; transition: transform .2s; }
+.atlas-city:active { transform: scale(.94); }
+.atlas-minor { background: #fff; color: #141210; border-color: #141210; padding: 3px 9px; font-size: 11px; }
+.atlas-landmark { display: none; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; background: none; border: 0; padding: 0; }
+.atlas-landmark img { width: 46px; height: 46px; border-radius: 9999px; object-fit: cover; border: 3px solid #fff; box-shadow: 0 6px 18px rgb(0 0 0 / .35); transition: transform .25s; }
+.atlas-landmark:hover img { transform: scale(1.12); }
+.atlas-landmark span { background: #fff; color: #141210; border-radius: 9999px; padding: 2px 8px; font: 700 11px/1.3 var(--font-archivo, sans-serif); box-shadow: 0 3px 10px rgb(0 0 0 / .2); white-space: nowrap; }
+.atlas-near .atlas-landmark { display: flex; }
+.atlas-star img { width: 60px; height: 60px; border-color: #c9a227; }
+.atlas-star span { background: #141210; color: #fff; }
+.atlas-near .atlas-city { opacity: .85; }
+.maplibregl-map { font-family: inherit; }
 
 /* Display type at the light extreme; unlayered on purpose so it beats utility weights on headings. */
 h1, h2 { font-weight: 300; }

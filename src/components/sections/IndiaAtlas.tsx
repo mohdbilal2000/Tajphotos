@@ -4,7 +4,8 @@ import { site } from "@/config/site";
 import { JsonLd } from "@/components/JsonLd";
 import { withoutBlur } from "@/lib/utils";
 import type { AtlasStop, AtlasRoute } from "./AtlasClient";
-import { LeafletAtlas } from "./LeafletAtlas";
+import { MapAtlas, type AtlasLandmark } from "./MapAtlas";
+import { landmarks as LANDMARKS } from "@/content/landmarks";
 
 /**
  * Seven places we actually drive to, and the four routes our itineraries take between them. Every
@@ -82,6 +83,10 @@ export function IndiaAtlas() {
     return { ...r, days: t?.durationLabel ?? "" };
   });
   const known = new Set(destinations.map((d) => d.slug));
+  const landmarks: AtlasLandmark[] = LANDMARKS.map((l) => {
+    const img = getImage(l.image);
+    return { ...l, image: withoutBlur(img.src), alt: img.alt };
+  });
 
   return (
     <>
@@ -103,7 +108,7 @@ export function IndiaAtlas() {
           })),
         }}
       />
-      <LeafletAtlas stops={stops} routes={routes} />
+      <MapAtlas stops={stops} routes={routes} landmarks={landmarks} />
     </>
   );
 }
