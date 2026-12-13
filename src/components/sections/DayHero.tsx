@@ -56,7 +56,7 @@ export function DayHero({ stops, title }: { stops: DayStop[]; title: string }) {
       <div aria-hidden className="absolute inset-0 -z-10 transition-colors duration-[1400ms]" style={{ background: `linear-gradient(to top, rgb(10 9 8 / 0.92) 0%, rgb(10 9 8 / 0.35) 45%, ${s.tint} 100%)` }} />
 
       <div className="container-site stagger relative pb-8 pt-28 sm:pb-12">
-        <p className="font-display text-[clamp(4.5rem,17vw,14rem)] font-normal leading-[0.82] tracking-tighter" aria-live="polite">
+        <p className="font-display text-[clamp(3.5rem,10vw,8.5rem)] font-normal leading-[0.82] tracking-tighter" aria-live="polite">
           {s.time}
         </p>
         <h1 className="mt-5 max-w-xl font-sans text-xl leading-snug sm:text-2xl" style={{ fontWeight: 600 }}>{title}</h1>

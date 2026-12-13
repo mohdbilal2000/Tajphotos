@@ -70,8 +70,7 @@ export function JourneyStory({ chapters }: { chapters: Chapter[] }) {
             </div>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 sm:p-6 [&_a]:pointer-events-auto">
               <h3 className="font-display text-[1.75rem] leading-[1.05] sm:text-[2.125rem]">{c.title}</h3>
-              <p className="mt-3 line-clamp-3 text-[0.9375rem] leading-relaxed text-white/90">{c.body}</p>
-              <p className="mt-3 hidden text-[0.8125rem] leading-relaxed text-white/65 sm:block">{c.fact}</p>
+              <p className="mt-3 line-clamp-2 text-[0.9375rem] leading-relaxed text-white/90">{c.body}</p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <Link href={c.destination.href as "/destinations"} className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3.5 py-2 text-xs font-semibold backdrop-blur transition hover:bg-white hover:text-ink">
                   <MapPin className="size-3.5" aria-hidden /> {c.destination.label}

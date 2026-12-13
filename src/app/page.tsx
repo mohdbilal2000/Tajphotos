@@ -18,7 +18,6 @@ import { TourCard } from "@/components/tours/TourCard";
 import { DestinationCard } from "@/components/destinations/DestinationCard";
 import { ArticleCard } from "@/components/guides/ArticleCard";
 import { TestimonialGrid } from "@/components/sections/Testimonial";
-import { CtaCard } from "@/components/sections/CtaCard";
 import { FaqList } from "@/components/content/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, faqJsonLd, graph, webPageJsonLd } from "@/lib/seo";
@@ -120,7 +119,6 @@ export default function Home() {
       guide: guideLink("golden-triangle-tour-cost"), tour: tourLink("golden-triangle-tour-7-days-with-udaipur", "7 days with Udaipur"),
     },
   ];
-  const photo = getImage("taj-mahal-couple-1");
 
   return (
     <>
@@ -190,21 +188,30 @@ export default function Home() {
       </Section>
 
       {/* ---------------------------- Photography ---------------------------- */}
-      <section className="relative isolate overflow-hidden bg-ink text-white">
-        <Image src={withoutBlur(photo.src)} alt={photo.alt} fill sizes="100vw" className="-z-20 object-cover" />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/90 via-ink/60 to-ink/10" />
-        <div className="container-site py-24 sm:py-32 lg:py-40">
-          <h2 className="max-w-[18ch] text-display-2 font-normal">We were photographers before we were a tour company.</h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/85">
-            The marble changes colour four times between the gate opening and eight in the morning. Our
-            Government-authorised photographers know which twenty minutes matter, and how to frame the dome
-            without four hundred strangers in the shot.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <Link href="/tours#photography" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
-              Photography tours <ArrowRight className="size-4" aria-hidden />
-            </Link>
-            <Link href="/tours/taj-mahal-photoshoot" className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">Sessions from 30 minutes</Link>
+      <section className="overflow-hidden bg-ink py-20 text-white sm:py-28">
+        <div className="container-site grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <h2 className="max-w-[14ch] font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[0.95] tracking-tight">We were photographers before we were a tour company.</h2>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/75">
+              Our Government-authorised photographers know which twenty minutes of the morning matter at the Taj,
+              and how to frame the dome without a crowd in the shot.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <Link href="/tours#photography" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">
+                Photography tours <ArrowRight className="size-4" aria-hidden />
+              </Link>
+              <Link href="/tours/taj-mahal-photoshoot" className="text-sm font-semibold text-white underline decoration-white/40 underline-offset-[6px] hover:decoration-white">Sessions from 30 minutes</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            {(["taj-photoshoot-proposal-1", "taj-photoshoot-arch-1", "taj-photoshoot-lehenga-1", "taj-photoshoot-steps-1"] as const).map((id, i) => {
+              const img = getImage(id);
+              return (
+                <Link key={id} href="/tours/taj-mahal-photoshoot" className={`group relative overflow-hidden rounded-[1.5rem] ${i % 2 ? "mt-10 aspect-[4/5]" : "aspect-[3/4]"}`}>
+                  <Image src={withoutBlur(img.src)} alt={img.alt} fill sizes="(min-width:1024px) 25vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -267,10 +274,6 @@ export default function Home() {
           <SectionHeader title="Asked most often" className="lg:sticky lg:top-32 lg:self-start" />
           <FaqList items={homeFaqs} />
         </div>
-      </Section>
-
-      <Section className="pt-0 sm:pt-0 lg:pt-0">
-        <CtaCard title="Tell us where you'd like to go." text="Free to ask, no obligation, no account. We'll come back with a real day-by-day itinerary and an honest price." label="Plan my trip" />
       </Section>
 
       {/* Static category anchors so /tours#golden-triangle etc. exist even before hydration */}
