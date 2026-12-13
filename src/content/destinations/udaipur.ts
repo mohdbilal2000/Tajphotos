@@ -8,7 +8,7 @@ const destination: Destination = {
   tagline: "Rajasthan's romantic lake city of palaces, ghats and Rajput heritage",
   summary: "Udaipur is Rajasthan's City of Lakes: Lake Pichola, the 1559 City Palace and Aravalli hilltop views make it a scenic add-on to any Golden Triangle trip.",
   heroImage: "udaipur-lake-pichola-1",
-  gallery: ["udaipur-city-palace-1", "udaipur-jag-mandir-1", "udaipur-monsoon-palace-1", "udaipur-ghats-1"],
+  gallery: ["udaipur-city-palace-1", "udaipur-jag-mandir-1", "udaipur-monsoon-palace-1", "udaipur-ghats-1", "udaipur-lake-palace-2", "udaipur-old-city-1", "udaipur-city-palace-2", "udaipur-lake-palace-1"],
   region: "Rajasthan, India",
   geo: { latitude: 24.5854, longitude: 73.7125 },
   quickFacts: [{ label: "Best time to visit", value: "October to March" }, { label: "Nearest airport", value: "Maharana Pratap Airport (UDR), 22 km from the city centre" }, { label: "Distance from Delhi", value: "About 665 km by road (10-11 hrs) or 1h15m by direct flight" }, { label: "Distance from Jaipur", value: "About 395 km by road (6-7 hrs) or under 1 hr by flight" }, { label: "Ideal trip length", value: "2-3 days" }, { label: "Time zone", value: "IST (UTC+5:30)" }],
