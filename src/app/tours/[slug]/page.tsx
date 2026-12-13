@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Theme } from "@/components/ui/Theme";
 import { notFound } from "next/navigation";
 import { CalendarCheck, ShieldCheck } from "lucide-react";
 import { tours, getTour, destinations, relatedTours as relatedToursFn, relatedGuides as relatedGuidesFn, reviewsForTour, guides as allGuides } from "@/content";
 import { getImage } from "@/content/images";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { Badge } from "@/components/ui/Badge";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { ChipRow } from "@/components/tours/ChipRow";
 import { ItineraryTimeline } from "@/components/tours/ItineraryTimeline";
@@ -63,22 +63,26 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
     <Theme name={tour.category === "photography" ? "studio" : tour.badges?.includes("Luxury") || tour.badges?.includes("Groups") ? "palace" : "sandstone"}>
       <JsonLd data={graph(webPageJsonLd({ path: `/tours/${tour.slug}`, name: tour.title, description: tour.summary, datePublished: tour.datePublished, dateModified: tour.dateModified, mainEntityId: `${absoluteUrl(`/tours/${tour.slug}`)}#trip` }), tourJsonLd(tour, { image: img.src.src, destinationNames: destNames, reviews: tourReviews }), faqJsonLd(tour.faqs))} />
 
-      <div className="border-b border-border bg-surface pb-6 pt-5">
-        <div className="container-site">
-          <Breadcrumbs items={[{ name: "Tours", path: "/tours" }, { name: tour.shortTitle ?? tour.title, path: `/tours/${tour.slug}` }]} />
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            {tour.badges?.map((b) => <Badge key={b}>{b}</Badge>)}
-            {tour.rating && (
-              <span className="inline-flex items-center gap-1.5 text-sm text-ink/80">
-                <Stars value={tour.rating.value} size="size-3.5" /> {tour.rating.value.toFixed(1)} ({tour.rating.count})
-              </span>
-            )}
+      <header className="relative isolate overflow-hidden bg-ink text-white">
+        <Image src={img.src} alt={img.alt} preload fetchPriority="high" placeholder="blur" sizes="100vw" className="absolute inset-0 -z-20 size-full object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 from-5% via-ink/60 via-50% to-ink/20" />
+        <div className="container-site flex min-h-[56svh] flex-col pb-10 pt-6 sm:pb-14 lg:min-h-[min(64svh,36rem)]">
+          <Breadcrumbs items={[{ name: "Tours", path: "/tours" }, { name: tour.shortTitle ?? tour.title, path: `/tours/${tour.slug}` }]} light />
+          <div className="mt-auto pt-16">
+            <div className="flex flex-wrap items-center gap-2">
+              {tour.badges?.map((b) => <span key={b} className="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white backdrop-blur">{b}</span>)}
+              {tour.rating && (
+                <span className="inline-flex items-center gap-1.5 text-sm text-white/90">
+                  <Stars value={tour.rating.value} size="size-3.5" /> {tour.rating.value.toFixed(1)} ({tour.rating.count})
+                </span>
+              )}
+            </div>
+            <h1 className="text-shadow-hero mt-4 max-w-4xl font-display text-[clamp(2.25rem,5.5vw,4.5rem)] leading-[1] tracking-tight">{tour.title}</h1>
+            <p className="text-shadow-hero mt-4 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{tour.tagline}</p>
+            <p className="mt-3 text-xs text-white/60">Updated <time dateTime={tour.dateModified}>{formatDate(tour.dateModified)}</time></p>
           </div>
-          <h1 className="mt-2 max-w-3xl text-3xl font-semibold sm:text-4xl lg:text-[2.75rem]">{tour.title}</h1>
-          <p className="mt-2 max-w-2xl text-lg text-muted">{tour.tagline}</p>
-          <p className="mt-2 text-xs text-muted">Updated <time dateTime={tour.dateModified}>{formatDate(tour.dateModified)}</time></p>
         </div>
-      </div>
+      </header>
 
       <div className="container-site py-10">
         <PhotoGallery images={[tour.heroImage, ...tour.gallery]} />
