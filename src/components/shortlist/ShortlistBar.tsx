@@ -1,7 +1,8 @@
 "use client";
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { useState } from "react";
 import Link from "next/link";
-import { Heart, X, MessageCircle, ChevronUp } from "lucide-react";
+import {Heart, X, ChevronUp} from "lucide-react";
 import { useShortlist } from "@/context/ShortlistContext";
 import { Price } from "@/components/ui/Price";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -24,8 +25,8 @@ export function ShortlistBar() {
   return (
     <div className="shortlist-bar fixed left-4 z-40 w-[min(22rem,calc(100vw-6.5rem))] sm:left-6">
       {open && (
-        <div className="mb-2 overflow-hidden rounded-2xl border border-border bg-surface shadow-lift">
-          <p className="border-b border-border px-4 py-3 text-label font-semibold uppercase text-muted">Your shortlist</p>
+        <div className="mb-2 overflow-hidden rounded-[1.75rem] bg-surface shadow-lift">
+          <p className="border-b border-border px-4 py-3 text-sm font-semibold text-muted">Your shortlist</p>
           <ul className="max-h-64 divide-y divide-border overflow-y-auto">
             {items.map((it) => (
               <li key={it.slug} className="flex items-center gap-3 px-4 py-3 text-sm">
@@ -44,7 +45,7 @@ export function ShortlistBar() {
           <ChevronUp className={cn("size-4 shrink-0 transition-transform", !open && "rotate-180")} aria-hidden />
         </button>
         <WhatsAppLink message={message} event="whatsapp_click_shortlist" className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-whatsapp-ink px-3.5 py-2 text-xs font-semibold text-white hover:brightness-110">
-          <MessageCircle className="size-3.5" aria-hidden /> Send list
+          <WhatsappIcon className="size-3.5" /> Send list
         </WhatsAppLink>
       </div>
     </div>

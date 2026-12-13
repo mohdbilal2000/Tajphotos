@@ -1,5 +1,6 @@
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import type { Metadata } from "next";
-import { MessageCircle, Mail, Phone, MapPin, Clock } from "lucide-react";
+import {Mail, Phone, MapPin, Clock} from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
@@ -24,7 +25,7 @@ export default function ContactPage() {
       <Section>
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
-            <MessageCircle className="size-6 text-whatsapp-ink" aria-hidden />
+            <WhatsappIcon className="size-6 text-whatsapp-ink" />
             <p className="mt-3 font-semibold text-ink">WhatsApp</p>
             <p className="mt-1 text-sm text-muted">Fastest response, {site.contact.hoursNote.toLowerCase()}</p>
             <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_page" className="btn-whatsapp mt-4 w-full justify-center after:absolute after:inset-0 after:rounded-[2rem] after:content-['']">Chat now</WhatsAppLink>
@@ -42,7 +43,7 @@ export default function ContactPage() {
           <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <MapPin className="size-6 text-primary" aria-hidden />
             <p className="mt-3 font-semibold text-ink">Office</p>
-            <a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${site.address.streetAddress ?? ""} ${site.address.addressLocality} ${site.address.postalCode ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-muted after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] hover:text-ink">{site.address.streetAddress}, {site.address.addressLocality} {site.address.postalCode}, India</a>
+            <a href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(`${site.address.streetAddress ?? ""} ${site.address.addressLocality} ${site.address.postalCode ?? ""}`.trim())}`} target="_blank" rel="noopener noreferrer" className="mt-1 block text-sm text-muted after:absolute after:inset-0 after:rounded-[2rem] after:content-[''] hover:text-ink">{[site.address.streetAddress, site.address.addressLocality, site.address.postalCode].filter(Boolean).join(", ")}, India</a>
           </div>
         </div>
         <div className="mt-8 flex items-center gap-2 text-sm text-muted"><Clock className="size-4" aria-hidden /> {site.contact.hoursNote}</div>

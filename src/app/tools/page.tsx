@@ -40,7 +40,7 @@ export default function ToolsPage() {
       <Section>
         <div className="grid gap-6 sm:grid-cols-2">
           {tools.map((t) => (
-            <Link key={t.href} href={t.href as "/tools"} className="group flex flex-col rounded-[1.375rem] border border-border bg-surface p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+            <Link key={t.href} href={t.href as "/tools"} className="group flex flex-col rounded-[1.75rem] bg-surface p-7 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
               <span className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-fg"><t.icon className="size-5" aria-hidden /></span>
               <h2 className="mt-5 font-display text-2xl font-normal text-ink">{t.name}</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">{t.text}</p>

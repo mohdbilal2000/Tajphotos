@@ -1,3 +1,4 @@
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import type { Metadata } from "next";
 import { Section } from "@/components/ui/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
@@ -8,7 +9,7 @@ import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { TrackedContactLink } from "@/components/TrackedContactLink";
 import { site, defaultWhatsappMessage } from "@/config/site";
 import { buildMetadata } from "@/lib/seo";
-import { MessageCircle, Mail, Phone } from "lucide-react";
+import {Mail, Phone} from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
   title: "Plan My Trip — Get a Free Custom Itinerary",
@@ -37,10 +38,10 @@ export default function PlanMyTripPage() {
         <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
           <EnquiryForm sourcePage="/plan-my-trip" />
           <aside className="space-y-6">
-            <div className="rounded-2xl border border-border bg-surface p-6">
+            <div className="rounded-[1.75rem] bg-surface p-6">
               <p className="font-semibold text-ink">Prefer to talk?</p>
               <div className="mt-4 space-y-3 text-sm">
-                <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_sidebar" className="flex items-center gap-2 font-medium text-whatsapp-ink"><MessageCircle className="size-4" aria-hidden /> WhatsApp us</WhatsAppLink>
+                <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_sidebar" className="flex items-center gap-2 font-medium text-whatsapp-ink"><WhatsappIcon className="size-4" /> WhatsApp us</WhatsAppLink>
                 <TrackedContactLink event="tel_click" href={`tel:${site.contact.phoneE164}`} className="flex items-center gap-2 text-ink/85 hover:text-ink"><Phone className="size-4 text-primary" aria-hidden /> {site.contact.phoneDisplay}</TrackedContactLink>
                 <TrackedContactLink event="email_click" href={`mailto:${site.contact.email}`} className="flex items-center gap-2 text-ink/85 hover:text-ink"><Mail className="size-4 text-primary" aria-hidden /> {site.contact.email}</TrackedContactLink>
               </div>

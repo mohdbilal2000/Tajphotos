@@ -22,7 +22,7 @@ export function StatStrip({ className }: { className?: string }) {
         <div key={s.label} className="border-t border-border pt-5">
           <dt className="sr-only">{s.label}</dt>
           <dd className="font-display text-[2.75rem] font-normal leading-[1.05] tracking-tight text-ink">{s.value}</dd>
-          <dd className="mt-3 text-label font-semibold uppercase text-muted">{s.label}</dd>
+          <dd className="mt-3 text-sm font-semibold text-muted">{s.label}</dd>
         </div>
       ))}
     </dl>

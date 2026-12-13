@@ -41,7 +41,7 @@ export default function SunrisePage() {
           <table className="w-full min-w-[640px] border-collapse text-sm">
             <caption className="sr-only">Sunrise, gate and golden hour times at the Taj Mahal, {YEAR}</caption>
             <thead>
-              <tr className="border-b border-ink/20 text-left text-label uppercase text-muted">
+              <tr className="border-b border-ink/20 text-left text-sm text-muted">
                 <th className="py-3 pr-4 font-semibold">Date</th>
                 <th className="py-3 pr-4 font-semibold">Gates open</th>
                 <th className="py-3 pr-4 font-semibold">Sunrise</th>

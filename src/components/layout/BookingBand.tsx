@@ -1,6 +1,7 @@
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import {ArrowRight} from "lucide-react";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { defaultWhatsappMessage } from "@/config/site";
 import { getImage } from "@/content/images";
@@ -19,7 +20,7 @@ export function BookingBand() {
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/75">A real person in Agra replies on WhatsApp, usually in about 15 minutes. Free cancellation up to 48 hours before most tours, and the balance is paid on arrival.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_band" className="inline-flex items-center gap-2 rounded-full bg-whatsapp px-7 py-4 text-[0.9375rem] font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95">
-              <MessageCircle className="size-5" aria-hidden /> Ask on WhatsApp
+              <WhatsappIcon className="size-5" /> Ask on WhatsApp
             </WhatsAppLink>
             <Link href="/plan-my-trip" className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-4 text-[0.9375rem] font-semibold text-ink transition hover:-translate-y-0.5 active:scale-95">
               Plan my trip <ArrowRight className="size-4" aria-hidden />

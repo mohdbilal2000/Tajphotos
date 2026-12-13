@@ -9,12 +9,12 @@ import type { Review } from "@/content/types";
  */
 export function TestimonialCard({ review, className }: { review: Review; className?: string }) {
   return (
-    <figure className={cn("flex h-full flex-col rounded-2xl border border-border bg-surface p-6 shadow-soft", className)}>
+    <figure className={cn("flex h-full flex-col rounded-[1.75rem] bg-surface p-6 shadow-soft", className)}>
       <blockquote className="flex-1 font-display text-xl leading-snug text-ink">
         <p>&ldquo;{review.text}&rdquo;</p>
       </blockquote>
       <figcaption className="mt-6 text-xs text-muted">
-        <span className="block text-label font-semibold uppercase text-ink">{review.name}</span>
+        <span className="block text-sm font-semibold text-ink">{review.name}</span>
         <span className="mt-1.5 block">
           {review.country} · {formatDate(review.date)} · via {review.source}
           <span className="sr-only"> · rated {review.rating} out of 5</span>

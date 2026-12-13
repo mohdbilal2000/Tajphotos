@@ -47,7 +47,7 @@ export default async function MarketPage({ params }: { params: Promise<{ slug: s
         <SectionHeader eyebrow="What changes for you" title={`Planning from ${m.country}`} />
         <ul className="mt-8 grid gap-3 md:grid-cols-2">
           {m.whatChanges.map((w) => (
-            <li key={w} className="flex gap-3 rounded-2xl border border-border bg-surface p-4 text-sm leading-relaxed text-ink/90">
+            <li key={w} className="flex gap-3 rounded-[1.75rem] bg-surface p-4 text-sm leading-relaxed text-ink/90">
               <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden /> {w}
             </li>
           ))}

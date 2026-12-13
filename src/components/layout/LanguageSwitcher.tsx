@@ -140,7 +140,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       >
         <Globe className="size-3.5" aria-hidden />
         <span className="hidden sm:inline">{active.name}</span>
-        <span className="uppercase sm:hidden">{active.code.split("-")[0]}</span>
+        <span className="sm:hidden">{active.code.split("-")[0]}</span>
         <ChevronDown className={cn("size-3 transition", open && "rotate-180")} aria-hidden />
       </button>
       {open && (
@@ -153,7 +153,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
           <button
             type="button"
             onClick={() => setMore((v) => !v)}
-            className="w-full border-t border-border px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide text-accent transition hover:bg-surface-2"
+            className="w-full border-t border-border px-3 py-2.5 text-left text-xs font-semibold tracking-wide text-accent transition hover:bg-surface-2"
           >
             {more ? "Show fewer" : `Show ${MORE.length} more languages`}
           </button>

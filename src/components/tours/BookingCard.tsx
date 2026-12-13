@@ -1,5 +1,6 @@
 "use client";
-import { MessageCircle, ShieldCheck, BadgePercent, Clock3 } from "lucide-react";
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
+import {ShieldCheck, BadgePercent, Clock3} from "lucide-react";
 import type { Tour } from "@/content/types";
 import { Price } from "@/components/ui/Price";
 import { CurrencySwitcher } from "@/components/ui/CurrencySwitcher";
@@ -16,12 +17,12 @@ export function BookingCard({ tour }: { tour: Tour }) {
         <div>
           {isQuoteOnly(tour) ? (
             <>
-              <p className="text-xs uppercase tracking-wide text-muted">Tailor-made</p>
+              <p className="text-xs tracking-wide text-muted">Tailor-made</p>
               <p className="font-display text-3xl font-semibold text-accent">Custom quote</p>
             </>
           ) : (
             <>
-          <p className="text-xs uppercase tracking-wide text-muted">Starting from</p>
+          <p className="text-xs tracking-wide text-muted">Starting from</p>
           <p className="font-display text-3xl font-semibold text-accent"><Price usd={startingPrice(tour)} showUsdReference /></p>
           <p className="text-xs text-muted">{/per day/i.test(tour.priceNote) ? "per day" : "per person"}{startingBasis(tour) && startingBasis(tour) !== "per day" ? `, ${startingBasis(tour)}` : ""}</p>
             </>
@@ -39,7 +40,7 @@ export function BookingCard({ tour }: { tour: Tour }) {
 
       <div className="mt-6 flex flex-col gap-3">
         <WhatsAppLink message={message} event="whatsapp_click_booking_card" className="btn-whatsapp w-full">
-          <MessageCircle className="size-4" aria-hidden /> Check availability on WhatsApp
+          <WhatsappIcon className="size-4" /> Check availability on WhatsApp
         </WhatsAppLink>
         <ButtonLink href="/plan-my-trip" variant="secondary" className="w-full">Get my custom quote</ButtonLink>
       </div>

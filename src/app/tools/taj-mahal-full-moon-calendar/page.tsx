@@ -45,7 +45,7 @@ export default function FullMoonPage() {
             <SectionHeader eyebrow={String(year)} title={`Viewing windows in ${year}`} />
             <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {viewingWindows(year).map((w) => (
-                <div key={w.fullMoon.toISOString()} className="rounded-[1.25rem] border border-border bg-surface p-5 shadow-soft">
+                <div key={w.fullMoon.toISOString()} className="rounded-[1.75rem] bg-surface p-5 shadow-soft">
                   <p className="flex items-center gap-2 text-sm font-semibold text-ink"><Moon className="size-4 text-accent" aria-hidden /> Full moon ≈ {istDate(w.fullMoon)}</p>
                   <ul className="mt-3 space-y-1.5 text-sm">
                     {w.nights.map((n) => (

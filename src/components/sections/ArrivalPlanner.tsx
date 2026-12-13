@@ -1,8 +1,9 @@
 "use client";
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { ArrowUpRight, MessageCircle, RotateCcw } from "lucide-react";
+import {ArrowUpRight, RotateCcw} from "lucide-react";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { cn } from "@/lib/utils";
 
@@ -229,7 +230,7 @@ export function ArrivalPlanner() {
                 </div>
                 <div className="planner-pop flex flex-wrap items-center gap-3 pt-2">
                   <WhatsAppLink message={waMessage} event="planner_whatsapp" className="inline-flex items-center gap-2 rounded-full bg-whatsapp-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 active:scale-95">
-                    <MessageCircle className="size-4" aria-hidden />Continue on WhatsApp
+                    <WhatsappIcon className="size-4" />Continue on WhatsApp
                   </WhatsAppLink>
                   <button type="button" onClick={() => { setOrigin(null); setSpan(null); }} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">
                     <RotateCcw className="size-3.5" aria-hidden />Start again

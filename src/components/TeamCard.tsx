@@ -7,7 +7,7 @@ import { InlineText } from "@/components/content/RichText";
 export function TeamCard({ member, articles }: { member: TeamMember; articles?: { slug: string; title: string }[] }) {
   const img = member.image ? getImage(member.image) : null;
   return (
-    <div className="rounded-2xl border border-border bg-surface p-6">
+    <div className="rounded-[1.75rem] bg-surface p-6">
       {img && (
         <div className="figure relative mb-5 aspect-[4/5] w-28">
           <Image src={img.src} alt={`${member.name}, ${member.role}`} placeholder="blur" sizes="96px" className="size-full object-cover" />

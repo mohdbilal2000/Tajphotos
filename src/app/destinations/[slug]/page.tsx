@@ -78,7 +78,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
         <SectionHeader eyebrow="Top experiences" title={`What to see in ${d.name}`} />
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {d.attractions.map((a) => (
-            <div key={a.name} className="rounded-2xl border border-border bg-surface p-5">
+            <div key={a.name} className="rounded-[1.75rem] bg-surface p-5">
               <p className="font-semibold text-ink">{a.name}</p>
               <p className="mt-1.5 text-sm text-muted"><InlineText text={a.summary} /></p>
               {(a.timings || a.tickets) && (

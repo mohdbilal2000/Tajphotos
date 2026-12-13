@@ -11,7 +11,7 @@ export function ItineraryTimeline({ days, className }: { days: ItineraryDay[]; c
           <span className="absolute -left-[calc(2rem+1px)] flex size-8 items-center justify-center bg-primary font-display text-sm font-normal text-primary-fg sm:-left-[calc(2.5rem+1px)] sm:size-10">
             {d.day}
           </span>
-          <p className="text-xs font-semibold uppercase tracking-wide text-accent">{multiDay ? `Day ${d.day}` : "Your day"}</p>
+          <p className="text-xs font-semibold tracking-wide text-accent">{multiDay ? `Day ${d.day}` : "Your day"}</p>
           <h3 className="mt-1 text-xl font-semibold text-ink">{d.title}</h3>
           <p className="mt-1.5 text-muted"><InlineText text={d.summary} /></p>
           <ul className="mt-3 space-y-1.5 text-sm text-ink/85">

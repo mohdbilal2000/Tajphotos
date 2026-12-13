@@ -51,7 +51,7 @@ export default function AboutPage() {
             { t: "Vehicle standards", d: "Air-conditioned cars with seatbelts for every seat; you get the car and driver details before you pay." },
             { t: "Real safety practices", d: "Commercially licensed drivers, Government-approved guides, and a team that answers WhatsApp during your trip, not just before it." },
           ].map((x) => (
-            <div key={x.t} className="rounded-2xl border border-border bg-surface p-6"><p className="font-semibold text-ink">{x.t}</p><p className="mt-1.5 text-sm text-muted">{x.d}</p></div>
+            <div key={x.t} className="rounded-[1.75rem] bg-surface p-6"><p className="font-semibold text-ink">{x.t}</p><p className="mt-1.5 text-sm text-muted">{x.d}</p></div>
           ))}
         </div>
       </Section>

@@ -71,8 +71,8 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
-      <div className="rounded-[1.75rem] border border-border bg-surface p-6 shadow-soft sm:p-8">
-        <p className="text-label font-semibold uppercase text-muted">1 · When are you going?</p>
+      <div className="rounded-[1.75rem] bg-surface p-6 shadow-soft sm:p-8">
+        <p className="text-sm font-semibold text-muted">1 · When are you going?</p>
         <div className="mt-3 grid grid-cols-6 gap-1.5 sm:grid-cols-12 lg:grid-cols-6 xl:grid-cols-12">
           {MONTHS.map((m, i) => (
             <button key={m} type="button" onClick={() => setMonth(i)} aria-pressed={month === i} className={cn("rounded-xl py-2 text-xs font-semibold transition", month === i ? "bg-ink text-white" : "bg-bg text-ink hover:bg-surface-2")}>{m}</button>
@@ -86,19 +86,19 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
           <p className="mt-2 text-xs text-muted">The Taj Mahal is closed every Friday, whatever the month.</p>
         </div>
 
-        <p className="mt-7 text-label font-semibold uppercase text-muted">2 · How much time do you have?</p>
+        <p className="mt-7 text-sm font-semibold text-muted">2 · How much time do you have?</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {TIME.map((t) => <button key={t.key} type="button" onClick={() => setTime(time === t.key ? null : t.key)} aria-pressed={time === t.key} className={chip(time === t.key)}>{t.label}</button>)}
         </div>
 
-        <p className="mt-7 text-label font-semibold uppercase text-muted">3 · What do you want most?</p>
+        <p className="mt-7 text-sm font-semibold text-muted">3 · What do you want most?</p>
         <div className="mt-3 flex flex-wrap gap-2">
           {INTERESTS.map((x) => <button key={x.key} type="button" onClick={() => setInterest(interest === x.key ? null : x.key)} aria-pressed={interest === x.key} className={chip(interest === x.key)}>{x.label}</button>)}
         </div>
       </div>
 
       <div className="flex flex-col rounded-[1.75rem] bg-ink p-6 text-white shadow-lift sm:p-8">
-        <p className="flex items-center gap-2 text-label font-semibold uppercase text-highlight"><Sparkles className="size-3.5" aria-hidden /> Our suggestion for {MONTHS[month]}</p>
+        <p className="flex items-center gap-2 text-sm font-semibold text-highlight"><Sparkles className="size-3.5" aria-hidden /> Our suggestion for {MONTHS[month]}</p>
         <ul className="mt-5 flex-1 space-y-3" aria-live="polite">
           {results.length === 0 && (
             <li className="rounded-2xl bg-white/5 p-5 text-sm leading-relaxed text-white/75">
@@ -112,7 +112,7 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
                   <Image src={t.image} alt={t.alt} width={96} height={96} className="size-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 </span>
                 <span className="min-w-0 flex-1 py-1">
-                  {t.partial && <span className="mb-1 block text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-white/45">Also fits your time</span>}
+                  {t.partial && <span className="mb-1 block text-[0.625rem] font-semibold text-white/45">Also fits your time</span>}
                   <span className="block font-display text-xl leading-tight">{t.name}</span>
                   <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-white/65">{t.tagline}</span>
                   <span className="mt-2 block text-xs text-white/80">{t.durationLabel} · {t.usd > 0 ? <>from <Price usd={t.usd} className="font-semibold text-white" /></> : "custom quote"}</span>

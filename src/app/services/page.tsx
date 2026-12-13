@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/config/site";
 import { services, fleet, serviceCategories, servicesByCategory, availabilityLabel } from "@/content/services";
-import { getImage } from "@/content/images";
 import { tajMahal, transport } from "@/content/facts";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { AvailabilityTable } from "@/components/services/AvailabilityTable";
 import { FleetList } from "@/components/services/FleetList";
 import { CtaCard } from "@/components/sections/CtaCard";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FaqList } from "@/components/content/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, faqJsonLd, graph } from "@/lib/seo";
@@ -55,7 +53,6 @@ export const metadata: Metadata = buildMetadata({
 });
 
 export default function ServicesPage() {
-  const hero = getImage("india-private-car-1");
 
   return (
     <>
@@ -70,24 +67,12 @@ export default function ServicesPage() {
         }, faqJsonLd(faqs))}
       />
 
-      <header className="border-b border-border bg-surface">
-        <div className="container-site grid gap-10 pb-16 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16 lg:pb-20">
-          <div>
-            <Breadcrumbs items={[{ name: "Services", path: "/services" }]} />
-            <p className="mt-10 border-t border-border pt-4 text-label font-semibold uppercase text-accent">Services &amp; availability</p>
-            <h1 className="mt-7 max-w-[22ch] text-display-1 font-normal">Everything we arrange, and the days we can&apos;t.</h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-              A services page normally lists what a company would like to sell you. This one also
-              lists the notice we need and the dates that are genuinely impossible — the Friday
-              closure, the lunar calendar behind night viewing, the small pool of non-English guides.
-              It is a shorter conversation if you know first.
-            </p>
-          </div>
-          <div className="figure aspect-[4/3] w-full rounded-3xl shadow-lift">
-            <Image src={hero.src} alt={hero.alt} placeholder="blur" preload fetchPriority="high" sizes="(min-width: 1024px) 44vw, 92vw" />
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        image="india-private-car-1"
+        crumbs={[{ name: "Services", path: "/services" }]}
+        title="Everything we arrange, and the days we can't."
+        text="The notice we need and the dates that are genuinely impossible: the Friday closure, the lunar calendar behind night viewing, the small pool of non-English guides."
+      />
 
       {/* Availability key — four states, explained once. */}
       <Section className="pb-0">
@@ -100,7 +85,7 @@ export default function ServicesPage() {
             { k: "on-request" as const, d: "Depends on someone else's inventory on your dates. We confirm it before you pay, not after." },
           ].map((row) => (
             <div key={row.k} className="bg-bg px-6 py-7">
-              <dt className="text-label font-semibold uppercase text-accent">{availabilityLabel[row.k]}</dt>
+              <dt className="text-sm font-semibold text-accent">{availabilityLabel[row.k]}</dt>
               <dd className="mt-3 text-sm leading-relaxed text-ink">{row.d}</dd>
             </div>
           ))}

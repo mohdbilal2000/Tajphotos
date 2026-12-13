@@ -49,7 +49,7 @@ export function StayCard({ stay, className, eager, blur = true }: { stay: Stay; 
       <p className="mt-4 text-sm font-semibold text-whatsapp-ink">Ask if it is free on your dates →</p>
 
       <div className="mt-5 rounded-xl bg-bg p-3.5">
-        <p className="text-[0.625rem] font-semibold uppercase tracking-[0.2em] text-muted">What you remember</p>
+        <p className="text-[0.625rem] font-semibold tracking-[0.2em] text-muted">What you remember</p>
         <p className="mt-2 text-sm leading-relaxed text-ink">{stay.signature}</p>
       </div>
 

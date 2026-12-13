@@ -14,15 +14,15 @@ export function FleetList({ fleet, className }: { fleet: FleetVehicle[]; classNa
         <li key={v.slug} className="grid gap-4 border-b border-border py-7 lg:grid-cols-[1.1fr_0.5fr_0.5fr_1.6fr] lg:gap-8">
           <h3 className="font-display text-xl font-normal leading-snug text-ink">{v.name}</h3>
           <p className="text-sm text-ink lg:text-center">
-            <span className="text-[0.625rem] uppercase tracking-[0.2em] text-muted lg:hidden">Seats · </span>
+            <span className="text-[0.625rem] tracking-[0.2em] text-muted lg:hidden">Seats · </span>
             {v.seats}
           </p>
           <p className="text-sm text-ink lg:text-center">
-            <span className="text-[0.625rem] uppercase tracking-[0.2em] text-muted lg:hidden">Luggage · </span>
+            <span className="text-[0.625rem] tracking-[0.2em] text-muted lg:hidden">Luggage · </span>
             {v.luggage}
           </p>
           <div>
-            <p className="text-label font-semibold uppercase text-accent">{v.bestFor}</p>
+            <p className="text-sm font-semibold text-accent">{v.bestFor}</p>
             {v.note && <p className="mt-2.5 text-sm leading-relaxed text-muted"><InlineText text={v.note} /></p>}
           </div>
         </li>

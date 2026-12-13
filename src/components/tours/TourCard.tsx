@@ -1,6 +1,7 @@
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import Link from "next/link";
 import Image from "next/image";
-import { Star, BadgeCheck, CalendarCheck, Car, Ticket, Camera, MessageCircle } from "lucide-react";
+import {Star, BadgeCheck, CalendarCheck, Car, Ticket, Camera} from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import type { Tour } from "@/content/types";
 import { getImage } from "@/content/images";
@@ -96,7 +97,7 @@ export function TourCard({ tour, className, preload, blur = true, dark = false }
             className={cn("relative z-10 inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[0.8125rem] font-semibold transition", dark ? "bg-white text-ink hover:bg-whatsapp hover:text-ink" : "bg-bg text-whatsapp-ink ring-1 ring-border hover:bg-whatsapp-ink hover:text-white hover:ring-whatsapp-ink")}
             aria-label={`Ask about ${name} on WhatsApp`}
           >
-            <MessageCircle className="size-4" aria-hidden /> Ask
+            <WhatsappIcon className="size-4" /> Ask
           </WhatsAppLink>
         </div>
       </div>

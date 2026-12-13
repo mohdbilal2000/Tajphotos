@@ -136,7 +136,7 @@
 
   /* Kept for compatibility with pages not individually restyled — now a hairline-ruled panel
      rather than a rounded, shadowed card. */
-  .card { @apply rounded-2xl border border-border bg-surface shadow-soft; }
+  .card { @apply rounded-[1.75rem] bg-surface; }
 
   /* Buttons. Square, uppercase, wide-tracked — a printed button, not an app button. Tailwind v4's
      @apply can't reference another @apply-defined class, so the shared base repeats per variant. */

@@ -51,7 +51,7 @@ const calloutStyles = {
 
 export function FaqList({ items, className }: { items: FAQ[]; className?: string }) {
   return (
-    <div className={cn("divide-y divide-border rounded-2xl border border-border bg-surface/60", className)}>
+    <div className={cn("divide-y divide-border rounded-[1.75rem] bg-surface/60", className)}>
       {items.map((f) => (
         <details key={f.q} className="group px-5 py-4 open:bg-surface" name="faq">
           <summary className="flex cursor-pointer list-none items-start justify-between gap-4 font-medium text-ink marker:content-none [&::-webkit-details-marker]:hidden">
@@ -152,7 +152,7 @@ function BlockView({ block }: { block: Block }): ReactNode {
         <aside className={cn("not-prose my-6 flex gap-3 rounded-2xl border p-4 sm:p-5", s.cls)}>
           <Icon className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden />
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-primary">{block.title ?? s.label}</p>
+            <p className="text-sm font-semibold tracking-wide text-primary">{block.title ?? s.label}</p>
             <p className="mt-1 text-ink/90 leading-relaxed">
               <InlineText text={block.text} />
             </p>

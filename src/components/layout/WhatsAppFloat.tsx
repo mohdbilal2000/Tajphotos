@@ -1,4 +1,5 @@
-import { MessageCircle } from "lucide-react";
+
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
 import { defaultWhatsappMessage } from "@/config/site";
 
@@ -17,7 +18,7 @@ export function WhatsAppFloat() {
       aria-label="Chat with us on WhatsApp"
       className="whatsapp-float fixed right-4 z-40 flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-lift transition-transform hover:scale-105 active:scale-95 sm:right-6"
     >
-      <MessageCircle className="size-7" aria-hidden />
+      <WhatsappIcon className="size-7" />
       <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full bg-accent ring-2 ring-bg" aria-hidden />
     </WhatsAppLink>
   );

@@ -25,7 +25,7 @@ export default function ForIndex() {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {markets.map((m) => (
             <li key={m.slug}>
-              <Link href={`/for/${m.slug}` as "/for"} className="group flex h-full flex-col rounded-[1.375rem] border border-border bg-surface p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
+              <Link href={`/for/${m.slug}` as "/for"} className="group flex h-full flex-col rounded-[1.75rem] bg-surface p-6 shadow-soft transition-all duration-500 hover:-translate-y-1 hover:shadow-lift">
                 <span className="text-3xl" aria-hidden>{m.flag}</span>
                 <h2 className="mt-3 font-display text-2xl font-normal text-ink">{m.country}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{m.heading}</p>

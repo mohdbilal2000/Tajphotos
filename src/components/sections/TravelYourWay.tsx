@@ -39,7 +39,7 @@ export function TravelYourWay() {
       <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-border bg-border md:grid-cols-3">
         {levels.map((l) => (
           <div key={l.name} className="bg-bg px-6 py-6">
-            <dt className="text-label font-semibold uppercase text-accent">{l.name}</dt>
+            <dt className="text-sm font-semibold text-accent">{l.name}</dt>
             <dd className="mt-2 text-sm leading-relaxed text-ink/85">{l.text}</dd>
           </div>
         ))}

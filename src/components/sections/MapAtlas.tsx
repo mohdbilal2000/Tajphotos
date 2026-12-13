@@ -1,11 +1,12 @@
 "use client";
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import type { Route } from "next";
 import type { StaticImageData } from "next/image";
 import type { Map as MLMap, Marker } from "maplibre-gl";
-import { ArrowRight, MessageCircle, RotateCcw } from "lucide-react";
+import {ArrowRight, RotateCcw} from "lucide-react";
 import { whatsappLink } from "@/config/site";
 import { routeGeometry } from "@/content/route-geometry";
 import { cn } from "@/lib/utils";
@@ -231,7 +232,7 @@ export function MapAtlas({ stops, routes, landmarks }: { stops: AtlasStop[]; rou
               </Link>
             )}
             <a href={whatsappLink(`Hi TajPhotos! I'd like to plan a trip including ${mark?.name ?? city?.name}. My dates: `)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-bg px-5 py-3 text-sm font-semibold text-whatsapp-ink ring-1 ring-border active:scale-95">
-              <MessageCircle className="size-4" aria-hidden /> Ask on WhatsApp
+              <WhatsappIcon className="size-4" /> Ask on WhatsApp
             </a>
           </div>
         </div>

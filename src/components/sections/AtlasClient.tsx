@@ -174,7 +174,7 @@ export function AtlasClient({ stops, routes }: { stops: AtlasStop[]; routes: Atl
                 )}
                 <span className={cn("whitespace-nowrap rounded-full px-2 py-0.5 text-left leading-tight transition sm:px-2.5 sm:py-1", active ? "bg-ink text-bg" : "bg-surface/85 text-ink backdrop-blur", !on && !active && "opacity-60")}>
                   <span className="block font-display text-[0.8rem] sm:text-base">{s.name}</span>
-                  <span className={cn("hidden text-[0.55rem] font-semibold uppercase tracking-[0.18em] sm:block", active ? "text-bg/60" : "text-muted")}>{s.caption}</span>
+                  <span className={cn("hidden text-[0.55rem] font-semibold sm:block", active ? "text-bg/60" : "text-muted")}>{s.caption}</span>
                 </span>
               </button>
             );
@@ -198,7 +198,7 @@ export function AtlasClient({ stops, routes }: { stops: AtlasStop[]; routes: Atl
             <Link href={`/tours/${route.tour}` as "/tours"} className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
               See the {route.days?.split(" /")[0]} itinerary
             </Link>
-            <a href={dirUrl} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-muted hover:text-ink">
+            <a href={dirUrl} target="_blank" rel="noopener noreferrer" className="ml-auto inline-flex items-center gap-1.5 text-xs font-semibold text-muted hover:text-ink">
               <Navigation className="size-3.5" aria-hidden /> Google Maps
             </a>
           </div>
@@ -207,12 +207,12 @@ export function AtlasClient({ stops, routes }: { stops: AtlasStop[]; routes: Atl
       </div>
 
       {/* the place you tapped */}
-      <article key={stop.key} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] border border-border bg-surface shadow-soft motion-safe:animate-[fade-up_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
+      <article key={stop.key} className="flex min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-surface motion-safe:animate-[fade-up_0.5s_cubic-bezier(0.16,1,0.3,1)_both]">
         <div className="relative aspect-[16/11] overflow-hidden">
           <Image src={stop.image} alt={stop.alt} fill sizes="(min-width: 1024px) 36vw, 92vw" className="object-cover" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/10 to-transparent" />
           <div className="absolute inset-x-5 bottom-4 text-white">
-            <p className="text-[0.625rem] font-semibold uppercase tracking-[0.22em] text-white/75">{stop.caption} · {stop.lat.toFixed(2)}°N {stop.lng.toFixed(2)}°E</p>
+            <p className="text-[0.625rem] font-semibold text-white/75">{stop.caption} · {stop.lat.toFixed(2)}°N {stop.lng.toFixed(2)}°E</p>
             <h3 className="mt-1 font-display text-4xl font-normal leading-none">{stop.name}</h3>
           </div>
         </div>

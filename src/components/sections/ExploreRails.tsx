@@ -32,7 +32,7 @@ function Rail({ items, reverse }: { items: RailItem[]; reverse?: boolean }) {
                 <ArrowUpRight className="size-4" />
               </span>
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <p className="truncate text-[0.625rem] font-semibold uppercase tracking-[0.16em] text-white/80">{it.caption}</p>
+                <p className="truncate text-[0.625rem] font-semibold text-white/80">{it.caption}</p>
                 <p className="mt-1.5 font-display text-[1.75rem] leading-none">{it.title}</p>
               </div>
             </Link>

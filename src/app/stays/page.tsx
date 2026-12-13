@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { Theme } from "@/components/ui/Theme";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { site } from "@/config/site";
 import { stays, staysDisclosure, stayTierLabel } from "@/content/stays";
-import { getImage } from "@/content/images";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { StayCard } from "@/components/stays/StayCard";
 import { CtaCard } from "@/components/sections/CtaCard";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { PageHeader } from "@/components/layout/PageHeader";
 import { FaqList } from "@/components/content/RichText";
 import { JsonLd } from "@/components/JsonLd";
 import { buildMetadata, faqJsonLd, graph } from "@/lib/seo";
@@ -48,7 +46,6 @@ export const metadata: Metadata = buildMetadata({
 const cityOrder = ["Agra", "New Delhi", "Jaipur", "Udaipur", "Jodhpur", "Sawai Madhopur (Ranthambore)"];
 
 export default function StaysPage() {
-  const hero = getImage("udaipur-city-palace-1");
   const byCity = cityOrder
     .map((city) => ({ city, list: stays.filter((s) => s.city === city) }))
     .filter((g) => g.list.length > 0);
@@ -68,23 +65,12 @@ export default function StaysPage() {
 
       {/* An editorial masthead rather than a photo hero with text on it: the page is a list of
           buildings, so the plate sits beside the title instead of underneath it. */}
-      <header className="border-b border-border bg-surface">
-        <div className="container-site grid gap-10 pb-16 pt-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16 lg:pb-20">
-          <div>
-            <Breadcrumbs items={[{ name: "Where you stay", path: "/stays" }]} />
-            <p className="mt-10 border-t border-border pt-4 text-label font-semibold uppercase text-accent">Where you stay</p>
-            <h1 className="mt-7 max-w-[20ch] text-display-1 font-normal">Rooms with a history.</h1>
-            <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-              A palace on its own island. A fort restored over years. A hotel where every window
-              frames the Taj Mahal. And — because it is often the right answer — a very good, very
-              calm room ten minutes from the gate, with the difference spent on the photography.
-            </p>
-          </div>
-          <div className="figure aspect-[4/3] w-full rounded-3xl shadow-lift">
-            <Image src={hero.src} alt={hero.alt} placeholder="blur" preload fetchPriority="high" sizes="(min-width: 1024px) 44vw, 92vw" />
-          </div>
-        </div>
-      </header>
+      <PageHeader
+        image="udaipur-city-palace-1"
+        crumbs={[{ name: "Where you stay", path: "/stays" }]}
+        title="Rooms with a history."
+        text="A palace on its own island, a fort restored over years, a hotel where every window frames the Taj Mahal, and a very good calm room ten minutes from the gate."
+      />
 
       {/* How the tiers work, stated plainly, because "luxury" on its own means nothing. */}
       <Section className="pb-0">
@@ -92,7 +78,7 @@ export default function StaysPage() {
         <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {(Object.keys(stayTierLabel) as (keyof typeof stayTierLabel)[]).map((tier) => (
             <div key={tier} className="bg-bg px-6 py-7">
-              <dt className="text-label font-semibold uppercase text-accent">{tier}</dt>
+              <dt className="text-sm font-semibold text-accent">{tier}</dt>
               <dd className="mt-3 text-sm leading-relaxed text-ink">{stayTierLabel[tier]}</dd>
             </div>
           ))}
@@ -108,7 +94,7 @@ export default function StaysPage() {
         <Section key={group.city} tone={gi % 2 === 1 ? "surface" : "bg"}>
           <div className="flex items-end justify-between gap-6 border-t border-border pt-4">
             <h2 className="font-display text-display-3 font-normal">{group.city}</h2>
-            <p className="text-label font-semibold uppercase text-muted">{group.list.length} {group.list.length === 1 ? "property" : "properties"}</p>
+            <p className="text-sm font-semibold text-muted">{group.list.length} {group.list.length === 1 ? "property" : "properties"}</p>
           </div>
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {group.list.map((s, i) => (

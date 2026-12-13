@@ -1,7 +1,8 @@
 "use client";
+import { WhatsappIcon } from "@/components/ui/BrandIcons";
 import { useActionState, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { CheckCircle2, MessageCircle } from "lucide-react";
+import {CheckCircle2} from "lucide-react";
 import { submitEnquiry, type EnquiryState } from "@/app/plan-my-trip/actions";
 import { destinations } from "@/content";
 import { trackEvent } from "@/lib/analytics";
@@ -41,7 +42,7 @@ export function EnquiryForm({ defaultDestination, sourcePage }: { defaultDestina
         <CheckCircle2 className="mx-auto size-10 text-success" aria-hidden />
         <p className="mt-4 text-lg font-semibold text-ink">{state.message}</p>
         <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_form_success" className="btn-whatsapp mt-6 inline-flex">
-          <MessageCircle className="size-4" aria-hidden /> Continue on WhatsApp now
+          <WhatsappIcon className="size-4" /> Continue on WhatsApp now
         </WhatsAppLink>
       </div>
     );

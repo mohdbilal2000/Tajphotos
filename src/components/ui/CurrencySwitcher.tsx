@@ -14,7 +14,7 @@ export function CurrencySwitcher({ className }: { className?: string }) {
         id={id}
         value={currency}
         onChange={(e) => setCurrency(e.target.value as typeof currency)}
-        className="border border-border bg-surface px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-ink"
+        className="border border-border bg-surface px-3 py-1.5 text-xs font-medium tracking-wider text-ink"
       >
         {site.currencies.map((c) => (
           <option key={c} value={c}>{c}</option>
