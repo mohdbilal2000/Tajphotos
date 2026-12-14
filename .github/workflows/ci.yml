@@ -25,10 +25,11 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm typecheck
       - run: pnpm lint
       - run: pnpm content:lint
       - run: pnpm build
+      # After the build on purpose: `next build` writes next-env.d.ts, which teaches TypeScript to read image imports.
+      - run: pnpm typecheck
       - name: On-page audit (every page must score 95 or more)
         run: |
           PORT=3111 pnpm start &
