@@ -1,0 +1,36 @@
+name: CI
+
+# The safety net before Vercel: every push to main and every pull request must install from the
+# lockfile, type-check, lint, pass the content lint, build, and score at least 95/100 on our
+# on-page audit. A broken lockfile or a missing image fails here, in a minute, instead of as a
+# failed Vercel deploy afterwards.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm content:lint
+      - run: pnpm build
+      - name: On-page audit (every page must score 95 or more)
+        run: |
+          PORT=3111 pnpm start &
+          for i in $(seq 1 30); do curl -sf http://localhost:3111/ >/dev/null && break; sleep 2; done
+          node scripts/audit-onpage.mjs http://localhost:3111 --min 95

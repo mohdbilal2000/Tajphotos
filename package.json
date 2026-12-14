@@ -11,7 +11,8 @@
     "content:index": "node scripts/gen-content-index.mjs",
     "images:fetch": "node scripts/fetch-images.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "content:lint": "tsx scripts/lint-content.mjs"
+    "content:lint": "tsx scripts/lint-content.mjs",
+    "audit:onpage": "node scripts/audit-onpage.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",
