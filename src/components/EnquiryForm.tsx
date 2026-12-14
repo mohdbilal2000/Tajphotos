@@ -30,6 +30,10 @@ export function EnquiryForm({ defaultDestination, sourcePage }: { defaultDestina
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState);
   const [contactMethod, setContactMethod] = useState<"whatsapp" | "email">("whatsapp");
   const pathname = usePathname();
+  // One id per opened form: a double-tap or a retry after an error is recognised as the same enquiry.
+  const [submissionId, setSubmissionId] = useState("");
+  // eslint-disable-next-line react-hooks/set-state-in-effect -- must be random per page load, so it cannot be made during render (it would not match the server HTML)
+  useEffect(() => setSubmissionId(crypto.randomUUID()), []);
 
   useEffect(() => {
     if (state.status === "success") trackEvent("enquiry_submitted", { page: sourcePage ?? pathname });
@@ -53,6 +57,7 @@ export function EnquiryForm({ defaultDestination, sourcePage }: { defaultDestina
   return (
     <form action={formAction} className="space-y-6 rounded-3xl border border-border bg-white p-6 sm:p-8" noValidate>
       <input type="hidden" name="page" value={sourcePage ?? pathname} />
+      <input type="hidden" name="submissionId" value={submissionId} />
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       <fieldset>
@@ -154,7 +159,14 @@ export function EnquiryForm({ defaultDestination, sourcePage }: { defaultDestina
       </label>
 
       {state.status === "error" && state.message && (
-        <p role="alert" className="rounded-xl bg-error/10 px-4 py-3 text-sm text-error">{state.message}</p>
+        <div role="alert" className="rounded-2xl bg-error/10 px-4 py-3 text-sm text-error">
+          <p>{state.message}</p>
+          {state.whatsappUrl && (
+            <a href={state.whatsappUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("whatsapp_click_form_fallback", {})} className="mt-3 inline-flex items-center gap-2 rounded-full bg-whatsapp px-5 py-2.5 font-semibold text-ink">
+              <WhatsappIcon className="size-4" /> Send on WhatsApp instead
+            </a>
+          )}
+        </div>
       )}
 
       <button type="submit" disabled={pending} className="btn-primary btn-lg w-full">

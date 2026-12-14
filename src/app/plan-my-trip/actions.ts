@@ -1,6 +1,9 @@
 "use server";
 import { z } from "zod";
-import { sendEnquiry } from "@/lib/mail";
+import { headers } from "next/headers";
+import { sendEnquiry, MailNotConfiguredError } from "@/lib/mail";
+import { isRateLimited } from "@/lib/reliability";
+import { whatsappLink } from "@/config/site";
 
 const schema = z.object({
   name: z.string().trim().min(2, "Please enter your name"),
@@ -19,13 +22,19 @@ const schema = z.object({
   marketingOptIn: z.literal("on").optional().transform((v) => v === "on"),
   // honeypot: real visitors never fill this hidden field
   company: z.string().max(0).optional(),
+  submissionId: z.string().trim().max(64).optional(),
 });
 
 export interface EnquiryState {
   status: "idle" | "success" | "error";
   message?: string;
   fieldErrors?: Record<string, string[]>;
+  /** On failure: the same enquiry, ready to send on WhatsApp, so a failed email never loses the lead. */
+  whatsappUrl?: string;
 }
+
+const waText = (d: { name: string; destinations: string[]; travelDates?: string; travellers?: string; message?: string }) =>
+  [`Hi TajPhotos, I'm ${d.name}.`, d.destinations.length ? `I'd like to visit: ${d.destinations.join(", ")}.` : "", d.travelDates ? `Dates: ${d.travelDates}.` : "", d.travellers ? `Travellers: ${d.travellers}.` : "", d.message ?? ""].filter(Boolean).join(" ");
 
 export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Promise<EnquiryState> {
   const raw = {
@@ -43,6 +52,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     page: formData.get("page") ?? undefined,
     marketingOptIn: formData.get("marketingOptIn") ?? undefined,
     company: formData.get("company") ?? "",
+    submissionId: formData.get("submissionId") ?? undefined,
   };
 
   const parsed = schema.safeParse(raw);
@@ -54,6 +64,12 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     return { status: "success", message: "Thanks! We'll be in touch shortly." };
   }
 
+  const h = await headers();
+  const who = (h.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  if (isRateLimited(`enquiry:${who}`)) {
+    return { status: "error", message: "That is a lot of enquiries in a short time. Please wait a few minutes, or message us on WhatsApp.", whatsappUrl: whatsappLink(waText(parsed.data)) };
+  }
+
   try {
     await sendEnquiry({
       ...parsed.data,
@@ -62,7 +78,8 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
     });
     return { status: "success", message: "Thanks! We usually reply within a few hours — check WhatsApp or your email." };
   } catch (err) {
-    console.error("[plan-my-trip] failed to send enquiry", err);
-    return { status: "error", message: "Something went wrong sending your enquiry. Please message us directly on WhatsApp instead." };
+    const notSet = err instanceof MailNotConfiguredError;
+    if (!notSet) console.error("[plan-my-trip] failed to send enquiry after retries", err);
+    return { status: "error", message: "We could not send that by email just now. Nothing is lost: send the same details on WhatsApp in one tap.", whatsappUrl: whatsappLink(waText(parsed.data)) };
   }
 }
