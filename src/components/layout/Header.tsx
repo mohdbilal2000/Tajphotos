@@ -63,7 +63,7 @@ export function Header() {
   const linkBase = "text-[0.9375rem] font-medium transition-colors";
 
   return (
-    <header className={cn("sticky top-0 z-50 bg-ink text-white transition-[border-color] duration-300", scrolled || open ? "border-b border-white/15" : "border-b border-transparent")}>
+    <header className={cn("sticky top-0 z-50 bg-ink text-white transition-shadow duration-300", scrolled && !open && "shadow-[0_10px_24px_-14px_rgba(20,18,16,0.55)]")}>
       <div className="container-site flex h-20 items-center justify-between gap-6 lg:h-24">
         <Logo />
 
