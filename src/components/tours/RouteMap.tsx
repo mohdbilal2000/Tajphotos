@@ -1,7 +1,10 @@
 import { Navigation } from "lucide-react";
 import type { Tour } from "@/content/types";
 import { destinations } from "@/content";
-import { cn } from "@/lib/utils";
+import { cn, withoutBlur } from "@/lib/utils";
+import { getImage } from "@/content/images";
+import { landmarks } from "@/content/landmarks";
+import { TourLiveMap } from "./TourLiveMap";
 
 /**
  * A route map for every tour page. Baymard's travel UX research found most tour sites (57%) show no
@@ -70,6 +73,13 @@ export function RouteMap({ tour, className }: { tour: Tour; className?: string }
     return opts.sort((p, q) => score(q) - score(p))[0] ?? { lx: x + 22, ly: y + 5, anchor: "start" as const };
   };
 
+  const keyOf = (n: string) => (n === "New Delhi" ? "delhi" : n.toLowerCase().replace(/\s+/g, "-"));
+  const live = {
+    stops: pts.map((p) => ({ key: keyOf(p.name), name: p.name, lat: p.c[0], lng: p.c[1] })),
+    order: stops.map(keyOf),
+    pins: landmarks.filter((l) => unique.some((n) => keyOf(n) === l.city)).map((l) => ({ key: l.key, name: l.name, lat: l.lat, lng: l.lng, star: l.star, image: withoutBlur(getImage(l.image).src) })),
+  };
+
   const q = (n: string) => encodeURIComponent(`${n}, India`);
   const gmaps =
     stops.length === 1
@@ -80,6 +90,7 @@ export function RouteMap({ tour, className }: { tour: Tour; className?: string }
 
   return (
     <figure className={cn("overflow-hidden rounded-[1.5rem] bg-ink text-white shadow-soft", className)}>
+      <TourLiveMap {...live} fallback={
       <div className="relative">
         <div aria-hidden className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(white_1px,transparent_1px),linear-gradient(90deg,white_1px,transparent_1px)] [background-size:40px_40px]" />
         <svg viewBox={`0 0 ${W} ${H}`} className="relative block w-full" role="img" aria-label={`Route: ${stops.join(" to ")}`}>
@@ -100,6 +111,7 @@ export function RouteMap({ tour, className }: { tour: Tour; className?: string }
           })}
         </svg>
       </div>
+      } />
       <figcaption className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 px-5 py-4 text-xs text-white/70">
         <span>{stops.join(" → ")}{loops ? " (round trip)" : ""}</span>
         <a href={gmaps} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-semibold text-white transition hover:text-highlight">
