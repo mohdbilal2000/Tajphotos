@@ -29,7 +29,7 @@ const faqs = [
   },
   {
     q: "Can I take the Gatimaan Express instead of driving to Agra?",
-    a: `Yes, and for a same-day trip it is often the better call: ${transport.gatimaanExpress.duration} from Hazrat Nizamuddin to Agra Cantt, departing ${transport.gatimaanExpress.depart} and returning ${transport.gatimaanExpress.returnDepart}. ${transport.gatimaanExpress.note}, which rules it out on the one day the Taj Mahal is closed anyway. We book the Executive Chair Car seat, meet you on the platform and drive you from the station.`,
+    a: `Yes, and for a same-day trip it is often the better call: ${transport.gatimaanExpress.duration}, departing ${transport.gatimaanExpress.depart} and returning ${transport.gatimaanExpress.returnDepart}. ${transport.gatimaanExpress.note}, which rules it out on the one day the Taj Mahal is closed anyway. We book the Executive Chair Car seat, meet you on the platform and drive you from the station.`,
   },
   {
     q: "Can you arrange a guide who speaks French, German, Spanish or Japanese?",

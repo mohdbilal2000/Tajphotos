@@ -34,7 +34,7 @@ export function CtaCard({
 }) {
   const msg = `Hi ${site.name}! I'm interested in ${tourSlug ? `the ${tourSlug.replace(/-/g, " ")}` : "planning a trip"}. Could you help?`;
   return (
-    <aside className={cn("overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-10", className)}>
+    <aside data-closing-cta={Heading === "h2" || undefined} className={cn("overflow-hidden rounded-[2rem] bg-ink p-7 text-white sm:p-10", className)}>
       <div className="grid gap-6">
         <div>
           <Heading className="!mt-0 max-w-2xl !font-display text-display-3 !font-light !text-white">{title}</Heading>

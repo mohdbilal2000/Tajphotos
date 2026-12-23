@@ -141,7 +141,7 @@
   /* Buttons. Square, uppercase, wide-tracked — a printed button, not an app button. Tailwind v4's
      @apply can't reference another @apply-defined class, so the shared base repeats per variant. */
   .btn-primary, .btn-secondary, .btn-ghost, .btn-whatsapp {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 disabled:opacity-55 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 disabled:opacity-55 disabled:pointer-events-none;
   }
   .btn-primary { @apply bg-primary text-primary-fg shadow-soft hover:-translate-y-px hover:bg-primary-hover; }
   .btn-secondary { @apply border border-ink/20 bg-surface text-ink hover:border-ink/50; }
@@ -217,12 +217,13 @@
 
 /* MobileTabBar clearances (below lg): page content, the consent banner and tour pages. */
 @media (max-width: 63.99875rem) {
-  body { padding-bottom: calc(env(safe-area-inset-bottom) + 3.75rem); }
+  /* Clearance lives in the footer, not on body, so the page ends in ink rather than a white strip. */
+  .site-footer { padding-bottom: calc(env(safe-area-inset-bottom) + 3.75rem); }
   /* The tab bar's centre button IS WhatsApp on these widths — the float would be a second green circle. */
   .whatsapp-float { display: none; }
   #consent-banner { bottom: calc(env(safe-area-inset-bottom) + 3.75rem); }
   body:has(#sticky-mobile-bar) .mobile-tab-bar { display: none; }
-  body:has(#sticky-mobile-bar) { padding-bottom: 0; }
+  body:has(#sticky-mobile-bar) .site-footer { padding-bottom: calc(env(safe-area-inset-bottom) + 6rem); }
 }
 
 @media (max-width: 63.99875rem) {
@@ -265,15 +266,23 @@ body { top: 0 !important; }
 .planner-dot { animation: planner-dot 1s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .planner-pop, .planner-dot { animation: none; } }
 
-/* Day scrubber: a thin track with a large, easy-to-grab thumb. */
-.day-scrub { -webkit-appearance: none; appearance: none; height: 2.25rem; background: transparent; cursor: grab; }
+/* Homepage hero: on phones the photo fades out into the ink the words sit on; on desktop it is full bleed. */
+.day-photo { -webkit-mask-image: linear-gradient(#000 58%, transparent); mask-image: linear-gradient(#000 58%, transparent); }
+.day-shade { background: linear-gradient(to top, #141210 26%, rgb(20 18 16 / 0.55) 44%, transparent 62%); }
+@media (min-width: 64rem) {
+  .day-photo { -webkit-mask-image: none; mask-image: none; }
+  .day-shade { background: linear-gradient(to top, rgb(20 18 16 / 0.92), rgb(20 18 16 / 0.45) 45%, transparent 85%), linear-gradient(to right, rgb(20 18 16 / 0.5), transparent 60%); }
+}
+/* Day slider: the filled track is the day so far, the thumb is the sun and takes the colour of the hour. */
+.day-scrub { -webkit-appearance: none; appearance: none; height: 2.75rem; background: transparent; cursor: grab; touch-action: pan-y; --track: linear-gradient(to right, var(--light) var(--at), rgb(255 255 255 / 0.28) var(--at)); }
 .day-scrub:active { cursor: grabbing; }
-.day-scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
-.day-scrub::-moz-range-track { height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.35); }
-.day-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.8rem; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.4); transition: box-shadow .2s; }
-.day-scrub::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 9999px; background: #fff; box-shadow: 0 0 0 6px rgb(255 255 255 / 0.18), 0 4px 14px rgb(0 0 0 / 0.4); }
+.day-scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: var(--track); }
+.day-scrub::-moz-range-track { height: 3px; border-radius: 3px; background: var(--track); }
+.day-scrub::-webkit-slider-thumb { -webkit-appearance: none; width: 1.75rem; height: 1.75rem; margin-top: -0.8rem; border-radius: 9999px; background: var(--light); box-shadow: 0 0 0 6px color-mix(in srgb, var(--light) 25%, transparent), 0 0 28px 4px color-mix(in srgb, var(--light) 55%, transparent); transition: background .7s, box-shadow .3s; }
+.day-scrub::-moz-range-thumb { width: 1.75rem; height: 1.75rem; border: 0; border-radius: 9999px; background: var(--light); box-shadow: 0 0 0 6px color-mix(in srgb, var(--light) 25%, transparent), 0 0 28px 4px color-mix(in srgb, var(--light) 55%, transparent); }
 .day-scrub:focus-visible { outline: none; }
-.day-scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 4px #fff, 0 0 0 8px rgb(255 255 255 / 0.4); }
+.day-scrub:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #141210, 0 0 0 6px #fff; }
+.day-scrub:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px #141210, 0 0 0 6px #fff; }
 
 /* Atlas map pins (MapLibre DOM markers). City pills always; monument photos only when zoomed in. */
 .atlas-city { background: #141210; color: #fff; border: 2px solid #fff; border-radius: 9999px; padding: 5px 12px; font: 700 12px/1.2 var(--font-archivo, sans-serif); box-shadow: 0 6px 16px rgb(0 0 0 / .3); cursor: pointer; transition: transform .2s; }
@@ -368,3 +377,6 @@ body {
   .read-progress { display: block; position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 60; background: #c9a227; transform-origin: 0 50%; animation: grow-x linear both; animation-timeline: scroll(root); }
 }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* One closing ask per page: when a page ends on its own CTA (or is the enquiry form), skip the shared band. */
+body:has(main [data-closing-cta]) .booking-band { display: none; }

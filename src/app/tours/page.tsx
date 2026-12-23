@@ -5,7 +5,8 @@ import { tours, tourCategories, toursByCategory } from "@/content";
 import type { Tour } from "@/content/types";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { TourCard } from "@/components/tours/TourCard";
+import { TourCard, TourCardRow } from "@/components/tours/TourCard";
+import { JumpNav } from "@/components/ui/JumpNav";
 import { buildMetadata, graph, itemListJsonLd, webPageJsonLd } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -37,7 +38,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
         crumbs={[{ name: "Tours", path: "/tours" }]}
         eyebrow="The journeys"
         title="Every way we do this"
-        text={`${tours.length} private, guided tours across Agra, Delhi, Jaipur and Rajasthan — every one custom-built around your dates and group, with the drives, closures and monument tickets written in. Prices shown are where a quote starts.`}
+        text={`${tours.length} private tours across Agra, Delhi, Jaipur and Rajasthan, built around your dates. Prices show where a quote starts.`}
       >
         <form action="/tours" className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-border bg-bg pl-4 text-ink py-1.5 pr-1.5 focus-within:border-ink/40">
           <Search className="size-4 shrink-0 text-muted" aria-hidden />
@@ -69,18 +70,19 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
           )}
         </Section>
       ) : (
-        tourCategories.map((cat) => {
+        <>
+        <JumpNav label="Tour types" items={tourCategories.map((c) => ({ id: c.key, label: c.label, count: toursByCategory(c.key).length })).filter((c) => c.count)} />
+        {tourCategories.map((cat) => {
           const list = toursByCategory(cat.key);
           if (!list.length) return null;
           return (
-            <Section key={cat.key} id={cat.key} className="scroll-mt-20">
+            <Section key={cat.key} id={cat.key} className="scroll-mt-32 !py-10 sm:!py-14 lg:scroll-mt-36">
               <SectionHeader eyebrow={cat.blurb} title={cat.label} />
-              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {list.map((t) => <TourCard key={t.slug} tour={t} />)}
-              </div>
+              <TourCardRow tours={list} className="mt-6 sm:mt-8" />
             </Section>
           );
-        })
+        })}
+        </>
       )}
     </>
   );

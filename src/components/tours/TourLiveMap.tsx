@@ -55,10 +55,13 @@ export function TourLiveMap({ stops, order, pins, fallback }: { stops: TourPoint
             const pin = document.createElement("div");
             pin.className = p.star ? "atlas-landmark atlas-star" : "atlas-landmark";
             pin.style.zIndex = p.star ? "3" : "1";
-            pin.innerHTML = `<img src="${thumb(p.image)}" alt="" loading="lazy" /><span>${p.name}</span>`;
-            new ml.Marker({ element: pin, anchor: "bottom" }).setLngLat([p.lng, p.lat]).addTo(m);
+            pin.innerHTML = `<img src="${thumb(p.image)}" alt="" /><span>${p.name}</span>`;
+            // Two monuments can be a few hundred metres apart (the Taj and Mehtab Bagh): hang the southern one below its point.
+            const crowded = pins.some((o) => o.key !== p.key && o.lat > p.lat && o.lat - p.lat < 0.01 && Math.abs(o.lng - p.lng) < 0.01);
+            new ml.Marker({ element: pin, anchor: crowded ? "top" : "bottom" }).setLngLat([p.lng, p.lat]).addTo(m);
           }
-          const seen = [...new Set(order)];
+          // A one-city tour is already framed on its monuments; a "1 · Agra" pin would only cover them.
+          const seen = stops.length > 1 ? [...new Set(order)] : [];
           seen.forEach((k, i) => {
             const s = byKey.get(k);
             if (!s) return;
@@ -68,12 +71,13 @@ export function TourLiveMap({ stops, order, pins, fallback }: { stops: TourPoint
             pin.textContent = `${i + 1} · ${s.name}`;
             new ml.Marker({ element: pin, anchor: "bottom" }).setLngLat([s.lng, s.lat]).addTo(m);
           });
-          const all: [number, number][] = [...stops.map((s) => [s.lng, s.lat] as [number, number]), ...(stops.length === 1 ? pins.map((p) => [p.lng, p.lat] as [number, number]) : [])];
+          const all: [number, number][] = [...(stops.length > 1 || !pins.length ? stops.map((s) => [s.lng, s.lat] as [number, number]) : []), ...(stops.length === 1 && pins.length ? pins.map((p) => [p.lng, p.lat] as [number, number]) : [])];
           const lngs = all.map((c) => c[0]), lats = all.map((c) => c[1]);
-          m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: { top: 70, bottom: 50, left: 40, right: 40 }, maxZoom: stops.length === 1 ? 13.5 : 8, pitch: stops.length === 1 ? 35 : 0, duration: 0 });
+          m.fitBounds([[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]], { padding: stops.length === 1 ? { top: 90, bottom: 95, left: 60, right: 70 } : { top: 70, bottom: 50, left: 50, right: 60 }, maxZoom: stops.length === 1 ? 13.5 : 8, pitch: stops.length === 1 ? 35 : 0, duration: 0 });
           const sync = () => el.classList.toggle("atlas-near", m.getZoom() >= (stops.length === 1 ? 10 : 9.5));
           m.on("zoom", sync);
           sync();
+          el.querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
           setReady(true);
         });
       } catch {
@@ -88,7 +92,7 @@ export function TourLiveMap({ stops, order, pins, fallback }: { stops: TourPoint
   if (failed) return <>{fallback}</>;
   return (
     <div className="relative">
-      <div ref={box} className="h-[22rem] w-full sm:h-[28rem]" role="region" aria-label="Map of the tour route" />
+      <div ref={box} className="isolate h-[24rem] w-full sm:h-[28rem]" role="region" aria-label="Map of the tour route" />
       {!ready && <p className="absolute inset-0 grid place-items-center text-sm text-white/60">Loading the map…</p>}
     </div>
   );

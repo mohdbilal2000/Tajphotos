@@ -68,16 +68,16 @@ export function AvailabilityTable({ services, className }: { services: Service[]
         {services.map((s) => (
           <li key={s.slug} className="border-b border-border py-7">
             <h3 className="font-display text-xl font-normal leading-snug text-ink">{s.name}</h3>
-            {s.includedInTours && <p className="mt-2 text-[0.625rem] font-semibold text-accent">Included in tour price</p>}
+            {s.includedInTours && <p className="mt-2 text-xs font-semibold text-accent">Included in tour price</p>}
             <p className="mt-3 text-sm leading-relaxed text-muted"><InlineText text={s.what} /></p>
             {s.note && <p className="mt-3 border-l border-border pl-3 text-xs leading-relaxed text-muted"><InlineText text={s.note} /></p>}
             <dl className="mt-5 grid grid-cols-2 gap-5 border-t border-border pt-4 text-sm">
               <div>
-                <dt className="text-[0.625rem] font-semibold tracking-[0.2em] text-muted">Availability</dt>
+                <dt className="text-xs font-semibold text-muted">Availability</dt>
                 <dd className="mt-2"><AvailabilityCell value={s.availability} /></dd>
               </div>
               <div>
-                <dt className="text-[0.625rem] font-semibold tracking-[0.2em] text-muted">Notice we need</dt>
+                <dt className="text-xs font-semibold text-muted">Notice we need</dt>
                 <dd className="mt-2 text-ink">{s.leadTime}</dd>
               </div>
             </dl>

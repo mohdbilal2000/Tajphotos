@@ -51,18 +51,18 @@ const homeFaqs = [
 ];
 
 const dayDefs = [
-  { time: "5:45 AM", place: "Sunrise", note: "First light on the marble, before the coaches arrive.", id: "taj-mahal-sunrise-1", tint: "rgb(190 110 60 / 0.25)" },
-  { time: "7:00 AM", place: "The reflecting pool", note: "The front-on frame everyone comes for.", id: "taj-mahal-wide-1", tint: "rgb(230 190 120 / 0.15)" },
-  { time: "9:30 AM", place: "Pietra dura", note: "Semi-precious stone inlay, close enough to touch.", id: "taj-mahal-detail-1", tint: "rgb(60 80 110 / 0.15)" },
-  { time: "1:00 PM", place: "Agra Fort", note: "The window view Shah Jahan is said to have kept.", id: "taj-mahal-couple-1", tint: "rgb(80 120 160 / 0.15)" },
-  { time: "5:30 PM", place: "Mehtab Bagh", note: "Across the Yamuna as the light softens.", id: "taj-mahal-mist-1", tint: "rgb(200 130 90 / 0.25)" },
-  { time: "Evening", place: "After hours", note: "The dome against the last of the sky.", id: "taj-mahal-moonlight-1", tint: "rgb(70 60 120 / 0.3)" },
+  { minutes: 345, place: "Sunrise", note: "First light on the marble, before the coaches arrive.", id: "taj-mahal-sunrise-1", light: "#f3b04c" },
+  { minutes: 420, place: "The reflecting pool", note: "The front-on frame everyone comes for.", id: "taj-mahal-wide-1", light: "#f6c98a" },
+  { minutes: 570, place: "Pietra dura", note: "Semi-precious stone inlay, close enough to touch.", id: "taj-mahal-detail-1", light: "#fff1d6" },
+  { minutes: 780, place: "Agra Fort", note: "The window view Shah Jahan is said to have kept.", id: "taj-mahal-couple-1", light: "#ffffff" },
+  { minutes: 1050, place: "Mehtab Bagh", note: "Across the Yamuna as the light softens.", id: "taj-mahal-mist-1", light: "#f0975a" },
+  { minutes: 1125, place: "After hours", note: "The dome against the last of the sky.", id: "taj-mahal-moonlight-1", light: "#a9b4d6" },
 ] as const;
 
 export default function Home() {
   const dayStops: DayStop[] = dayDefs.map((d) => {
     const img = getImage(d.id);
-    return { time: d.time, place: d.place, note: d.note, tint: d.tint, image: img.src, alt: img.alt, credit: `${img.credit.author} / ${img.credit.source}` };
+    return { minutes: d.minutes, place: d.place, note: d.note, light: d.light, image: img.src, alt: img.alt, credit: `${img.credit.author} / ${img.credit.source}` };
   });
   // Four trips that cover the range: a day, a day with a photographer, the classic circuit, the long one.
   const featured = ["taj-mahal-sunrise-tour-from-delhi", "taj-mahal-sunrise-tour-with-photographer", "golden-triangle-tour-4-days", "golden-triangle-tour-7-days-with-udaipur"]
@@ -139,7 +139,7 @@ export default function Home() {
         </div>
         <div className="container-site mt-12">
           <div className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 sm:overflow-visible sm:px-0 lg:grid-cols-4">
-            {featured.map((t, i) => <TourCard key={t.slug} tour={t} dark blur={false} preload={i === 0} className="w-[76vw] shrink-0 snap-start sm:w-auto" />)}
+            {featured.map((t, i) => <TourCard key={t.slug} tour={t} dark blur={false} preload={i === 0} className="!h-auto w-[76vw] shrink-0 snap-start sm:w-auto" />)}
           </div>
           <div className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-4">
             <Link href="/tours" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3.5 text-sm font-semibold text-ink transition hover:-translate-y-0.5">All {tours.length} tours <ArrowRight className="size-4" aria-hidden /></Link>
@@ -157,7 +157,7 @@ export default function Home() {
             <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-tight">Save what moves you.</h2>
             <Link href="/discover" className="arrow-link">Open the full wall <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
-          <PinGrid items={buildFeed().slice(0, 15)} className="mt-10" />
+          <PinGrid items={buildFeed().slice(0, 12)} className="mt-10" />
           <div className="mt-6 text-center">
             <Link href="/discover" className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-sm font-semibold text-white transition hover:-translate-y-0.5">See more pins <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
@@ -246,11 +246,11 @@ export default function Home() {
           title="Booking direct, in plain terms"
           text="Most Golden Triangle pages look identical because most are resold. We drive it, guide it and photograph it ourselves, out of one small office in Agra."
         />
-        <ul className="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
           {promises.map((p) => (
-            <li key={p.title}>
-              <p.icon className="size-6 text-primary" aria-hidden />
-              <h3 className="mt-4 font-sans text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
+            <li key={p.title} className="grid grid-cols-[2.75rem_1fr] sm:block">
+              <p.icon className="row-span-2 mt-0.5 size-6 text-primary" aria-hidden />
+              <h3 className="sm:mt-4 font-sans text-lg font-semibold tracking-tight text-ink">{p.title}</h3>
               <p className="mt-2 text-[0.9375rem] leading-relaxed text-muted">{p.body}</p>
             </li>
           ))}
@@ -263,7 +263,7 @@ export default function Home() {
           title="Read before you go"
           aside={<Link href="/guides" className="arrow-link">All {guides.length} guides <ArrowRight className="size-4" aria-hidden /></Link>}
         />
-        <div className="mt-10 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {latestGuides(3).map((g) => <ArticleCard key={g.slug} guide={g} blur={false} />)}
         </div>
       </Section>

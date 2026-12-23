@@ -73,7 +73,7 @@ export const fleet: FleetVehicle[] = [
     seats: "Per seat",
     luggage: "Carried on board",
     bestFor: "Delhi to Agra in 1 h 40 m",
-    note: `Departs Hazrat Nizamuddin ${transport.gatimaanExpress.depart}, reaches Agra Cantt ${transport.gatimaanExpress.arrive}, and returns ${transport.gatimaanExpress.returnDepart} → ${transport.gatimaanExpress.returnArrive}. ${transport.gatimaanExpress.note}. We book the seat, meet you on the platform and drive you from there.`,
+    note: `Departs ${transport.gatimaanExpress.depart}, reaches ${transport.gatimaanExpress.arrive}, and returns ${transport.gatimaanExpress.returnDepart} → ${transport.gatimaanExpress.returnArrive}. ${transport.gatimaanExpress.note}. We book the seat, meet you on the platform and drive you from there.`,
   },
 ];
 

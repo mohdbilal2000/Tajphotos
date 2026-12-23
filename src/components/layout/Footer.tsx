@@ -20,10 +20,10 @@ export function Footer() {
   const topTours = tours.slice(0, 7);
   return (
     <>
-    <section aria-label="Plan your trip"><BookingBand /></section>
-    <footer className="bg-ink text-white">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
-        <div>
+    <section aria-label="Plan your trip" className="booking-band"><BookingBand /></section>
+    <footer className="site-footer bg-ink text-white">
+      <div className="container-site grid grid-cols-2 gap-x-6 gap-y-12 py-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-10">
+        <div className="col-span-2 lg:col-span-1">
           <Logo tone="dark" />
           <p className="mt-5 max-w-sm font-display text-xl leading-snug text-white">
             Private Taj Mahal and Golden Triangle journeys, photographed by the people who live there.
@@ -73,9 +73,9 @@ export function Footer() {
           </ul>
         </div>
 
-        <div>
+        <div className="col-span-2 lg:col-span-1">
           <ColHead>Company</ColHead>
-          <ul className="mt-3">
+          <ul className="mt-3 columns-2 gap-6 lg:columns-1">
             <li><Link href="/about" className={linkCls}>About us</Link></li>
             <li><Link href="/reviews" className={linkCls}>Reviews</Link></li>
             <li><Link href="/discover" className={linkCls}>Discover</Link></li>

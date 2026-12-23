@@ -32,7 +32,7 @@ export function InlineText({ text }: { text: Inline }) {
             </Link>
           );
         }
-        if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
+        if (part.startsWith("**")) return <strong key={i}><InlineText text={part.slice(2, -2)} /></strong>;
         if (part.startsWith("*")) return <em key={i}>{part.slice(1, -1)}</em>;
         if (part.startsWith("`")) return <code key={i} className="rounded bg-surface px-1 py-0.5 text-[0.9em]">{part.slice(1, -1)}</code>;
         return <span key={i}>{part}</span>;

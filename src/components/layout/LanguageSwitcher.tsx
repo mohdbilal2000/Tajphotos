@@ -129,7 +129,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
   );
 
   return (
-    <div ref={root} className={cn("relative", className)} translate="no">
+    <div ref={root} className={cn("relative flex items-center", className)} translate="no">
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

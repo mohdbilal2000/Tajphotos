@@ -12,15 +12,25 @@ import { cn } from "@/lib/utils";
  * answer about what fits. Every reply restates facts already published in the guides it links to
  * (drive times, the Friday closure, the Bengaluru flight pattern) — nothing new is promised here.
  */
-type Origin = "delhi" | "mumbai" | "bengaluru" | "india" | "abroad";
+type Abroad = "usa" | "uk" | "germany" | "australia" | "abroad";
+type Origin = "delhi" | "mumbai" | "bengaluru" | "india" | Abroad;
 type Span = "day" | "night" | "short" | "long";
 
-const ORIGINS: { key: Origin; label: string }[] = [
+/** Most guests plan from home, so home countries come first; "Already in India" opens the city list. */
+const COUNTRIES: { key: Abroad | "here"; label: string }[] = [
+  { key: "usa", label: "USA" },
+  { key: "uk", label: "UK" },
+  { key: "germany", label: "Germany" },
+  { key: "australia", label: "Australia" },
+  { key: "abroad", label: "Another country" },
+  { key: "here", label: "Already in India" },
+];
+
+const CITIES: { key: Origin; label: string }[] = [
   { key: "delhi", label: "Delhi" },
   { key: "mumbai", label: "Mumbai" },
   { key: "bengaluru", label: "Bengaluru" },
   { key: "india", label: "Another Indian city" },
-  { key: "abroad", label: "Not in India yet" },
 ];
 
 const SPANS: { key: Span; label: string }[] = [
@@ -30,6 +40,15 @@ const SPANS: { key: Span; label: string }[] = [
   { key: "long", label: "4 days or more" },
 ];
 
+/** Countries with their own planning page under /for. */
+const COUNTRY: Record<Exclude<Abroad, "abroad">, { name: string; label: string }> = {
+  usa: { name: "the USA", label: "Planning from the USA" },
+  uk: { name: "the UK", label: "Planning from the UK" },
+  germany: { name: "Germany", label: "Planning from Germany" },
+  australia: { name: "Australia", label: "Planning from Australia" },
+};
+const isAbroad = (o: Origin): o is Abroad => o === "abroad" || o in COUNTRY;
+
 interface Reply { text: string[]; links: { href: string; label: string }[] }
 
 const FLIGHT_NOTE = "Flight times change, so send us your flight number and we plan around it.";
@@ -37,6 +56,13 @@ const g = (slug: string, label: string) => ({ href: `/guides/${slug}`, label });
 const t = (slug: string, label: string) => ({ href: `/tours/${slug}`, label });
 
 function reply(origin: Origin, span: Span): Reply {
+  if (!isAbroad(origin) || origin === "abroad") return route(origin, span);
+  // Same honest route advice, plus the page written for that country in place of the last generic link.
+  const r = route("abroad", span);
+  return { text: r.text, links: [...r.links.slice(0, 2), { href: `/for/${origin}`, label: COUNTRY[origin].label }] };
+}
+
+function route(origin: Origin, span: Span): Reply {
   if (span === "long") {
     const viaFlight = origin === "mumbai" || origin === "bengaluru" || origin === "india";
     return {
@@ -147,6 +173,7 @@ function Chips<T extends string>({ options, onPick, label }: { options: { key: T
 
 export function ArrivalPlanner() {
   const [origin, setOrigin] = useState<Origin | null>(null);
+  const [here, setHere] = useState(false);
   const [span, setSpan] = useState<Span | null>(null);
   const [typing, setTyping] = useState(false);
   const [now, setNow] = useState<ReturnType<typeof agraNow> | null>(null);
@@ -171,11 +198,11 @@ export function ArrivalPlanner() {
     }, 650);
   };
 
-  const originLabel = ORIGINS.find((o) => o.key === origin)?.label;
+  const originLabel = [...COUNTRIES, ...CITIES].find((o) => o.key === origin)?.label;
   const spanLabel = SPANS.find((s) => s.key === span)?.label;
   const answer = origin && span ? reply(origin, span) : null;
   const waMessage = origin && span
-    ? `Hi TajPhotos, I'm ${origin === "abroad" ? "not in India yet" : origin === "india" ? "in India (city: )" : `in ${originLabel}`} and have ${spanLabel?.toLowerCase()}. My dates are: `
+    ? `Hi TajPhotos, I'm ${origin === "abroad" ? "travelling from abroad" : isAbroad(origin) ? `travelling from ${COUNTRY[origin].name}` : origin === "india" ? "in India (city: )" : `in ${originLabel}`} and have ${spanLabel?.toLowerCase()}. My dates are: `
     : "Hi TajPhotos, I'd like help planning a Taj Mahal trip.";
 
   return (
@@ -185,12 +212,12 @@ export function ArrivalPlanner() {
       <div className="container-site relative">
         <div className="mx-auto max-w-2xl">
           <div className="flex items-center gap-3">
-            <span className="relative grid size-11 place-items-center rounded-full bg-primary text-sm font-bold text-primary-fg">
+            <span className="relative grid size-11 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-fg">
               TP
               <span className="absolute -bottom-0.5 -right-0.5 size-3.5 rounded-full border-2 border-bg bg-whatsapp" />
             </span>
             <div>
-              <h2 id="planner-title" className="font-serif text-xl leading-tight text-ink sm:text-2xl">Tell us where you are. We&apos;ll tell you what fits.</h2>
+              <h2 id="planner-title" className="font-serif text-xl leading-tight text-ink sm:text-2xl">Tell us where you&apos;re coming from. We&apos;ll tell you what fits.</h2>
               <p className="mt-0.5 text-xs text-muted" aria-live="polite">
                 {now ? `${now.time} in Agra, ${now.day}. ${now.note}` : "Our team in Agra, on WhatsApp 7 AM to 11 PM IST."}
               </p>
@@ -198,8 +225,11 @@ export function ArrivalPlanner() {
           </div>
 
           <div className="mt-6 space-y-3">
-            <Bubble from="us">Hi, welcome. Where are you right now?</Bubble>
-            {!origin && <Chips label="Where you are" options={ORIGINS} onPick={(k) => say(() => setOrigin(k))} />}
+            <Bubble from="us">Hi, welcome. Where are you travelling from?</Bubble>
+            {!origin && !here && <Chips label="Where you are travelling from" options={COUNTRIES} onPick={(k) => say(() => (k === "here" ? setHere(true) : setOrigin(k)))} />}
+            {here && <Bubble from="you">Already in India</Bubble>}
+            {here && !(typing && !origin) && <Bubble from="us">Good. Which city are you in now?</Bubble>}
+            {here && !origin && !typing && <Chips label="City you are in" options={CITIES} onPick={(k) => say(() => setOrigin(k))} />}
             {origin && <Bubble from="you">{originLabel}</Bubble>}
 
             {origin && !(typing && !span) && <Bubble from="us">And how much time can you spare for the Taj Mahal?</Bubble>}
@@ -232,7 +262,7 @@ export function ArrivalPlanner() {
                   <WhatsAppLink message={waMessage} event="planner_whatsapp" className="inline-flex items-center gap-2 rounded-full bg-whatsapp-ink px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 active:scale-95">
                     <WhatsappIcon className="size-4" />Continue on WhatsApp
                   </WhatsAppLink>
-                  <button type="button" onClick={() => { setOrigin(null); setSpan(null); }} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">
+                  <button type="button" onClick={() => { setOrigin(null); setHere(false); setSpan(null); }} className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-muted transition hover:text-ink">
                     <RotateCcw className="size-3.5" aria-hidden />Start again
                   </button>
                 </div>

@@ -27,7 +27,7 @@ export default function ContactPage() {
           <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">
             <WhatsappIcon className="size-6 text-whatsapp-ink" />
             <p className="mt-3 font-semibold text-ink">WhatsApp</p>
-            <p className="mt-1 text-sm text-muted">Fastest response, {site.contact.hoursNote.toLowerCase()}</p>
+            <p className="mt-1 text-sm text-muted">{site.contact.hoursNote}.</p>
             <WhatsAppLink message={defaultWhatsappMessage} event="whatsapp_click_contact_page" className="btn-whatsapp mt-4 w-full justify-center after:absolute after:inset-0 after:rounded-[2rem] after:content-['']">Chat now</WhatsAppLink>
           </div>
           <div className="relative rounded-[2rem] bg-surface p-7 transition-transform duration-500 hover:-translate-y-1 active:scale-[0.98]">

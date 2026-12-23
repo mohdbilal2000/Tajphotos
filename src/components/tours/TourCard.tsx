@@ -107,9 +107,9 @@ export function TourCard({ tour, className, preload, blur = true, dark = false }
 
 export function TourCardRow({ tours, className }: { tours: Tour[]; className?: string }) {
   return (
-    <div className={cn("-mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3", className)}>
+    <div className={cn("-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3", className)}>
       {tours.map((t) => (
-        <TourCard key={t.slug} tour={t} className="w-[82vw] shrink-0 snap-start sm:w-auto" />
+        <TourCard key={t.slug} tour={t} className={cn("!h-auto shrink-0 snap-start sm:w-auto sm:max-w-none", tours.length === 1 ? "w-full" : "w-[78vw] max-w-[22rem]")} />
       ))}
     </div>
   );

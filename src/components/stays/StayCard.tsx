@@ -39,7 +39,7 @@ export function StayCard({ stay, className, eager, blur = true }: { stay: Stay; 
         </span>
       </div>
       <div className="flex flex-1 flex-col p-5">
-      <p className="text-[0.6875rem] italic leading-relaxed text-muted">Pictured: {img.subject.charAt(0).toLowerCase() + img.subject.slice(1)}.</p>
+      <p className="text-[0.6875rem] italic leading-relaxed text-muted">Pictured: {img.subject}.</p>
 
       <h3 className="mt-3 font-sans text-lg font-semibold leading-snug tracking-tight text-ink">
         <WhatsAppLink message={`Hi ${site.name}! Is ${stay.name} in ${stay.city} available on my dates?`} event="whatsapp_click_stay" className="after:absolute after:inset-0 after:content-['']">{stay.name}</WhatsAppLink>
@@ -49,7 +49,7 @@ export function StayCard({ stay, className, eager, blur = true }: { stay: Stay; 
       <p className="mt-4 text-sm font-semibold text-whatsapp-ink">Ask if it is free on your dates →</p>
 
       <div className="mt-5 rounded-xl bg-bg p-3.5">
-        <p className="text-[0.625rem] font-semibold tracking-[0.2em] text-muted">What you remember</p>
+        <p className="text-xs font-semibold text-muted">What you remember</p>
         <p className="mt-2 text-sm leading-relaxed text-ink">{stay.signature}</p>
       </div>
 

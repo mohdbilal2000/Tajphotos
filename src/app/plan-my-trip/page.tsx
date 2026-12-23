@@ -36,7 +36,7 @@ export default function PlanMyTripPage() {
       />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
-          <EnquiryForm sourcePage="/plan-my-trip" />
+          <div data-closing-cta><EnquiryForm sourcePage="/plan-my-trip" /></div>
           <aside className="space-y-6">
             <div className="rounded-[1.75rem] bg-surface p-6">
               <p className="font-semibold text-ink">Prefer to talk?</p>

@@ -25,9 +25,10 @@ export function TeamCard({ member, articles }: { member: TeamMember; articles?: 
       {articles && articles.length > 0 && (
         <div className="mt-4 border-t border-border pt-3">
           <p className="text-xs font-semibold text-ink">Guides by {member.organisation ? "the team" : member.name.split(" ")[0]}</p>
-          <ul className="mt-1.5 space-y-1 text-xs">
-            {articles.map((a) => <li key={a.slug}><Link href={`/guides/${a.slug}`} className="link">{a.title}</Link></li>)}
+          <ul className="mt-2 space-y-2 text-sm">
+            {articles.slice(0, 6).map((a) => <li key={a.slug}><Link href={`/guides/${a.slug}`} className="link">{a.title}</Link></li>)}
           </ul>
+          {articles.length > 6 && <Link href="/guides" className="mt-3 inline-block text-sm font-semibold text-ink underline underline-offset-4">All guides</Link>}
         </div>
       )}
     </div>

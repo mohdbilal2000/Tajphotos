@@ -103,7 +103,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       {guides.length > 0 && (
         <Section tone="surface">
           <SectionHeader eyebrow="Guides" title={`Read more about ${d.name}`} />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{guides.map((g) => <ArticleCard key={g.slug} guide={g} />)}</div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">{guides.map((g) => <ArticleCard key={g.slug} guide={g} />)}</div>
         </Section>
       )}
 

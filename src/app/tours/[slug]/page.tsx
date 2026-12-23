@@ -64,7 +64,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
       <JsonLd data={graph(webPageJsonLd({ path: `/tours/${tour.slug}`, name: tour.title, description: tour.summary, datePublished: tour.datePublished, dateModified: tour.dateModified, mainEntityId: `${absoluteUrl(`/tours/${tour.slug}`)}#trip` }), tourJsonLd(tour, { image: img.src.src, destinationNames: destNames, reviews: tourReviews }), faqJsonLd(tour.faqs))} />
 
       <header className="relative isolate overflow-hidden bg-ink text-white">
-        <Image src={img.src} alt={img.alt} preload fetchPriority="high" placeholder="blur" sizes="100vw" className="absolute inset-0 -z-20 size-full object-cover" />
+        <Image src={img.src} alt={img.alt} preload fetchPriority="high" placeholder="blur" sizes="(max-width: 640px) 170vw, 100vw" className="absolute inset-0 -z-20 size-full object-cover" />
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 from-5% via-ink/60 via-50% to-ink/20" />
         <div className="container-site flex min-h-[56svh] flex-col pb-10 pt-6 sm:pb-14 lg:min-h-[min(64svh,36rem)]">
           <Breadcrumbs items={[{ name: "Tours", path: "/tours" }, { name: tour.shortTitle ?? tour.title, path: `/tours/${tour.slug}` }]} light />
@@ -155,7 +155,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
           {guides.length > 0 && (
             <div>
               <h2 className="text-2xl font-semibold sm:text-3xl">Read before you go</h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-2">{guides.map((g) => <ArticleCard key={g.slug} guide={g} />)}</div>
+              <div className="mt-6 grid gap-3 sm:grid-cols-2 sm:gap-6">{guides.map((g) => <ArticleCard key={g.slug} guide={g} />)}</div>
             </div>
           )}
 

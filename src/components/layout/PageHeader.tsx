@@ -34,7 +34,7 @@ export function PageHeader({
   const img = getImage(image ?? pickCover(crumbs.map((c) => c.path).join("/")));
   return (
     <header className={cn("relative isolate overflow-hidden bg-ink text-white", className)}>
-      <Image src={img.src} alt={img.alt} preload fetchPriority="high" placeholder="blur" sizes="100vw" className="absolute inset-0 -z-20 size-full object-cover" />
+      <Image src={img.src} alt={img.alt} preload fetchPriority="high" placeholder="blur" sizes="(max-width: 640px) 150vw, 100vw" className="absolute inset-0 -z-20 size-full object-cover" />
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/95 from-5% via-ink/60 via-50% to-ink/20" />
       <div className="container-site flex min-h-[46svh] flex-col pb-12 pt-8 sm:pb-16 lg:min-h-[min(54svh,32rem)]">
         <Breadcrumbs items={crumbs} light />

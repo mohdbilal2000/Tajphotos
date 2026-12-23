@@ -5,6 +5,15 @@ import { X, ChevronLeft, ChevronRight, Camera } from "lucide-react";
 import type { ImageId } from "@/content/types";
 import { getImage } from "@/content/images";
 
+/** Tile spans for 1–5 photos, so the mosaic always fills its 4×2 grid with no empty cell. */
+const SPANS: Record<number, string[]> = {
+  1: ["col-span-4 row-span-2"],
+  2: ["col-span-2 row-span-2", "col-span-2 row-span-2"],
+  3: ["col-span-2 row-span-2", "col-span-2", "col-span-2"],
+  4: ["col-span-2 row-span-2", "col-span-2", "", ""],
+  5: ["col-span-2 row-span-2", "", "", "", ""],
+};
+
 export function PhotoGallery({ images }: { images: ImageId[] }) {
   const [openAt, setOpenAt] = useState<number | null>(null);
   const visible = images.slice(0, 5);
@@ -53,7 +62,7 @@ export function PhotoGallery({ images }: { images: ImageId[] }) {
 
   return (
     <>
-      <div className="grid grid-cols-4 grid-rows-2 gap-2 overflow-hidden rounded-2xl sm:gap-3">
+      <div className="grid aspect-[4/3] grid-cols-4 grid-rows-2 gap-1.5 overflow-hidden rounded-[1.75rem] sm:aspect-[2/1] sm:gap-3 lg:aspect-[5/2]">
         {visible.map((id, i) => {
           const img = getImage(id);
           return (
@@ -64,7 +73,7 @@ export function PhotoGallery({ images }: { images: ImageId[] }) {
                 triggerRef.current = e.currentTarget;
                 setOpenAt(i);
               }}
-              className={`relative overflow-hidden ${i === 0 ? "col-span-2 row-span-2" : "col-span-1 row-span-1"} group`}
+              className={`relative overflow-hidden min-h-0 min-w-0 ${SPANS[visible.length][i]} group`}
               aria-label={`Open photo: ${img.alt}`}
             >
               <Image src={img.src} alt={img.alt} placeholder="blur" sizes={i === 0 ? "50vw" : "25vw"} className="size-full object-cover transition-transform duration-500 group-hover:scale-105" />

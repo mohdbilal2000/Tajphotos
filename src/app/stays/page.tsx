@@ -75,11 +75,11 @@ export default function StaysPage() {
       {/* How the tiers work, stated plainly, because "luxury" on its own means nothing. */}
       <Section className="pb-0">
         <SectionHeader eyebrow="How to read this list" title="Four kinds of building, not four star ratings" />
-        <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {(Object.keys(stayTierLabel) as (keyof typeof stayTierLabel)[]).map((tier) => (
-            <div key={tier} className="bg-bg px-6 py-7">
-              <dt className="text-sm font-semibold text-accent">{tier}</dt>
-              <dd className="mt-3 text-sm leading-relaxed text-ink">{stayTierLabel[tier]}</dd>
+            <div key={tier} className="rounded-2xl bg-surface px-5 py-5">
+              <dt className="font-semibold capitalize text-ink">{tier}</dt>
+              <dd className="mt-1 text-sm leading-relaxed text-muted">{stayTierLabel[tier]}</dd>
             </div>
           ))}
         </dl>
@@ -94,11 +94,11 @@ export default function StaysPage() {
         <Section key={group.city} tone={gi % 2 === 1 ? "surface" : "bg"}>
           <div className="flex items-end justify-between gap-6 border-t border-border pt-4">
             <h2 className="font-display text-display-3 font-normal">{group.city}</h2>
-            <p className="text-sm font-semibold text-muted">{group.list.length} {group.list.length === 1 ? "property" : "properties"}</p>
+            <p className="shrink-0 text-sm font-semibold text-muted">{group.list.length} {group.list.length === 1 ? "property" : "properties"}</p>
           </div>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="-mx-5 mt-8 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-4 scrollbar-none sm:mx-0 sm:mt-12 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 lg:grid-cols-3">
             {group.list.map((s, i) => (
-              <StayCard key={s.slug} stay={s} eager={gi === 0 && i === 0} />
+              <StayCard key={s.slug} stay={s} className={`shrink-0 snap-start sm:w-auto sm:max-w-none ${group.list.length === 1 ? "w-full" : "w-[82vw] max-w-[23rem]"}`} eager={gi === 0 && i === 0} />
             ))}
           </div>
           {group.list[0]?.destination && (

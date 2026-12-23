@@ -53,12 +53,12 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
       <div aria-hidden className="read-progress" />
 
-      <header className="relative flex min-h-[62svh] items-end overflow-hidden bg-ink">
-        <Image src={heroImg.src} alt={heroImg.alt} preload fetchPriority="high" sizes="100vw" className="absolute inset-0 -z-20 size-full object-cover" />
+      <header className="relative isolate flex min-h-[56svh] items-end overflow-hidden bg-ink">
+        <Image src={heroImg.src} alt={heroImg.alt} preload fetchPriority="high" sizes="(max-width: 640px) 150vw, 100vw" className="absolute inset-0 -z-20 size-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/5" />
         <div className="container-site relative pb-12 pt-28 text-white">
           <Breadcrumbs items={[{ name: "Guides", path: "/guides" }, { name: g.title, path: `/guides/${g.slug}` }]} light />
-          <p className="mt-6 text-sm font-semibold capitalize text-highlight">{g.category.replace(/-/g, " ")} · {readingTime(words)} min read</p>
+          <p className="mt-6 text-shadow-hero text-sm font-semibold capitalize text-highlight">{g.category.replace(/-/g, " ")} · {readingTime(words)} min read</p>
           <h1 className="mt-3 max-w-4xl font-display text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.02] tracking-tight text-shadow-hero">{g.title}</h1>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">{g.summary}</p>
         </div>
@@ -124,7 +124,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       {relatedArticles.length > 0 && (
         <Section>
           <SectionHeader eyebrow="Keep reading" title="Related guides" />
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{relatedArticles.map((rg) => <ArticleCard key={rg.slug} guide={rg} />)}</div>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">{relatedArticles.map((rg) => <ArticleCard key={rg.slug} guide={rg} />)}</div>
         </Section>
       )}
 

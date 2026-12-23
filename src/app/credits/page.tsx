@@ -11,7 +11,7 @@ export default function CreditsPage() {
   const list = Object.entries(images) as [string, SiteImage][];
   return (
     <>
-      <div className="border-b border-border bg-surface py-8"><div className="container-site"><Breadcrumbs items={[{ name: "Credits", path: "/credits" }]} /><h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Photo credits</h1><p className="mt-2 max-w-2xl text-muted">Placeholder photography used ahead of our own on-location shoots. Every image links to its source and licence.</p></div></div>
+      <div className="border-b border-border bg-surface py-8"><div className="container-site"><Breadcrumbs items={[{ name: "Credits", path: "/credits" }]} /><h1 className="mt-2 text-3xl font-semibold sm:text-4xl">Photo credits</h1><p className="mt-2 max-w-2xl text-muted">The photographers whose work appears on this site, alongside pictures from our own sessions at the Taj Mahal. Every image links to its source and licence.</p></div></div>
       <Section>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-sm">

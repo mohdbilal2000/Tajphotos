@@ -179,7 +179,7 @@ export function MapAtlas({ stops, routes, landmarks }: { stops: AtlasStop[]; rou
 
       <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[1.5fr_1fr]">
         <div className="relative min-w-0 overflow-hidden rounded-[2rem] bg-surface-2">
-          <div ref={box} className="h-[28rem] w-full sm:h-[36rem]" role="region" aria-label={`Map of the ${active.label} route`} />
+          <div ref={box} className="isolate h-[28rem] w-full sm:h-[36rem]" role="region" aria-label={`Map of the ${active.label} route`} />
           {!ready && !failed && <p className="absolute inset-0 grid place-items-center text-sm text-muted">Loading the map…</p>}
           {failed && <p className="absolute inset-0 grid place-items-center px-8 text-center text-sm text-muted">The map could not load. The route and drive times are listed below.</p>}
           {ready && (

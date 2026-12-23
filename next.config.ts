@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/photography", destination: "/tours#photography", permanent: false },
+      { source: "/hotels", destination: "/stays", permanent: false },
       { source: "/tour/:slug", destination: "/tours/:slug", permanent: true },
       { source: "/blog/:slug", destination: "/guides/:slug", permanent: true },
       { source: "/destination/:slug", destination: "/destinations/:slug", permanent: true },
