@@ -63,7 +63,7 @@ export function buildMetadata(m: PageMeta): Metadata {
     ...(m.authors ? { authors: m.authors.map((name) => ({ name })) } : {}),
     // Page-level `alternates` replaces the layout's, so the RSS discovery link and the (single-language)
     // hreflang pair are repeated here rather than relying on inheritance.
-    alternates: { canonical: url, languages: { en: url, "x-default": url }, types: { "application/rss+xml": absoluteUrl("/feed.xml") } },
+    alternates: { canonical: url, languages: { en: url, "x-default": url }, types: { "application/rss+xml": absoluteUrl("/feed.xml"), ...(/^\/(tours|guides|destinations)\/[^/]+$/.test(m.path) ? { "text/markdown": `${url}.md` } : {}) } },
     openGraph: {
       type: m.type ?? "website",
       url,

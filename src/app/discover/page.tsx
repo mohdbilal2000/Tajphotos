@@ -22,7 +22,7 @@ export default function DiscoverPage() {
         image="taj-mahal-sunrise-2"
         crumbs={[{ name: "Discover", path: "/discover" }]}
         eyebrow="Your feed"
-        title="Pin what moves you. Plan it later."
+        title="Discover Taj Mahal tours, guides and places"
         text="Every guide, journey and place in one wall. Filter by what you care about, save tours with the heart, and send the shortlist to us on WhatsApp."
       />
       <Section>

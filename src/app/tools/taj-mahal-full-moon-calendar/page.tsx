@@ -27,14 +27,14 @@ export default function FullMoonPage() {
         crumbs={[{ name: "Tools", path: "/tools" }, { name: "Full-moon calendar", path: "/tools/taj-mahal-full-moon-calendar" }]}
         eyebrow={`${YEAR} and ${YEAR + 1}`}
         title="When can you see the Taj Mahal by moonlight?"
-        text="Night viewing runs on five nights around each full moon — the night itself and two either side — except Fridays and the month of Ramadan. 50 visitors per half-hour slot, 8:00 PM to midnight."
+        text="Night viewing runs on five nights around each full moon (the night itself and two either side) except Fridays and the month of Ramadan. 50 visitors per half-hour slot, 8:00 PM to midnight."
       />
       <Section>
         <div className="speakable max-w-3xl text-lg leading-relaxed text-ink/85">
           <p>
             The calendar below computes each full moon astronomically and expands it into the ASI&apos;s
             five-night pattern, striking out Fridays, when the Taj Mahal is closed. The ASI announces the
-            official dates and sells the tickets (₹750 foreigner / ₹510 Indian, bought a day ahead) — treat
+            official dates and sells the tickets (₹750 foreigner / ₹510 Indian, bought a day ahead). Treat
             this as your planning calendar and{" "}
             <a href="https://www.tajmahal.gov.in/night-view.aspx" rel="noopener noreferrer" target="_blank" className="link">confirm on tajmahal.gov.in</a>{" "}
             before booking flights around it.
@@ -50,7 +50,7 @@ export default function FullMoonPage() {
                   <ul className="mt-3 space-y-1.5 text-sm">
                     {w.nights.map((n) => (
                       <li key={n.iso} className={n.closed ? "text-muted line-through decoration-accent/60" : n.isFullMoon ? "font-semibold text-accent" : "text-ink/85"}>
-                        {n.display} · {n.weekday}{n.closed ? " — closed" : n.isFullMoon ? " — full moon" : ""}
+                        {n.display} · {n.weekday}{n.closed ? " · closed" : n.isFullMoon ? " · full moon" : ""}
                       </li>
                     ))}
                   </ul>
@@ -62,8 +62,8 @@ export default function FullMoonPage() {
         <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
           Full-moon instants are computed from the mean lunar month (accurate to about ±1 day at this range),
           so a window&apos;s first or last night can shift by a day against the ASI&apos;s announcement. Night
-          viewing is also suspended during Ramadan. The view is of the moonlit Taj from the viewing platform —
-          photography rules differ from daytime; see the{" "}
+          viewing is also suspended during Ramadan. The view is of the moonlit Taj from the viewing platform.
+          Photography rules differ from daytime; see the{" "}
           <Link href={"/guides/taj-mahal-night-viewing-dates" as "/guides"} className="link">night-viewing guide</Link>.
         </p>
       </Section>

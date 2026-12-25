@@ -28,7 +28,7 @@ const guide: Guide = {
     ] },
     { type: "p", text: "We take bookings for the guide and the transport even a day or two ahead, and can arrange hotels too, all subject to availability. We cannot guarantee every service on every date, but we usually have everything available." },
     { type: "h2", text: "Why does the Friday closure matter more at the last minute?" },
-    { type: "p", text: "With months to plan you can simply avoid Fridays. With two days' notice your flight dictates the calendar, so the Taj Mahal visit has to be placed on the day that is open. Read [is the Taj Mahal closed on Friday](/guides/is-taj-mahal-closed-on-friday) first. If your Agra day lands on a Friday, Agra Fort, Mehtab Bagh and Fatehpur Sikri stay open, and a good plan moves the Taj Mahal to the morning after." },
+    { type: "p", text: "With months to plan you can avoid Fridays. With two days' notice your flight dictates the calendar, so the Taj Mahal visit has to be placed on the day that is open. Read [is the Taj Mahal closed on Friday](/guides/is-taj-mahal-closed-on-friday) first. If your Agra day lands on a Friday, Agra Fort, Mehtab Bagh and Fatehpur Sikri stay open, and a good plan moves the Taj Mahal to the morning after." },
     { type: "h2", text: "What takes the longest to arrange?" },
     { type: "ul", items: [
       "**The e-Visa.** It has to be approved before you fly; see our [India e-Visa guide](/guides/india-e-visa) and apply on the official site first.",

@@ -30,7 +30,7 @@ export default function ReviewsPage() {
         {reviews.length > 0 ? <TestimonialGrid reviews={reviews} /> : (
           <p className="mx-auto max-w-md text-center text-muted">
             We&apos;re just getting this page set up with real reviews from past travellers. If you&apos;ve toured with us,{" "}
-            <a href="/review" className="link">leave one here</a> — it&apos;ll be one of the first.
+            <a href="/review" className="link">leave one here</a>. It&apos;ll be one of the first.
           </p>
         )}
       </Section>

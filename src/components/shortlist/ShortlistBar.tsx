@@ -19,7 +19,7 @@ export function ShortlistBar() {
   const { items, remove } = useShortlist();
   const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
-  const message = `Hi ${site.name}! I've shortlisted these — could you check availability for my dates?\n${items
+  const message = `Hi ${site.name}! I've shortlisted these. Could you check availability for my dates?\n${items
     .map((it, i) => `${i + 1}. ${it.name}${it.usd > 0 ? ` (from $${it.usd})` : ""}`)
     .join("\n")}`;
   return (

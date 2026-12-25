@@ -17,7 +17,7 @@ const guide: Guide = {
     "The Taj Mahal is closed every Friday, so do not land on a Thursday for a Friday sunrise.",
   ],
   body: [
-    { type: "p", text: "If you are in Bengaluru for work and have one free day, the honest answer is that the Taj Mahal needs one night, not one day. A direct IndiGo flight links Bengaluru and Agra, and with one night in Agra you see the Taj Mahal at sunrise and are back in Bengaluru the next evening. We meet the flight with a car, a Government-licensed guide and, if you want photographs, a Government-authorised photographer." },
+    { type: "p", text: "If you are in Bengaluru for work and have one free day, the Taj Mahal needs one night, not one day. A direct IndiGo flight links Bengaluru and Agra, and with one night in Agra you see the Taj Mahal at sunrise and are back in Bengaluru the next evening. We meet the flight with a car, a Government-licensed guide and, if you want photographs, a Government-authorised photographer." },
     { type: "callout", variant: "warning", title: "Flight times change", text: "Airline schedules change by season and sometimes by day of the week. The timings on this page are what public schedules showed in December 2026. Confirm your exact flight on the IndiGo website or app before you book anything, then send us the flight number and we plan around it." },
     { type: "h2", text: "Is there a direct flight from Bangalore to Agra?" },
     { type: "p", text: "Yes. IndiGo operates a direct flight between Bengaluru (BLR) and Agra (AGR), and the journey takes roughly two and a half hours. Agra's airport is a small civil terminal inside an Air Force base at Kheria, a short drive from the city, so allow extra time for security on the way out." },

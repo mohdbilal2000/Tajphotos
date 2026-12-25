@@ -19,7 +19,7 @@ export default function TermsPage() {
           <h2>Cancellation</h2>
           <p>Free cancellation up to 48 hours before your tour start time, with a full refund of any deposit paid. Cancellations within 48 hours may forfeit the deposit, at our discretion, depending on how far in advance any third-party bookings (trains, monument tickets, hotels) were already made on your behalf.</p>
           <h2>Monument tickets and closures</h2>
-          <p>Monument opening days, hours and ticket prices are set by the Archaeological Survey of India and local authorities and can change without notice — including the Taj Mahal&apos;s regular Friday closure. We will always suggest an alternative itinerary rather than cancel outright.</p>
+          <p>Monument opening days, hours and ticket prices are set by the Archaeological Survey of India and local authorities and can change without notice, including the Taj Mahal&apos;s regular Friday closure. We will always suggest an alternative itinerary rather than cancel outright.</p>
           <h2>Liability</h2>
           <p>We take reasonable care to select safe drivers, guides and vehicles, but travel carries inherent risk. We recommend all travellers carry appropriate travel insurance.</p>
           <h2>Contact</h2>

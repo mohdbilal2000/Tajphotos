@@ -28,7 +28,7 @@ const guide: Guide = {
     ] },
     { type: "callout", variant: "tip", title: "Buying craft without the pressure", text: "Commission shopping is the most common complaint about Agra. Our guides do not take you to shops unless you ask, and if you do ask, you can leave without buying. See our guide to [Taj Mahal scams and how to avoid them](/guides/taj-mahal-scams-how-to-avoid)." },
     { type: "h2", text: "Where do people in Agra shop and eat?" },
-    { type: "p", text: "The old city around the Jama Masjid and Kinari Bazaar is the busiest part of Agra: narrow lanes of cloth, wedding goods, spices, sweets and street food. It is crowded and loud, and it is the best way to see how the city actually lives. Sadar Bazaar, closer to the cantonment, is calmer and easier for a first evening walk." },
+    { type: "p", text: "The old city around the Jama Masjid and Kinari Bazaar is the busiest part of Agra: narrow lanes of cloth, wedding goods, spices, sweets and street food. It is crowded and loud, and it is the best way to see how the city lives. Sadar Bazaar, closer to the cantonment, is calmer and easier for a first evening walk." },
     { type: "p", text: "Agra's signature food is **petha**, a soft, translucent sweet made from ash gourd, sold plain or flavoured. In the mornings, look for bedai and jalebi, a fried bread with spiced potato followed by a hot syrup sweet, which many locals eat for breakfast." },
     { type: "h2", text: "What else is worth seeing beyond the Taj Mahal?" },
     { type: "ul", items: [

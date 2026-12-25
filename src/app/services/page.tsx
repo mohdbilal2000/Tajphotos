@@ -17,11 +17,11 @@ import { absoluteUrl } from "@/lib/utils";
 const faqs = [
   {
     q: "What kind of car do you use for a Golden Triangle tour?",
-    a: "A Toyota Innova Crysta or Innova Hycross for one to four travellers, a Camry or E-Class sedan for couples who want a quieter ride, and a Force Urbania or Tempo Traveller from five people up. We quote seats as people plus their luggage, not as registration capacity — four adults with four suitcases in a nominal seven-seater is the most common cause of an uncomfortable Golden Triangle drive.",
+    a: "A Toyota Innova Crysta or Innova Hycross for one to four travellers, a Camry or E-Class sedan for couples who want a quieter ride, and a Force Urbania or Tempo Traveller from five people up. We quote seats as people plus their luggage, not as registration capacity: four adults with four suitcases in a nominal seven-seater is the most common cause of an uncomfortable Golden Triangle drive.",
   },
   {
     q: "Is there a skip-the-line ticket for the Taj Mahal?",
-    a: `No, and anyone selling one is selling you nothing. Tickets are issued by the Archaeological Survey of India at a fixed price — ₹${tajMahal.ticketForeigner.total} for foreign nationals including the ₹${tajMahal.ticketForeigner.mausoleum} mausoleum add-on — and everybody queues in the same security line. What actually works is being at the gate before it opens, with your ticket already bought in your own name, which is what we do.`,
+    a: `No, and anyone selling one is selling you nothing. Tickets are issued by the Archaeological Survey of India at a fixed price: ₹${tajMahal.ticketForeigner.total} for foreign nationals including the ₹${tajMahal.ticketForeigner.mausoleum} mausoleum add-on, and everybody queues in the same security line. What works is being at the gate before it opens, with your ticket already bought in your own name, which is what we do.`,
   },
   {
     q: "When can you arrange Taj Mahal night viewing?",
@@ -33,15 +33,15 @@ const faqs = [
   },
   {
     q: "Can you arrange a guide who speaks French, German, Spanish or Japanese?",
-    a: "Usually, with seven to ten days' notice. English and Hindi guides are available daily; the licensed pool for other languages in Agra and Jaipur is genuinely small, and in peak season it books out. We would rather tell you that now than confirm it and substitute an English guide on the morning.",
+    a: "Usually, with seven to ten days' notice. English and Hindi guides are available daily; the licensed pool for other languages in Agra and Jaipur is small, and in peak season it books out. We would rather tell you that now than confirm it and substitute an English guide on the morning.",
   },
   {
     q: "What happens if something goes wrong while I'm travelling?",
-    a: `One WhatsApp thread, answered by a named member of the team, for the whole trip — the delayed flight, the cancelled train, the stomach that turns on day three. Enquiries before you travel are answered ${site.contact.hoursNote.replace("We reply on WhatsApp within minutes, ", "")}; once your trip has started, that same thread is watched around the clock on your travel days.`,
+    a: `One WhatsApp thread, answered by a named member of the team, for the whole trip: the delayed flight, the cancelled train, the stomach that turns on day three. Enquiries before you travel are answered ${site.contact.hoursNote.replace("We reply on WhatsApp within minutes, ", "")}; once your trip has started, that same thread is watched around the clock on your travel days.`,
   },
   {
     q: "Do you arrange wheelchair access at the Taj Mahal?",
-    a: "Yes, with about a week's notice: a wheelchair at the monument, a step-free route through the complex, and a driver briefed on the nearest drop-off. We will also be straight with you about where it does not work — parts of Agra Fort and the upper levels of Amber Fort cannot be reached by wheelchair, and we would rather swap those for something you can enjoy than promise access and apologise on the day.",
+    a: "Yes, with about a week's notice: a wheelchair at the monument, a step-free route through the complex, and a driver briefed on the nearest drop-off. We will also be straight with you about where it does not work: parts of Agra Fort and the upper levels of Amber Fort cannot be reached by wheelchair, and we would rather swap those for something you can enjoy than promise access and apologise on the day.",
   },
 ];
 
@@ -70,18 +70,18 @@ export default function ServicesPage() {
       <PageHeader
         image="india-private-car-1"
         crumbs={[{ name: "Services", path: "/services" }]}
-        title="Everything we arrange, and the days we can't."
-        text="The notice we need and the dates that are genuinely impossible: the Friday closure, the lunar calendar behind night viewing, the small pool of non-English guides."
+        title="Cars, guides, tickets and photographers we arrange"
+        text="The notice we need and the dates that are impossible: the Friday closure, the lunar calendar behind night viewing, the small pool of non-English guides."
       />
 
       {/* Availability key — four states, explained once. */}
       <Section className="pb-0">
-        <SectionHeader eyebrow="The key" title="Four answers, used honestly" />
+        <SectionHeader eyebrow="The key" title="What each availability label means" />
         <dl className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
           {[
             { k: "daily" as const, d: "No date restriction at all. Cars, arrivals, and a person to call." },
             { k: "except-friday" as const, d: `Anything inside the Taj Mahal. It is closed to visitors every ${tajMahal.closedDay} and no operator can change that.` },
-            { k: "seasonal" as const, d: "Tied to the calendar rather than our diary — night viewing follows the full moon; tiger safaris follow the park season." },
+            { k: "seasonal" as const, d: "Tied to the calendar rather than our diary: night viewing follows the full moon; tiger safaris follow the park season." },
             { k: "on-request" as const, d: "Depends on someone else's inventory on your dates. We confirm it before you pay, not after." },
           ].map((row) => (
             <div key={row.k} className="bg-bg px-6 py-7">
@@ -112,7 +112,7 @@ export default function ServicesPage() {
       <Section id="fleet" tone="surface">
         <SectionHeader
           eyebrow="The fleet"
-          title="Cars, and the one train worth taking"
+          title="Our cars and the Gatimaan Express"
           text="Every car is air-conditioned and confirmed by registration before you pay, with seatbelts in every seat and a driver who does this route for a living. Tolls, parking, fuel and the driver's own costs are ours."
         />
         <FleetList fleet={fleet} className="mt-14" />
@@ -121,12 +121,12 @@ export default function ServicesPage() {
             Delhi to Agra is {transport.delhiAgraCar.distanceKm} km and {transport.delhiAgraCar.hours} hours on the{" "}
             {transport.delhiAgraCar.route}, with a ₹{transport.delhiAgraCar.tollOneWayInr} one-way toll we pay, not you.
             Delhi to Jaipur is {transport.delhiJaipur.distanceKm} km; Agra to Jaipur {transport.agraJaipur.distanceKm} km,
-            longer if you stop at Fatehpur Sikri and the Chand Baori stepwell — and you should.
+            longer if you stop at Fatehpur Sikri and the Chand Baori stepwell, and you should.
           </p>
           <p className="text-sm leading-relaxed text-muted">
             We do not stop at marble emporiums, carpet showrooms or gem workshops. Not as a &ldquo;quick
             look&rdquo;, not on the way back. Commission stops are the single most common complaint about
-            Golden Triangle tours, and the easiest thing in this business to simply not do.
+            Golden Triangle tours, and the easiest thing in this business to not do.
           </p>
         </div>
         <Link href="/tours#transfer" className="arrow-link mt-10">Cars &amp; transfers as a standalone booking <ArrowRight className="size-4" aria-hidden /></Link>
@@ -134,7 +134,7 @@ export default function ServicesPage() {
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHeader eyebrow="Questions" title="The practical answers" className="lg:sticky lg:top-32 lg:self-start" />
+          <SectionHeader eyebrow="Questions" title="Services questions, answered" className="lg:sticky lg:top-32 lg:self-start" />
           <FaqList items={faqs} />
         </div>
       </Section>

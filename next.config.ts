@@ -44,6 +44,10 @@ const nextConfig: NextConfig = {
       { source: "/(llms|llms-full).txt", headers: [{ key: "Cache-Control", value: "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800" }] },
     ];
   },
+  async rewrites() {
+    // Markdown copy of any tour, guide or destination: the page URL plus ".md".
+    return [{ source: "/:type(tours|guides|destinations)/:file(.+\\.md)", destination: "/md/:type/:file" }];
+  },
   async redirects() {
     return [
       { source: "/photography", destination: "/tours#photography", permanent: false },

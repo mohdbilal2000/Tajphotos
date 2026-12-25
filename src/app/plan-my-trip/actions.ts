@@ -76,7 +76,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
       // Stamped server-side, never trusted from client input, so there's a defensible consent record.
       marketingOptInAt: parsed.data.marketingOptIn ? new Date().toISOString() : undefined,
     });
-    return { status: "success", message: "Thanks! We usually reply within a few hours — check WhatsApp or your email." };
+    return { status: "success", message: "Thanks! We usually reply within a few hours. Check WhatsApp or your email." };
   } catch (err) {
     const notSet = err instanceof MailNotConfiguredError;
     if (!notSet) console.error("[plan-my-trip] failed to send enquiry after retries", err);

@@ -71,7 +71,7 @@ export default function SunrisePage() {
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
           Times are astronomical (NOAA algorithm, ±2 minutes) for dates between the two shown; haze and the
           Yamuna mist shift what you <em>see</em> by a few minutes, especially December–January. The Taj Mahal
-          is closed to tourists every Friday. Official hours: sunrise −30 min to sunset −30 min —{" "}
+          is closed to tourists every Friday. Official hours: sunrise −30 min to sunset −30 min, per{" "}
           <a href="https://www.tajmahal.gov.in/visiting-hours.aspx" rel="noopener noreferrer" target="_blank" className="link">tajmahal.gov.in</a>.
         </p>
       </Section>
@@ -79,7 +79,7 @@ export default function SunrisePage() {
         <SectionHeader eyebrow="Use it" title="Built around these hours" />
         <div className="mt-6 flex flex-wrap gap-3">
           <Link href={"/tours/taj-mahal-sunrise-tour-with-photographer" as "/tours"} className="btn-primary">Sunrise tour with photographer</Link>
-          <Link href={"/guides/taj-mahal-sunrise-vs-sunset" as "/guides"} className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40">Sunrise vs sunset — which is better?</Link>
+          <Link href={"/guides/taj-mahal-sunrise-vs-sunset" as "/guides"} className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40">Sunrise vs sunset: which is better?</Link>
           <Link href={"/guides/best-time-to-visit-taj-mahal" as "/guides"} className="inline-flex items-center rounded-full border border-border px-6 py-3 text-sm font-semibold text-ink transition hover:border-ink/40">Best time of year to visit</Link>
         </div>
       </Section>

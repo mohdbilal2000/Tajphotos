@@ -34,8 +34,8 @@ export default function ToolsPage() {
         image="taj-mahal-mist-1"
         crumbs={[{ name: "Tools", path: "/tools" }]}
         eyebrow="Free planning tools"
-        title="Plan the Taj Mahal by the clock"
-        text="The Taj rewards timing more than any monument in India. These free tools answer the two timing questions every visit hangs on — no sign-up, no download."
+        title="Taj Mahal sunrise times and night-viewing calendar"
+        text="The Taj rewards timing more than any monument in India. These free tools answer the two timing questions every visit hangs on. No sign-up, no download."
       />
       <Section>
         <div className="grid gap-6 sm:grid-cols-2">

@@ -3,7 +3,7 @@ import { site } from "@/config/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — Golden Triangle & Taj Mahal Tours`,
+    name: `${site.name}: Golden Triangle & Taj Mahal Tours`,
     short_name: site.name,
     description: site.description,
     start_url: "/",

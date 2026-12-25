@@ -16,15 +16,15 @@ import { absoluteUrl } from "@/lib/utils";
 const faqs = [
   {
     q: "Can you book palace hotels like Rambagh Palace or the Taj Lake Palace?",
-    a: "Yes. We hold and confirm rooms at palace, heritage and modern luxury properties across Agra, Delhi, Jaipur, Udaipur, Jodhpur and Ranthambore as part of a private itinerary. We are not the hotel and take no affiliate commission — if a property is full on your dates, we tell you and offer the nearest genuine equivalent rather than quietly substituting a lesser room.",
+    a: "Yes. We hold and confirm rooms at palace, heritage and modern luxury properties across Agra, Delhi, Jaipur, Udaipur, Jodhpur and Ranthambore as part of a private itinerary. We are not the hotel and take no affiliate commission. If a property is full on your dates, we tell you and offer the nearest genuine equivalent rather than quietly substituting a lesser room.",
   },
   {
     q: "How far ahead should I book a palace hotel in Rajasthan?",
-    a: "Four to eight weeks for October to March, which is peak season across the Golden Triangle and Rajasthan. Suites at the best-known properties — the island rooms at Taj Lake Palace, the historic suites at Rambagh Palace — go earlier than that, and the shoulder weeks around Diwali and New Year are the hardest of the year.",
+    a: "Four to eight weeks for October to March, which is peak season across the Golden Triangle and Rajasthan. Suites at the best-known properties (the island rooms at Taj Lake Palace, the historic suites at Rambagh Palace) go earlier than that, and the shoulder weeks around Diwali and New Year are the hardest of the year.",
   },
   {
-    q: "Which Agra hotel actually has a Taj Mahal view?",
-    a: "The Oberoi Amarvilas is the only hotel in Agra where every guest room and suite faces the Taj Mahal; it sits roughly 600 metres from the east gate. Several other Agra hotels have a limited number of Taj-view rooms, which is a meaningful difference when you are booking one night — ask us to confirm the specific room category, not just the hotel.",
+    q: "Which Agra hotel has a Taj Mahal view?",
+    a: "The Oberoi Amarvilas is the only hotel in Agra where every guest room and suite faces the Taj Mahal; it sits roughly 600 metres from the east gate. Several other Agra hotels have a limited number of Taj-view rooms, which is a meaningful difference when you are booking one night. Ask us to confirm the specific room category, not just the hotel.",
   },
   {
     q: "Do you charge a fee for booking hotels?",
@@ -68,13 +68,13 @@ export default function StaysPage() {
       <PageHeader
         image="udaipur-city-palace-1"
         crumbs={[{ name: "Where you stay", path: "/stays" }]}
-        title="Rooms with a history."
+        title="Palace and heritage hotels we book in Agra, Delhi and Rajasthan"
         text="A palace on its own island, a fort restored over years, a hotel where every window frames the Taj Mahal, and a very good calm room ten minutes from the gate."
       />
 
       {/* How the tiers work, stated plainly, because "luxury" on its own means nothing. */}
       <Section className="pb-0">
-        <SectionHeader eyebrow="How to read this list" title="Four kinds of building, not four star ratings" />
+        <SectionHeader eyebrow="How to read this list" title="How we group the hotels" />
         <dl className="mt-10 grid grid-cols-2 gap-3 lg:grid-cols-4">
           {(Object.keys(stayTierLabel) as (keyof typeof stayTierLabel)[]).map((tier) => (
             <div key={tier} className="rounded-2xl bg-surface px-5 py-5">
@@ -119,8 +119,8 @@ export default function StaysPage() {
       <Section>
         <p className="mb-14 max-w-3xl border-t border-border pt-5 text-xs leading-relaxed text-muted">{staysDisclosure}</p>
         <CtaCard
-          title="Tell us the dates and we'll tell you what's actually free."
-          text={`Availability at the palace properties changes daily in season. Send your dates and we'll come back with what we can hold — and what we can't. ${site.contact.hoursNote}.`}
+          title="Tell us the dates and we'll tell you what's free."
+          text={`Availability at the palace properties changes daily in season. Send your dates and we'll come back with what we can hold, and what we can't. ${site.contact.hoursNote}.`}
           label="Plan my trip"
         />
       </Section>

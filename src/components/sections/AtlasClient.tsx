@@ -61,7 +61,7 @@ export function AtlasClient({ stops, routes }: { stops: AtlasStop[]; routes: Atl
   const onRoute = new Set(route.path);
   const names = route.path.map((k) => stops.find((s) => s.key === k)!.name);
   const dirUrl = `https://www.google.com/maps/dir/${names.map((n) => encodeURIComponent(n + ", India")).join("/")}`;
-  const wa = whatsappLink(`Hi TajPhotos — I'd like to plan the ${route.label.replace("+ ", "Golden Triangle + ")} route (${names.join(" → ")}). Dates: `);
+  const wa = whatsappLink(`Hi TajPhotos, I'd like to plan the ${route.label.replace("+ ", "Golden Triangle + ")} route (${names.join(" → ")}). Dates: `);
 
   const pick = (k: string) => {
     setSel(k);

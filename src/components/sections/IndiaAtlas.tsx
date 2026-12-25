@@ -13,13 +13,13 @@ import { landmarks as LANDMARKS } from "@/content/landmarks";
  * can never disagree with the tour page it links to. Coordinates are the standard city centres.
  */
 const STOPS: Omit<AtlasStop, "tours" | "guides" | "image" | "alt">[] = [
-  { key: "delhi", name: "Delhi", caption: "The capital", lat: 28.6139, lng: 77.209, imageId: "delhi-humayun-tomb-1", href: "/destinations/delhi", line: "Where nearly every trip lands. Mughal tombs, Old Delhi lanes and Lutyens' avenues — one day is enough to begin." },
+  { key: "delhi", name: "Delhi", caption: "The capital", lat: 28.6139, lng: 77.209, imageId: "delhi-humayun-tomb-1", href: "/destinations/delhi", line: "Where nearly every trip lands. Mughal tombs, Old Delhi lanes and Lutyens' avenues. One day is enough to begin." },
   { key: "agra", name: "Agra", caption: "Home base", lat: 27.1767, lng: 78.0081, imageId: "taj-mahal-sunrise-1", href: "/destinations/agra", line: "Our town. The Taj Mahal at opening time, Agra Fort, Mehtab Bagh at dusk. Closed to visitors every Friday." },
-  { key: "fatehpur-sikri", name: "Fatehpur Sikri", caption: "Akbar's lost capital", lat: 27.0945, lng: 77.6679, imageId: "agra-fatehpur-sikri-1", line: "Abandoned red-sandstone capital about 40 km west of Agra — the stop that turns the Agra–Jaipur drive into a sightseeing day." },
-  { key: "jaipur", name: "Jaipur", caption: "The Pink City", lat: 26.9124, lng: 75.7873, imageId: "jaipur-hawa-mahal-1", href: "/destinations/jaipur", line: "Amber Fort by jeep, the City Palace, Jantar Mantar and Hawa Mahal — the third corner of the triangle." },
+  { key: "fatehpur-sikri", name: "Fatehpur Sikri", caption: "Akbar's lost capital", lat: 27.0945, lng: 77.6679, imageId: "agra-fatehpur-sikri-1", line: "Abandoned red-sandstone capital about 40 km west of Agra, the stop that turns the Agra–Jaipur drive into a sightseeing day." },
+  { key: "jaipur", name: "Jaipur", caption: "The Pink City", lat: 26.9124, lng: 75.7873, imageId: "jaipur-hawa-mahal-1", href: "/destinations/jaipur", line: "Amber Fort by jeep, the City Palace, Jantar Mantar and Hawa Mahal, the third corner of the triangle." },
   { key: "ranthambore", name: "Ranthambore", caption: "Tiger country", lat: 26.0173, lng: 76.5026, imageId: "ranthambore-tiger-1", line: "Two jeep safaris in the national park. Open 1 October to 30 June; closed for the monsoon." },
   { key: "jodhpur", name: "Jodhpur", caption: "The Blue City", lat: 26.2389, lng: 73.0243, imageId: "jodhpur-blue-city-1", line: "Mehrangarh Fort above a blue old town, at the edge of the Thar." },
-  { key: "udaipur", name: "Udaipur", caption: "City of lakes", lat: 24.5854, lng: 73.7125, imageId: "udaipur-lake-pichola-1", href: "/destinations/udaipur", line: "Lake Pichola, the City Palace and sunset from the water — best October to March." },
+  { key: "udaipur", name: "Udaipur", caption: "City of lakes", lat: 24.5854, lng: 73.7125, imageId: "udaipur-lake-pichola-1", href: "/destinations/udaipur", line: "Lake Pichola, the City Palace and sunset from the water. Best October to March." },
 ];
 
 const ROUTES: AtlasRoute[] = [

@@ -21,8 +21,8 @@ export default function DestinationsPage() {
         image="jaipur-amber-fort-1"
         crumbs={[{ name: "Destinations", path: "/destinations" }]}
         eyebrow="Where you go"
-        title="The cities, street by street"
-        text="Written by the team that guides them — what to see, what to skip, what it costs and when the light is worth setting an alarm for."
+        title="Destinations: Agra, Delhi, Jaipur and Udaipur"
+        text="Written by the team that guides them: what to see, what to skip, what it costs and when the light is worth setting an alarm for."
       />
       <Section>
         <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">{destinations.map((d) => <DestinationCard key={d.slug} destination={d} />)}</div>

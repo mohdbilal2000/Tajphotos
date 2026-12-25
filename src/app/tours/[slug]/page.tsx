@@ -159,7 +159,7 @@ export default async function TourPage({ params }: { params: Promise<{ slug: str
             </div>
           )}
 
-          <CtaCard title="Want this tailored to your dates?" text="We'll tweak the pace, add stops, or combine it with another tour — free of charge." tourSlug={tour.slug} label="Make it yours" />
+          <CtaCard title="Want this tailored to your dates?" text="We'll tweak the pace, add stops, or combine it with another tour, free of charge." tourSlug={tour.slug} label="Make it yours" />
         </div>
 
         <aside className="hidden lg:block">

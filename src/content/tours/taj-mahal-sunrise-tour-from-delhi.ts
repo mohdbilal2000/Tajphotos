@@ -46,7 +46,7 @@ const tour: Tour = {
     { type: "image", image: "taj-mahal-sunrise-1", caption: "Dawn light on the Taj Mahal's marble dome, seen from the east gate." },
     { type: "h2", text: "Agra Fort and the Road Back" },
     { type: "p", text: "After the Taj Mahal, the tour continues to Agra Fort, a red sandstone Mughal fortress about 2.5 km away, where Emperor Shah Jahan was later held under house arrest with a view of the monument he built. A breakfast or lunch stop at a local restaurant follows before the drive back to Delhi, with drop-off typically by early evening." },
-    { type: "callout", variant: "warning", title: "Friday Closure", text: "The Taj Mahal is closed to tourists every Friday, reserved for local Muslims attending prayers. This tour does not run on Fridays — book any other day of the week." },
+    { type: "callout", variant: "warning", title: "Friday Closure", text: "The Taj Mahal is closed to tourists every Friday, reserved for local Muslims attending prayers. This tour does not run on Fridays. Book any other day of the week." },
     { type: "h2", text: "Who This Tour Suits" },
     { type: "p", text: "This is the right choice for travellers who want the Taj Mahal without the midday crowds and heat, and who have only one day to spend in Agra. Photographers get the best light of the day, while everyone else gets a shorter, cooler visit before returning to Delhi the same night." }
   ],

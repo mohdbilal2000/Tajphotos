@@ -37,7 +37,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
         image="taj-mahal-wide-1"
         crumbs={[{ name: "Tours", path: "/tours" }]}
         eyebrow="The journeys"
-        title="Every way we do this"
+        title="Private Taj Mahal, Golden Triangle and Rajasthan tours"
         text={`${tours.length} private tours across Agra, Delhi, Jaipur and Rajasthan, built around your dates. Prices show where a quote starts.`}
       >
         <form action="/tours" className="mt-8 flex max-w-md items-center gap-2 rounded-full border border-border bg-bg pl-4 text-ink py-1.5 pr-1.5 focus-within:border-ink/40">
@@ -48,7 +48,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
             type="search"
             name="q"
             defaultValue={query}
-            placeholder="Search — sunrise, Jaipur, photography"
+            placeholder="Search: sunrise, Jaipur, photography"
             className="w-full bg-transparent text-sm outline-none placeholder:text-muted"
           />
           <button type="submit" className="btn-primary px-4 py-2.5">Search</button>
@@ -64,7 +64,7 @@ export default async function ToursPage({ searchParams }: PageProps<"/tours">) {
             </div>
           ) : (
             <p className="mt-6 text-muted">
-              No tours matched that search. Try a destination (Agra, Jaipur, Udaipur) or a theme (sunrise, photography, private car) — or{" "}
+              No tours matched that search. Try a destination (Agra, Jaipur, Udaipur) or a theme (sunrise, photography, private car), or{" "}
               <Link href="/tours" className="link">browse every tour</Link> instead.
             </p>
           )}

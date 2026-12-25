@@ -44,8 +44,23 @@ function checkDates(c, label) {
   if (c.dateModified < c.datePublished) warn(`${label}: dateModified is before datePublished`);
 }
 
+// Writing guard: the patterns that make copy read as machine-written. Fails the build so new or
+// auto-generated content cannot bring them back.
+const BANNED = [/—/, /\b(genuinely|honestly|nestled|delve|tapestry|bustling|breathtaking|unforgettable|must-see|must-visit|hidden gem|world-class|seamless(ly)?|effortless(ly)?|iconic|vibrant|stunning|unparalleled|bespoke|curated)\b/i, /\b(honest answer|look no further|rich history|whether you're|it's worth noting|in today's|when it comes to)\b/i];
+function checkWriting(value, label) {
+  const text = JSON.stringify(value);
+  for (const re of BANNED) { const m = text.match(re); if (m) warn(`${label}: writing guard, remove "${m[0]}" (near "${text.slice(Math.max(0, m.index - 40), m.index + 30)}")`); }
+}
+// Answer first: a guide must open with a paragraph that answers its title or its first question.
+function checkAnswerFirst(g, label) {
+  // Either the first block, or the block straight after an opening question heading.
+  const first = g.body?.[0]?.type === "h2" ? g.body?.[1] : g.body?.[0];
+  if (first?.type !== "p" || first.text.split(/\s+/).length < 20) warn(`${label}: must open with an answer paragraph of at least 20 words`);
+}
+
 for (const t of tours) {
   const label = `tour/${t.slug}`;
+  checkWriting(t, label);
   checkDates(t, label);
   checkImageRefs([t.heroImage, ...t.gallery], label);
   checkBlocksImages(t.description, label);
@@ -59,6 +74,7 @@ for (const t of tours) {
 }
 for (const d of destinations) {
   const label = `destination/${d.slug}`;
+  checkWriting(d, label);
   checkDates(d, label);
   checkImageRefs([d.heroImage, ...d.gallery], label);
   checkBlocksImages(d.intro, label);
@@ -70,6 +86,8 @@ for (const d of destinations) {
 }
 for (const g of guides) {
   const label = `guide/${g.slug}`;
+  checkWriting(g, label);
+  checkAnswerFirst(g, label);
   checkDates(g, label);
   checkImageRefs([g.heroImage], label);
   checkBlocksImages(g.body, label);

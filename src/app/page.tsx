@@ -45,8 +45,8 @@ const promises = [
 const homeFaqs = [
   { q: "Is the Taj Mahal closed on Fridays?", a: "Yes. The Taj Mahal is closed to tourists every Friday, though local Muslims may enter for prayers. We route Friday visitors to Agra Fort, Mehtab Bagh and Fatehpur Sikri instead, or suggest a nearby day." },
   { q: "How far is Agra from Delhi, and how do you get there?", a: "Agra is about 230 km from Delhi, roughly 3–4 hours by private car on the Yamuna Expressway, or 1 hour 40 minutes on the Gatimaan Express train (which does not run on Fridays)." },
-  { q: "Do you really include a professional photographer?", a: "On our photography and sunrise tours, yes — a local photographer walks with you at the Taj Mahal and hands over edited photos afterwards. It's optional on standard tours and can always be added." },
-  { q: "Can you book palace hotels like Rambagh or the Lake Palace?", a: "Yes. We hold and confirm rooms at palace, heritage and modern luxury properties across Agra, Delhi, Jaipur, Udaipur and Jodhpur before you pay anything. We are not the hotel and take no affiliate fee — if a property is full on your dates we say so and offer the nearest equivalent." },
+  { q: "Do you really include a professional photographer?", a: "On our photography and sunrise tours, yes. A local photographer walks with you at the Taj Mahal and hands over edited photos afterwards. It's optional on standard tours and can always be added." },
+  { q: "Can you book palace hotels like Rambagh or the Lake Palace?", a: "Yes. We hold and confirm rooms at palace, heritage and modern luxury properties across Agra, Delhi, Jaipur, Udaipur and Jodhpur before you pay anything. We are not the hotel and take no affiliate fee. If a property is full on your dates we say so and offer the nearest equivalent." },
   { q: "Is it safe to book directly instead of through a marketplace?", a: "We're a new Agra-based company, so judge us on what you can check: you talk to a real person on WhatsApp, you get your driver's and guide's details before the trip, and nothing is paid in full up front. You can reach us on WhatsApp before paying anything, and we take a modest deposit with the balance due on arrival." },
 ];
 
@@ -88,7 +88,7 @@ export default function Home() {
     },
     {
       time: "9:00 AM", place: "Agra Fort", title: "The window Shah Jahan looked through.",
-      body: "Across the river bend, the red sandstone fort where the emperor who built the Taj spent his last years — with the dome framed in a marble window. Most day trips rush it. We don't.",
+      body: "Across the river bend, the red sandstone fort where the emperor who built the Taj spent his last years, with the dome framed in a marble window. Most day trips rush it. We don't.",
       fact: "Agra Fort is a separate UNESCO World Heritage Site, a short drive from the Taj Mahal. Tickets are bought separately.",
       image: withoutBlur(ch("taj-mahal-couple-1").src), alt: ch("taj-mahal-couple-1").alt,
       destination: { href: "/destinations/agra", label: "Agra guide" },
@@ -105,7 +105,7 @@ export default function Home() {
     {
       time: "Day 3", place: "Jaipur", title: "The Pink City, from the windows of the wind.",
       body: "Hawa Mahal at first light, Amber Fort by jeep, the bazaars after dark. The third corner of the Golden Triangle, and the one people wish they'd given another day.",
-      fact: `Agra to Jaipur is ${transport.agraJaipur.distanceKm} km by road — ${transport.agraJaipur.note.charAt(0).toLowerCase() + transport.agraJaipur.note.slice(1)}, and worth it.`,
+      fact: `Agra to Jaipur is ${transport.agraJaipur.distanceKm} km by road, ${transport.agraJaipur.note.charAt(0).toLowerCase() + transport.agraJaipur.note.slice(1)}, and worth it.`,
       image: withoutBlur(ch("jaipur-hawa-mahal-1").src), alt: ch("jaipur-hawa-mahal-1").alt,
       destination: { href: "/destinations/jaipur", label: "Jaipur guide" },
       guide: guideLink("golden-triangle-itinerary"), tour: tourLink("golden-triangle-tour-4-days", "Golden Triangle, 4 days"),
@@ -113,7 +113,7 @@ export default function Home() {
     {
       time: "Day 5", place: "Udaipur", title: "And then, if you can, the lakes.",
       body: "A palace on its own island, sunset from a boat on Lake Pichola. The week most people say they should have planned from the start.",
-      fact: "Udaipur is the usual Rajasthan extension after Jaipur — the 7-day Golden Triangle adds it with a Lake Pichola sunset cruise.",
+      fact: "Udaipur is the usual Rajasthan extension after Jaipur. The 7-day Golden Triangle adds it with a Lake Pichola sunset cruise.",
       image: withoutBlur(ch("udaipur-lake-pichola-1").src), alt: ch("udaipur-lake-pichola-1").alt,
       destination: { href: "/destinations/udaipur", label: "Udaipur guide" },
       guide: guideLink("golden-triangle-tour-cost"), tour: tourLink("golden-triangle-tour-7-days-with-udaipur", "7 days with Udaipur"),
@@ -124,7 +124,7 @@ export default function Home() {
     <>
       <JsonLd data={graph({ ...webPageJsonLd({ path: "/", name: homeTitle, description: site.description }), about: { "@id": `${site.url}/#organization` } }, faqJsonLd(homeFaqs))} />
 
-      <DayHero stops={dayStops} title="Private tours from Agra, timed to the light." />
+      <DayHero stops={dayStops} title="Private Taj Mahal and Golden Triangle tours, timed to the light." />
 
       <StoriesRow />
       <ArrivalPlanner />
@@ -132,7 +132,7 @@ export default function Home() {
       {/* -------------------------------- Tours ------------------------------- */}
       <section id="journeys" className="bg-ink py-20 text-white sm:py-28">
         <div className="container-site">
-          <h2 className="max-w-[14ch] font-display text-[clamp(2.75rem,8vw,6.5rem)] font-normal leading-[0.92] tracking-tight">Pick your hour.</h2>
+          <h2 className="max-w-[14ch] font-display text-[clamp(2.75rem,8vw,6.5rem)] font-normal leading-[0.92] tracking-tight">Four private tours to start with</h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-white/70">
             Every tour is private and quoted for your dates. The price shown is where your quote starts.
           </p>
@@ -154,7 +154,7 @@ export default function Home() {
       <section className="py-16 sm:py-24">
         <div className="container-site">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-tight">Save what moves you.</h2>
+            <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] leading-[0.95] tracking-tight">Tours, guides and places to save</h2>
             <Link href="/discover" className="arrow-link">Open the full wall <ArrowRight className="size-4" aria-hidden /></Link>
           </div>
           <PinGrid items={buildFeed().slice(0, 12)} className="mt-10" />
@@ -167,7 +167,7 @@ export default function Home() {
       {/* ------------------------------ Real mornings ------------------------- */}
       <section className="overflow-hidden bg-bg py-20 sm:py-28">
         <div className="container-site">
-          <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] font-normal leading-[0.95] tracking-tight">Real mornings at the Taj.</h2>
+          <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,7vw,5.5rem)] font-normal leading-[0.95] tracking-tight">Photos from our Taj Mahal photoshoots</h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">Photographs from our own sessions at the Taj Mahal, taken by the photographers who will be walking with you.</p>
         </div>
         <div className="mt-12"><GuestWall /></div>
@@ -179,7 +179,7 @@ export default function Home() {
       {/* ------------------------------ The story ---------------------------- */}
       <Section id="story" tone="surface">
         <SectionHeader
-          title="One sunrise, then the whole triangle"
+          title="A Golden Triangle trip, hour by hour"
           text="The trip the way it unfolds, hour by hour. Each stop links to the city, the guide worth reading first and the tour that goes there."
         />
         <div className="mt-12">
@@ -219,7 +219,7 @@ export default function Home() {
       {/* ---------------------------- Destinations --------------------------- */}
       <Section>
         <SectionHeader
-          title="Four cities we know street by street"
+          title="Agra, Delhi, Jaipur and Udaipur"
           aside={<Link href="/destinations" className="arrow-link">All destinations <ArrowRight className="size-4" aria-hidden /></Link>}
         />
         <div className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
@@ -243,7 +243,7 @@ export default function Home() {
       {/* --------------------------- How booking works ------------------------ */}
       <Section tone="surface">
         <SectionHeader
-          title="Booking direct, in plain terms"
+          title="How booking with us works"
           text="Most Golden Triangle pages look identical because most are resold. We drive it, guide it and photograph it ourselves, out of one small office in Agra."
         />
         <ul className="mt-10 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
@@ -260,7 +260,7 @@ export default function Home() {
       {/* ------------------------------- Guides ------------------------------ */}
       <Section>
         <SectionHeader
-          title="Read before you go"
+          title="Taj Mahal and India travel guides"
           aside={<Link href="/guides" className="arrow-link">All {guides.length} guides <ArrowRight className="size-4" aria-hidden /></Link>}
         />
         <div className="mt-10 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
@@ -271,7 +271,7 @@ export default function Home() {
       {/* -------------------------------- FAQ -------------------------------- */}
       <Section className="pt-0 sm:pt-0 lg:pt-0">
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <SectionHeader title="Asked most often" className="lg:sticky lg:top-32 lg:self-start" />
+          <SectionHeader title="Taj Mahal tour questions, answered" className="lg:sticky lg:top-32 lg:self-start" />
           <FaqList items={homeFaqs} />
         </div>
       </Section>

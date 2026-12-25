@@ -47,7 +47,7 @@ export const visa = {
   eTouristVisa1Year: 40,
   eTouristVisa5Year: 80,
   officialSite: "https://indianvisaonline.gov.in",
-  warning: "Book only through indianvisaonline.gov.in — many look-alike sites charge extra fees.",
+  warning: "Book only through indianvisaonline.gov.in. Many look-alike sites charge extra fees.",
 } as const;
 
 export const marketFacts = {

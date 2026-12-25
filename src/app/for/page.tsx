@@ -18,7 +18,7 @@ export default function ForIndex() {
         image="taj-mahal-wide-1"
         crumbs={[{ name: "Plan from your country", path: "/for" }]}
         eyebrow="Plan from where you are"
-        title="Your country, your interests, one plan"
+        title="India trip planning by country"
         text="Choose where you are flying from. Each page shows the guide language we can arrange, the currency, the practicalities, and the tours and reading that fit."
       />
       <Section>

@@ -35,7 +35,7 @@ export const markets: Market[] = [
   {
     slug: "usa", country: "the USA", flag: "🇺🇸", demonym: "Americans",
     title: "Taj Mahal & Golden Triangle Tours for Americans",
-    description: "Private Golden Triangle and Taj Mahal trips for couples and families flying from the USA: honeymoon routes, luxury sunrise tours and honest costs in USD.",
+    description: "Private Golden Triangle and Taj Mahal trips for couples and families flying from the USA: honeymoon routes, luxury sunrise tours and clear costs in USD.",
     eyebrow: "Planning from the USA", heading: "A first India trip, planned like a honeymoon",
     lead: "For couples on a first trip to India, often with ten days or fewer, we build the route around the Taj Mahal at sunrise, add Rajasthan's palaces if you want them, and quote everything in dollars with the costs spelled out.",
     image: "taj-mahal-sunrise-1", theme: "sandstone", currency: "USD",

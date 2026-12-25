@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import { tours, destinations, guides } from "@/content";
 import { absoluteUrl } from "@/lib/utils";
+import { companyFacts } from "@/content/company-facts";
 import { startingPrice } from "@/lib/tour";
 
 /**
@@ -15,12 +16,17 @@ export function GET() {
     "",
     `${site.name} is an Agra-based tour operator running private Golden Triangle tours (Delhi–Agra–Jaipur), same-day Taj Mahal tours from Delhi, Taj Mahal photography experiences, and custom Rajasthan itineraries (Udaipur, Jodhpur, Ranthambore). Prices are per person in USD; enquiries are answered on WhatsApp (${site.contact.phoneDisplay}) and email (${site.contact.email}).`,
     "",
+    "## Key facts",
+    ...companyFacts().map((f) => `- ${f.label}: ${f.value}`),
+    "",
+    "A Markdown copy of any tour, guide or destination page is available by adding .md to its URL.",
+    "",
     "## Tours",
     ...tours.map((t) => `- [${t.title}](${absoluteUrl(`/tours/${t.slug}`)}): ${t.summary} ${t.quoteOnly ? "Price: custom quote on WhatsApp." : `Starting from USD ${startingPrice(t)}; custom-quoted for your dates and group.`}`),
     "",
     "## Stays & services",
     `- [Where you stay](${absoluteUrl("/stays")}): The palace, heritage and modern luxury hotels we book across Agra, Delhi, Jaipur, Udaipur, Jodhpur and Ranthambore, with what each building actually is.`,
-    `- [Services & availability](${absoluteUrl("/services")}): Private cars and chauffeurs, the Gatimaan Express, licensed guides by language, Taj Mahal sunrise and night-viewing access, photography, accessibility — each with the lead time we need and the days it is genuinely available.`,
+    `- [Services & availability](${absoluteUrl("/services")}): Private cars and chauffeurs, the Gatimaan Express, licensed guides by language, Taj Mahal sunrise and night-viewing access, photography, accessibility, each with the lead time we need and the days it is genuinely available.`,
     "",
     "## Destinations",
     ...destinations.map((d) => `- [${d.title}](${absoluteUrl(`/destinations/${d.slug}`)}): ${d.summary}`),

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { site } from "@/config/site";
 
-export const alt = `${site.name} — Golden Triangle tours & Taj Mahal photography`;
+export const alt = `${site.name}: Golden Triangle tours & Taj Mahal photography`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,7 +14,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div style={{ fontSize: 66, lineHeight: 1.05, fontWeight: 700, letterSpacing: -1.5, maxWidth: 1000 }}>Golden Triangle tours & Taj Mahal photography</div>
-          <div style={{ fontSize: 30, color: "#e9e1d3", fontFamily: "sans-serif" }}>Private tours of Agra, Delhi, Jaipur & Udaipur — run by Agra locals</div>
+          <div style={{ fontSize: 30, color: "#e9e1d3", fontFamily: "sans-serif" }}>Private tours of Agra, Delhi, Jaipur & Udaipur, run by Agra locals</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, color: "#d9a441", fontFamily: "sans-serif" }}>
           <span>tajphotos.com</span>

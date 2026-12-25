@@ -91,7 +91,7 @@ function route(origin: Origin, span: Span): Reply {
   }
   if (origin === "bengaluru") {
     if (span === "day") return {
-      text: ["Honest answer: same-day from Bengaluru is hard. The direct IndiGo flight reaches Agra around midday and the same aircraft flies back soon after.", "It can be done through Delhi, but that is about 20 hours door to door. One night in Agra is the trip we would recommend."],
+      text: ["Same-day from Bengaluru is hard. The direct IndiGo flight reaches Agra around midday and the same aircraft flies back soon after.", "It can be done through Delhi, but that is about 20 hours door to door. One night in Agra is the trip we would recommend."],
       links: [g("taj-mahal-from-bangalore-flights-itinerary", "Bangalore to Agra: flights and plan")],
     };
     if (span === "night") return {
@@ -105,7 +105,7 @@ function route(origin: Origin, span: Span): Reply {
   }
   if (origin === "mumbai") {
     if (span === "day") return {
-      text: ["Honest answer: one day from Mumbai is a stretch. It means the first flight to Delhi, three to four hours of driving each way, and a late flight back.", "Tell us your date and we will check whether a direct Agra flight runs. If not, one night is the plan that works."],
+      text: ["One day from Mumbai is a stretch. It means the first flight to Delhi, three to four hours of driving each way, and a late flight back.", "Tell us your date and we will check whether a direct Agra flight runs. If not, one night is the plan that works."],
       links: [g("golden-triangle-from-mumbai-flights-itinerary", "Planning from Mumbai")],
     };
     if (span === "night") return {

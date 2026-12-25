@@ -33,6 +33,6 @@ const guide: Guide = {
   relatedTours: ["same-day-taj-mahal-tour-by-car", "taj-mahal-tour-by-gatimaan-express"],
   relatedGuides: ["gatimaan-express-delhi-agra"],
   keywords: ["Delhi to Agra", "Delhi to Agra by car", "Gatimaan Express", "Vande Bharat Express Agra", "Delhi Agra train", "Yamuna Expressway", "Agra Cantt train timings", "same-day Taj Mahal trip from Delhi", "Delhi to Agra distance", "private car Delhi to Agra", "Hazrat Nizamuddin to Agra Cantt", "Delhi Agra train fare"],
-  sources: [{ title: "Indian Railways (IRCTC) — train timetables and booking", url: "https://www.irctc.co.in" }, { title: "Archaeological Survey of India — Taj Mahal visitor information", url: "https://tajmahal.gov.in" }, { title: "National Highways Authority of India — Yamuna Expressway", url: "https://nhai.gov.in" }],
+  sources: [{ title: "Indian Railways (IRCTC): train timetables and booking", url: "https://www.irctc.co.in" }, { title: "Archaeological Survey of India: Taj Mahal visitor information", url: "https://tajmahal.gov.in" }, { title: "National Highways Authority of India: Yamuna Expressway", url: "https://nhai.gov.in" }],
 };
 export default guide;

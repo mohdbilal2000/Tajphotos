@@ -24,7 +24,7 @@ import type { Stay } from "@/content/types";
  * to things you could point at a source for.
  */
 export const staysDisclosure =
-  "We are not the hotel, an agent of it, or affiliated with any group named here. We hold and confirm rooms for your dates before you pay anything, and if a property is full or the rate has moved we tell you and offer the nearest equivalent. You are always free to book direct and have us plan the rest around it. The photographs on this page are of the cities these hotels stand in, not of the properties themselves — each one is captioned with what it actually shows.";
+  "We are not the hotel, an agent of it, or affiliated with any group named here. We hold and confirm rooms for your dates before you pay anything, and if a property is full or the rate has moved we tell you and offer the nearest equivalent. You are always free to book direct and have us plan the rest around it. The photographs on this page are of the cities these hotels stand in, not of the properties themselves. Each one is captioned with what it shows.";
 
 export const stays: Stay[] = [
   {
@@ -35,7 +35,7 @@ export const stays: Stay[] = [
     tier: "contemporary",
     oneLine: "The only hotel in Agra where every single room looks at the Taj Mahal.",
     detail:
-      "Built in Moorish and Mughal style around terraced fountains and a reflecting pool, Amarvilas sits roughly 600 metres from the Taj Mahal's east gate — close enough to walk, and close enough that the monument is framed from every guest room and suite rather than from a handful of premium ones. It is the address for travellers whose one non-negotiable is waking up to the view.",
+      "Built in Moorish and Mughal style around terraced fountains and a reflecting pool, Amarvilas sits roughly 600 metres from the Taj Mahal's east gate, close enough to walk, and close enough that the monument is framed from every guest room and suite rather than from a handful of premium ones. It is the address for travellers whose one non-negotiable is waking up to the view.",
     signature: "Sunrise from your own balcony, before you have even left the building.",
     image: "taj-mahal-couple-1",
     bestFor: ["Honeymoons", "A single big-splurge night", "Photographers"],
@@ -48,7 +48,7 @@ export const stays: Stay[] = [
     tier: "contemporary",
     oneLine: "Thirty-five acres of gardens and one of the largest spas in India.",
     detail:
-      "A low-rise, red-brick homage to Mughal architecture that won the Aga Khan Award for Architecture in 1980 — unusual for a hotel, and it shows in the courtyards, water channels and scale of the grounds. Kaya Kalp, its spa, is the reason many guests add a second Agra night instead of driving straight on to Jaipur.",
+      "A low-rise, red-brick homage to Mughal architecture that won the Aga Khan Award for Architecture in 1980, unusual for a hotel, and it shows in the courtyards, water channels and scale of the grounds. Kaya Kalp, its spa, is the reason many guests add a second Agra night instead of driving straight on to Jaipur.",
     signature: "A hammam and a long afternoon in the gardens after a 5 AM start.",
     image: "agra-itimad-1",
     bestFor: ["Families", "Slower itineraries", "Two-night Agra stays"],
@@ -59,10 +59,10 @@ export const stays: Stay[] = [
     city: "Agra",
     destination: "agra",
     tier: "contemporary",
-    oneLine: "The sensible premium choice on Fatehabad Road — calm, walled, a garden courtyard.",
+    oneLine: "The sensible premium choice on Fatehabad Road: calm, walled, a garden courtyard.",
     detail:
       "Not a palace and not pretending to be one: a well-run, low-rise hotel built around a central courtyard and pool, ten minutes from the Taj Mahal's west gate. We book it most often for travellers who want a reliably good room and would rather put the difference into the photography or an extra day in Rajasthan.",
-    signature: "Breakfast served early enough to actually make the sunrise gate.",
+    signature: "Breakfast served early enough to make the sunrise gate.",
     image: "agra-fort-1",
     bestFor: ["Value without compromise", "Short Agra stops", "First-time visitors"],
   },
@@ -74,7 +74,7 @@ export const stays: Stay[] = [
     tier: "heritage",
     oneLine: "A 1931 Lutyens-era hotel on Janpath with a museum's worth of art on its walls.",
     detail:
-      "Opened in 1931 in the heart of Lutyens' Delhi, The Imperial holds one of the country's notable private collections of 18th and 19th-century prints, lithographs and paintings of India — hung along the corridors rather than shut in a gallery. The palm-lined drive and the Victorian-era public rooms make it the most atmospheric first night in Delhi for anyone arriving on a long-haul flight.",
+      "Opened in 1931 in the heart of Lutyens' Delhi, The Imperial holds one of the country's notable private collections of 18th and 19th-century prints, lithographs and paintings of India, hung along the corridors rather than shut in a gallery. The palm-lined drive and the Victorian-era public rooms make it the most atmospheric first night in Delhi for anyone arriving on a long-haul flight.",
     signature: "Tea under the palms of the Atrium, jet lag and all.",
     image: "delhi-india-gate-1",
     bestFor: ["First night in India", "History readers", "Central Delhi sightseeing"],
@@ -126,7 +126,7 @@ export const stays: Stay[] = [
     tier: "palace",
     oneLine: "An 18th-century palace on an island, reached only by boat.",
     detail:
-      "Built between 1743 and 1746 as Jag Niwas, the summer palace of the Mewar rulers, it covers its own island in Lake Pichola — there is no road, so every arrival and departure is a short boat crossing. White marble, courtyards, lotus pools, and the City Palace looking back at you across the water.",
+      "Built between 1743 and 1746 as Jag Niwas, the summer palace of the Mewar rulers, it covers its own island in Lake Pichola. There is no road, so every arrival and departure is a short boat crossing. White marble, courtyards, lotus pools, and the City Palace looking back at you across the water.",
     signature: "The boat ride in. Everyone remembers the boat ride in.",
     image: "udaipur-lake-pichola-1",
     bestFor: ["Honeymoons", "Proposals", "The one night you will describe for years"],
@@ -139,7 +139,7 @@ export const stays: Stay[] = [
     tier: "contemporary",
     oneLine: "Fifty acres on the far bank of Lake Pichola, built as a modern palace.",
     detail:
-      "Laid out on former hunting grounds of the Maharana of Mewar, Udaivilas is a sequence of domed courtyards, reflecting pools and private pool pavilions facing the lake — a purpose-built hotel that borrows the vocabulary of a palace rather than inheriting it. Part of the grounds is a conservation area where the resident wildlife came with the land.",
+      "Laid out on former hunting grounds of the Maharana of Mewar, Udaivilas is a sequence of domed courtyards, reflecting pools and private pool pavilions facing the lake, a purpose-built hotel that borrows the vocabulary of a palace rather than inheriting it. Part of the grounds is a conservation area where the resident wildlife came with the land.",
     signature: "Your own semi-private pool, and the lake beyond it.",
     image: "udaipur-jag-mandir-1",
     bestFor: ["Honeymoons", "Families wanting space", "Long Udaipur stays"],

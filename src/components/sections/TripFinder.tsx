@@ -20,9 +20,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
  * guides don't. "Best time to visit" answers are what make people trust an itinerary enough to book.
  */
 function season(m: number) {
-  if (m >= 9 || m <= 1) return { tone: "best", icon: Snowflake, label: "Best season", temp: "15–28°C, cool and dry", note: "Best conditions — and peak season, so book tickets and palace rooms ahead." };
+  if (m >= 9 || m <= 1) return { tone: "best", icon: Snowflake, label: "Best season", temp: "15–28°C, cool and dry", note: "Best conditions, and peak season, so book tickets and palace rooms ahead." };
   if (m === 2) return { tone: "good", icon: Sun, label: "Good", temp: "20–35°C, warming up", note: "Good light and thinner crowds than winter." };
-  if (m >= 3 && m <= 5) return { tone: "hard", icon: Thermometer, label: "Very hot", temp: "25–45°C, hot and dry", note: "Very hot by midday — we plan monuments for early morning only." };
+  if (m >= 3 && m <= 5) return { tone: "hard", icon: Thermometer, label: "Very hot", temp: "25–45°C, hot and dry", note: "Very hot by midday. We plan monuments for early morning only." };
   return { tone: "ok", icon: CloudRain, label: "Monsoon", temp: "25–35°C, monsoon", note: "Humid with rain, lush surroundings and fewer crowds." };
 }
 
@@ -82,7 +82,7 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
         <div className={cn("mt-4 rounded-2xl p-4 text-sm", { best: "bg-success/10", good: "bg-primary/8", hard: "bg-warning/10", ok: "bg-pichola/10" }[s.tone])}>
           <p className="flex items-center gap-2 font-semibold text-ink"><s.icon className="size-4" aria-hidden /> {s.label} · {s.temp}</p>
           <p className="mt-1.5 leading-relaxed text-muted">{s.note}</p>
-          {fog && <p className="mt-2 flex gap-2 leading-relaxed text-muted"><CloudFog className="mt-0.5 size-4 shrink-0" aria-hidden /> Late December and January can bring dense morning fog around Delhi — we build in a buffer before early Agra departures.</p>}
+          {fog && <p className="mt-2 flex gap-2 leading-relaxed text-muted"><CloudFog className="mt-0.5 size-4 shrink-0" aria-hidden /> Late December and January can bring dense morning fog around Delhi. We build in a buffer before early Agra departures.</p>}
           <p className="mt-2 text-xs text-muted">The Taj Mahal is closed every Friday, whatever the month.</p>
         </div>
 
@@ -102,7 +102,7 @@ export function TripFinder({ tours }: { tours: FinderTour[] }) {
         <ul className="mt-5 flex-1 space-y-3" aria-live="polite">
           {results.length === 0 && (
             <li className="rounded-2xl bg-white/5 p-5 text-sm leading-relaxed text-white/75">
-              Nothing in our set tours matches all three — which usually means it’s a custom trip. Tell us what you picked and we’ll build it.
+              Nothing in our set tours matches all three, which usually means it’s a custom trip. Tell us what you picked and we’ll build it.
             </li>
           )}
           {results.map((t) => (

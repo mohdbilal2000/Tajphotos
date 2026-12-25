@@ -108,7 +108,7 @@ export default async function DestinationPage({ params }: { params: Promise<{ sl
       )}
 
       <Section>
-        <SectionHeader eyebrow="FAQ" title={`${d.name} — frequently asked questions`} />
+        <SectionHeader eyebrow="FAQ" title={`${d.name}: frequently asked questions`} />
         <FaqList items={d.faqs} className="mt-8" />
       </Section>
 

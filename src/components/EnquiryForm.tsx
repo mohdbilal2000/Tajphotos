@@ -153,7 +153,7 @@ export function EnquiryForm({ defaultDestination, sourcePage }: { defaultDestina
       <label className="flex items-start gap-2.5 text-sm text-muted">
         <input type="checkbox" name="marketingOptIn" className="mt-0.5 accent-primary" />
         <span>
-          Also send me occasional trip-planning tips by email (not required — this is separate from your itinerary reply). See our{" "}
+          Also send me occasional trip-planning tips by email (not required; this is separate from your itinerary reply). See our{" "}
           <a href="/privacy" className="link">privacy policy</a>.
         </span>
       </label>

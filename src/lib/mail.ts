@@ -81,7 +81,7 @@ export async function sendEnquiry(payload: EnquiryPayload) {
           from,
           to: site.contact.email,
           replyTo: payload.contactMethod === "email" ? payload.contact : undefined,
-          subject: `New trip enquiry — ${payload.name}${payload.destinations[0] ? ` (${payload.destinations[0]})` : ""}`,
+          subject: `New trip enquiry: ${payload.name}${payload.destinations[0] ? ` (${payload.destinations[0]})` : ""}`,
           text: summary,
         },
         idempotencyKey ? { idempotencyKey } : undefined,
@@ -98,7 +98,7 @@ export async function sendEnquiry(payload: EnquiryPayload) {
       await retry(() => deliver(() => resend.emails.send({
         from,
         to: payload.contact,
-        subject: `We received your trip enquiry — ${site.name}`,
+        subject: `We received your trip enquiry: ${site.name}`,
         text: `Hi ${payload.name},\n\nThanks for reaching out to ${site.name}! We've received your enquiry and will reply within a few hours with a tailored itinerary and price (${site.contact.hoursNote}).\n\nIn the meantime, you can reach us on WhatsApp at ${site.contact.phoneDisplay} for a faster response.\n\n${site.legalName}\n${site.contact.email}`,
       }, idempotencyKey ? { idempotencyKey: `${idempotencyKey}-reply` } : undefined)), { tries: 2 });
     } catch (err) {

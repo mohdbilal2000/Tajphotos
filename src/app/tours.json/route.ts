@@ -40,7 +40,7 @@ export function GET() {
       pricing: "Starting price per person (or per day for car hire). Every tour is custom: the final price depends on dates, group size and hotels and is quoted on WhatsApp.",
       image: absoluteUrl(getImage(t.heroImage).src.src),
       enquiryAction: {
-        description: "Prices vary by group size, season and hotel category and are confirmed by a person, not booked instantly — message us to get an exact quote.",
+        description: "Prices vary by group size, season and hotel category and are confirmed by a person, not booked instantly. Message us to get an exact quote.",
         whatsapp: whatsappLink(`Hi ${site.name}! I'm interested in "${t.title}" (${absoluteUrl(`/tours/${t.slug}`)}). Could you share availability and an exact price?`),
         enquiryForm: absoluteUrl("/plan-my-trip"),
       },

@@ -12,8 +12,8 @@ import { buildMetadata } from "@/lib/seo";
 import {Mail, Phone} from "lucide-react";
 
 export const metadata: Metadata = buildMetadata({
-  title: "Plan My Trip — Get a Free Custom Itinerary",
-  description: "Tell us your dates, interests and budget. We'll reply within a few hours with a tailored Golden Triangle or Rajasthan itinerary and an honest price.",
+  title: "Plan My Trip: Get a Free Custom Itinerary",
+  description: "Tell us your dates, interests and budget. We'll reply within a few hours with a tailored Golden Triangle or Rajasthan itinerary and a clear price.",
   path: "/plan-my-trip",
 });
 
@@ -32,7 +32,7 @@ export default function PlanMyTripPage() {
         crumbs={[{ name: "Plan my trip", path: "/plan-my-trip" }]}
         eyebrow="Enquire"
         title="Tell us about your trip"
-        text={`${site.contact.hoursNote}. A real day-by-day itinerary and an honest price, from a person. No account, no card, no obligation.`}
+        text={`${site.contact.hoursNote}. A real day-by-day itinerary and a clear price, from a person. No account, no card, no obligation.`}
       />
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1fr_20rem]">
@@ -51,7 +51,7 @@ export default function PlanMyTripPage() {
               <ol className="mt-3 space-y-2 text-sm text-muted">
                 <li>1. We read your message and check availability.</li>
                 <li>2. We reply with a day-by-day itinerary and price.</li>
-                <li>3. You confirm with a small deposit — the rest is due on arrival.</li>
+                <li>3. You confirm with a small deposit. The rest is due on arrival.</li>
               </ol>
             </div>
             <TrustWall className="grid-cols-1" />

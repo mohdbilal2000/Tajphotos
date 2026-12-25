@@ -36,7 +36,7 @@ export default function GuidesPage() {
         image="taj-mahal-detail-1"
         crumbs={[{ name: "Guides", path: "/guides" }]}
         eyebrow="The practical reading"
-        title="Travel guides"
+        title="Taj Mahal and Golden Triangle travel guides"
         text="Tickets, timings, closures and costs, written and kept up to date by our team in Agra."
       />
       <JumpNav label="Guide topics" items={shelves.map((s) => ({ id: s.id, label: s.label, count: s.list.length }))} />
