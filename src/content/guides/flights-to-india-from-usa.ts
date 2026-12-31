@@ -1,0 +1,63 @@
+import type { Guide } from "@/content/types";
+
+const guide: Guide = {
+  slug: "flights-to-india-from-usa",
+  title: "Flights to India from the USA: Routes, Times and Jet Lag",
+  summary: "Nonstop US routes to Delhi, real flight times of 13.5 to 17 hours, the time difference, and how to plan day 1 so jet lag does not cost you the Taj Mahal.",
+  category: "planning",
+  heroImage: "delhi-humayun-tomb-4",
+  author: "tajphotos-team",
+  datePublished: "2026-12-31",
+  dateModified: "2026-12-31",
+  keyTakeaways: [
+    "As of late 2026, nonstops to Delhi fly from New York JFK, Newark and San Francisco; Chicago and Washington services were paused during 2026, so check schedules for your dates.",
+    "Count on about 13.5 to 16 hours in the air eastbound and 16 to 17.5 hours coming home; one-stop routes via the Gulf or Europe add 4 to 8 hours door to door.",
+    "India is 10.5 hours ahead of New York in winter (9.5 in summer) and 13.5 ahead of California in winter (12.5 in summer). There is one time zone for all of India and no DST.",
+    "Most US arrivals land in Delhi between late evening and 3 AM. Plan a slow first morning, not a sunrise monument.",
+    "Returns from the US have commonly run $700 to $1,500 per person; file the free e-Arrival card within 72 hours before landing.",
+  ],
+  body: [
+    { type: "p", text: "Flying to India from the USA means Delhi for almost every Golden Triangle traveller: it has the nonstop routes, and Agra is 3 to 4 hours away by road. Plan around three numbers: 13.5 to 17 hours in the air on a nonstop, a time difference of 9.5 to 13.5 hours depending on your coast and the season, and a landing time that is usually close to midnight. Get those three right and the first morning takes care of itself." },
+    { type: "h2", text: "Which US cities have nonstop flights to Delhi?" },
+    { type: "p", text: "As of late 2026: New York JFK (Air India, with American also selling the route), Newark (United, with Air India returning after a mid-2026 pause) and San Francisco (Air India, where some rotations make a fuel stop). Chicago O'Hare and Washington Dulles nonstops were paused during 2026. Airlines have been adjusting these schedules more than usual, partly because Air India cannot overfly Pakistan, which lengthens routings; treat any list, including this one, as a snapshot and check the airline's own schedule for your dates." },
+    { type: "ul", items: [
+      "**From everywhere else in the US:** one stop. Gulf carriers via Dubai, Doha or Abu Dhabi, European carriers via London, Frankfurt, Paris, Zurich or Helsinki, and domestic connections to JFK, Newark or San Francisco all work.",
+      "**Choosing a one-stop:** a single long layover of 2 to 4 hours beats two short ones, and an overnight block in the connecting city is the most common self-inflicted mistake we see in guest itineraries.",
+      "**Landing in Mumbai instead:** fine if fares are much better, but add a 2-hour domestic flight to Delhi before the road trip starts.",
+    ] },
+    { type: "h2", text: "How long is the flight, and why is the return longer?" },
+    { type: "p", text: "Eastbound nonstops run about 13.5 to 16 hours depending on routing; the return against the winds runs about 16 to 17.5. One-stop itineraries typically come to 20 to 24 hours door to door from the East Coast and more from elsewhere. Published returns have commonly fallen between $700 and $1,500 per person, swinging with season and departure city, with Christmas and New Year at the top of that band; our [US trip cost guide](/guides/india-trip-cost-from-usa) puts the flight next to every other line of the budget." },
+    { type: "h2", text: "What is the time difference?" },
+    { type: "table", caption: "India keeps one time zone (IST) year-round; the difference shifts when US clocks change, not India's.", headers: ["You live in", "Winter", "US summer"], rows: [
+      ["New York, Boston, Atlanta (Eastern)", "+10.5 hours", "+9.5 hours"],
+      ["Chicago, Dallas, Houston (Central)", "+11.5 hours", "+10.5 hours"],
+      ["Denver, Phoenix area (Mountain)", "+12.5 hours", "+11.5 hours"],
+      ["California, Seattle (Pacific)", "+13.5 hours", "+12.5 hours"],
+    ] },
+    { type: "p", text: "The half-hour is real: India runs on IST, UTC+5:30, nationwide. A useful side effect for planning with us: your US evening is our Indian morning, so messages sent after dinner at home are answered while you sleep." },
+    { type: "h2", text: "You land at 1 AM. Now what?" },
+    { type: "p", text: "Most nonstops and Gulf connections put you on the ground in Delhi between late evening and 3 AM, and that is fine if the plan expects it. Ours does: your driver waits in arrivals with a name board whatever the delay, the hotel has the room held for a night arrival, and the first morning stays slow. We put the Taj Mahal sunrise on day 2 or 3, never on the morning you land. If you only have a long layover rather than a trip, the [layover guide](/guides/taj-mahal-layover-tour-from-delhi-airport) covers the hour-by-hour arithmetic instead." },
+    { type: "ul", items: [
+      "On the plane: set your watch to IST at takeoff, sleep on the India-night portion, and go easy on alcohol; the cabin dehydrates you faster than the time zone hurts you.",
+      "Day 1: daylight, a short outing like Humayun's Tomb or an early dinner, and a normal local bedtime. No naps longer than 30 minutes.",
+      "Day 2: most guests are functional by now; eastbound adjustment is the hard direction, so keep day 2 gentle too if you can.",
+      "Before you fly: visa at least 4 days ahead on the official site, and the free e-Arrival card within 72 hours of landing, both covered in the [e-Visa guide](/guides/india-e-visa).",
+    ] },
+    { type: "callout", variant: "tip", title: "Booking for October to March?", text: "That is peak season at the Taj Mahal and on US-India fares alike, and Christmas to New Year is the top of the market. Book the long-haul first, then send us the flight numbers; we build the pickup and the first slow day around them at no extra cost." },
+    { type: "h2", text: "Which airport does the Golden Triangle start from?" },
+    { type: "p", text: "Delhi Indira Gandhi International (DEL), Terminal 3 for long-haul. Immigration checks your e-Visa and e-Arrival confirmation, baggage follows, and the arrivals hall exit is where your driver stands. From the airport it is 30 to 60 minutes to most Delhi hotels at night, and the road trip proper starts the next day: Delhi to Agra is 230 to 240 km, about 3 to 4 hours on the Yamuna Expressway, as laid out in the [4-day Golden Triangle tour](/tours/golden-triangle-tour-4-days)." },
+    { type: "cta", title: "Send us your flight numbers", text: "We reply with the pickup plan, a first day built for the landing time, and a written quote. If the flight moves, the plan moves with it.", tour: "golden-triangle-tour-4-days", label: "See the 4-day tour" },
+  ],
+  faqs: [
+    { q: "How long is the flight from New York to Delhi?", a: "About 13.5 to 16 hours nonstop eastbound, and 16 to 17.5 hours on the return against the winds. Routings have been longer than usual at times because Air India cannot overfly Pakistan. One-stop itineraries via the Gulf or Europe run 18 to 24 hours door to door." },
+    { q: "Which US cities fly nonstop to India?", a: "As of late 2026, Delhi nonstops operate from New York JFK, Newark and San Francisco. Chicago and Washington Dulles services were paused during 2026. Schedules on this market have changed often, so confirm on the airline's site for your exact dates before locking the rest of the trip." },
+    { q: "What time do US flights land in Delhi?", a: "Mostly between late evening and 3 AM, for nonstops and Gulf connections alike. That suits a well-planned trip: the driver meets you in arrivals whatever the hour, the hotel holds the room, and the first sightseeing morning starts late. We never schedule the Taj Mahal sunrise for the morning you land." },
+    { q: "How bad is jet lag from the US to India?", a: "It is a 9.5 to 13.5 hour shift depending on your coast and the season, and eastbound is the harder direction. Most guests are functional on day 2 with daylight, water and a normal local bedtime on arrival night. We keep day 1 slow by design and put the sunrise monuments later in the trip." },
+    { q: "When should I book flights for an October to March trip?", a: "Early. October to March is peak season for both fares and hotels, and Christmas to New Year is the most expensive stretch of the year. Book the long-haul before the land arrangements, then share the flight numbers so the pickup and first day are built around the real landing time." },
+  ],
+  relatedTours: ["golden-triangle-tour-4-days", "taj-mahal-sunrise-tour-from-delhi"],
+  relatedGuides: ["india-travel-checklist-for-americans", "india-e-visa", "india-trip-cost-from-usa", "taj-mahal-layover-tour-from-delhi-airport"],
+  keywords: ["flights to india from usa", "nonstop flights usa to delhi", "new york to delhi flight time", "jet lag india from us", "delhi airport night arrival"],
+  sources: [{ title: "Air India newsroom: nonstop Delhi/Mumbai-New York restoration", url: "https://www.airindia.com/in/en/newsroom/articles/air-india-restores-non-stop-delhi-mumbai-new-york-flights.html" }, { title: "FlightConnections: JFK to DEL route data", url: "https://www.flightconnections.com/flights-from-jfk-to-del" }],
+};
+export default guide;

@@ -58,7 +58,7 @@ const guide: Guide = {
     { q: "What does the Taj Mahal itself cost to visit?", a: "The ticket for foreign nationals is ₹1,300, about $16: a ₹1,100 entry fee plus the ₹200 main mausoleum add-on. Children under 15 enter free. Buy at asi.payumoney.com or the gate counters, never from street sellers. The monument is closed on Fridays, and each ticket allows a maximum 3-hour visit from entry." },
   ],
   relatedTours: ["golden-triangle-tour-4-days", "golden-triangle-tour-7-days-with-udaipur", "same-day-taj-mahal-tour-by-car"],
-  relatedGuides: ["golden-triangle-tour-cost", "india-e-visa", "tipping-in-india-guide", "india-travel-checklist-for-americans", "india-honeymoon-golden-triangle-itinerary"],
+  relatedGuides: ["flights-to-india-from-usa", "golden-triangle-tour-cost", "india-e-visa", "tipping-in-india-guide", "india-travel-checklist-for-americans", "india-honeymoon-golden-triangle-itinerary"],
   keywords: ["India trip cost from USA", "Taj Mahal trip cost", "how much does a trip to India cost", "Golden Triangle tour price USA", "India vacation budget", "flight cost USA to India", "India visa cost for US citizens", "7 day India trip budget"],
   sources: [
     { title: "India e-Visa official government portal", url: "https://indianvisaonline.gov.in" },

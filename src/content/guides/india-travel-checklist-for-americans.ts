@@ -58,7 +58,7 @@ const guide: Guide = {
     { q: "Is tap water safe to drink in India?", a: "Stick to sealed bottled or properly filtered water, including for brushing teeth if you have a sensitive stomach. Most hotels provide bottled water daily. Be cautious with ice and uncooked food from street stalls, especially in your first days." },
   ],
   relatedTours: ["golden-triangle-tour-4-days", "same-day-taj-mahal-tour-by-car", "last-minute-golden-triangle-tour"],
-  relatedGuides: ["india-e-visa", "india-trip-cost-from-usa", "tipping-in-india-guide", "is-india-safe-for-couples"],
+  relatedGuides: ["flights-to-india-from-usa", "india-e-visa", "india-trip-cost-from-usa", "tipping-in-india-guide", "is-india-safe-for-couples"],
   keywords: ["India travel checklist for Americans", "first trip to India from USA", "India visa for US citizens", "India plug type voltage", "what to pack for India", "India travel tips for Americans", "India SIM card for tourists"],
   sources: [
     { title: "Indian e-Visa official portal", url: "https://indianvisaonline.gov.in" },

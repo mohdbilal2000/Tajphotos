@@ -41,7 +41,7 @@ export const markets: Market[] = [
     image: "taj-mahal-sunrise-1", theme: "sandstone", currency: "USD",
     whatChanges: ["Prices are shown in USD by default.", "Sockets are 230V Type C, D and M: bring an adapter, and leave single-voltage 110V appliances at home.", VISA, "Our reply window on WhatsApp (7 AM to 11 PM IST) overlaps the US morning and evening, so you can plan after work."],
     tours: ["golden-triangle-tour-7-days-with-udaipur", "taj-mahal-sunrise-luxury-tour-from-delhi", "taj-mahal-pre-wedding-photoshoot"],
-    guides: ["private-driver-india-questions-before-you-pay", "india-e-visa", "india-honeymoon-golden-triangle-itinerary", "india-trip-cost-from-usa", "india-travel-checklist-for-americans", "private-vs-group-golden-triangle-tour"],
+    guides: ["flights-to-india-from-usa", "india-e-visa", "india-honeymoon-golden-triangle-itinerary", "india-trip-cost-from-usa", "india-travel-checklist-for-americans", "private-vs-group-golden-triangle-tour"],
     faqs: [
       { q: "How long should Americans plan for a first trip to India?", a: "Seven to ten days covers the Golden Triangle comfortably, and ten days adds Udaipur or Rajasthan without rushing. Because flights from the USA are long, many couples treat the first day as arrival and rest. Our itinerary guides show both lengths." },
       { q: "Can you quote the whole trip in US dollars?", a: "Yes. Every tour is custom-quoted, and the price is shown in USD on the site and in your quote. The final figure depends on your dates, group size and hotels, and we confirm it on WhatsApp before you pay anything." },
