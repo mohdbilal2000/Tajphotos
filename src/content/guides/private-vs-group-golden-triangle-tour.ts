@@ -1,0 +1,55 @@
+import type { Guide } from "@/content/types";
+
+const guide: Guide = {
+  slug: "private-vs-group-golden-triangle-tour",
+  title: "Private vs Group Golden Triangle Tour: Which to Book?",
+  summary: "Private wins on sunrise timing, pace and pickup; a group seat wins on solo price. The real comparison in dollars, using published rates, not brochure talk.",
+  category: "planning",
+  heroImage: "jaipur-amber-fort-2",
+  author: "tajphotos-team",
+  datePublished: "2026-12-31",
+  dateModified: "2026-12-31",
+  keyTakeaways: [
+    "A private 4-day Golden Triangle tour is listed from US$420 per person for two people, US$325 each for six, and US$680 for a solo traveller.",
+    "Budget group circuits generally land in the $35 to 70 per person per day band, so a 4-day group seat can cost less than half the solo private rate.",
+    "Private is the only format that controls the clock: sunrise entry at the Taj Mahal, your own breaks, and a Friday replanned around the closure.",
+    "On a group coach the schedule, hotel list and shopping stops are fixed before you book; read the inclusions line by line.",
+    "Deposits and cancellation differ too. We take about 20% with free cancellation up to 48 hours before the start.",
+  ],
+  body: [
+    { type: "p", text: "For most couples and families from the US and Europe, a private Golden Triangle tour is the better buy: it is listed from US$420 per person for two with us, and it owns the two things a coach cannot give you, sunrise at the Taj Mahal and a schedule that bends. A group seat earns its place mainly for solo travellers on a budget, where sharing a coach undercuts the US$680 solo private rate." },
+    { type: "h2", text: "What does each format cost?" },
+    { type: "table", caption: "Published private rates for our 4-day tour against the general band for budget group circuits (see our cost guide).", headers: ["Format", "Per person", "What sets the price"], rows: [
+      ["Private, 2 travellers", "US$420 (4 days)", "Car, driver, guides, hotels with breakfast, listed tickets"],
+      ["Private, 6 travellers", "US$325 (4 days)", "Same, shared across the group"],
+      ["Private, solo", "US$680 (4 days)", "Nothing is shared, including the room"],
+      ["Group circuit, budget band", "$35 to 70 a day", "Shared coach, fixed hotels, fixed times"],
+    ] },
+    { type: "p", text: "Group prices vary by operator and season, so compare any seat against the [full cost breakdown](/guides/golden-triangle-tour-cost) rather than a headline figure. Watch for monument tickets sold as extras; on our private tours the listed tickets are included." },
+    { type: "h2", text: "What can a private tour do that a group tour cannot?" },
+    { type: "ul", items: [
+      "**Enter the Taj Mahal at opening**, 30 minutes before sunrise. Coaches arrive on coach timetables, usually mid-morning with the crowds.",
+      "**Replan around the Friday closure** by swapping days, because no other passengers are locked to the plan.",
+      "**Stop when you want**: a photo halt on the Yamuna Expressway, a longer lunch, an early hotel day when jet lag bites.",
+      "**Pick hotels by name** instead of accepting a category, and see the names in writing before paying.",
+      "**Skip shopping stops.** Commission showrooms are the most common complaint about packaged circuits; we do not stop unless you ask.",
+    ] },
+    { type: "h2", text: "When is a group tour the right call?" },
+    { type: "p", text: "Three cases. You travel alone and the solo private rate stretches the budget. You want company on the road. Or you only need one day: our [group sunrise coach day tour](/tours/taj-mahal-group-luxury-coach-tour-from-delhi) from Delhi runs on a fixed pre-dawn schedule and is quoted on request. For a multi-day circuit, check whether the operator fixes hotels, meal stops and departure times before you commit." },
+    { type: "h2", text: "How do deposits and cancellation compare?" },
+    { type: "p", text: "Group seats are often sold with full or near-full payment at booking, with refund tiers by date. Our private tours take a deposit of about 20%, the balance is paid on arrival, and cancellation is free up to 48 hours before the start. Whatever you book, get the cancellation terms and every inclusion in writing before paying; our [pre-payment checklist](/guides/private-driver-india-questions-before-you-pay) lists the questions that catch problems early." },
+    { type: "callout", variant: "tip", title: "Solo but want private anyway?", text: "The gap narrows on longer trips, because the fixed car cost spreads across more days. Our [solo trip guide](/guides/solo-golden-triangle-private-tour) shows the published solo rates side by side." },
+    { type: "cta", title: "Price both options for your dates", text: "Tell us your dates and group size on WhatsApp and we reply with the private quote, and say plainly if a group day tour fits better.", tour: "golden-triangle-tour-4-days", label: "See the 4-day private tour" },
+  ],
+  faqs: [
+    { q: "Is a private Golden Triangle tour worth the extra cost?", a: "For two or more people, usually yes. At US$420 per person for two, the private 4-day tour includes sunrise entry at the Taj Mahal, hotels with breakfast, listed monument tickets and a car that follows your pace. The per-person gap against a budget group seat shrinks as your group grows, and disappears around four to six travellers." },
+    { q: "How much does a group Golden Triangle tour cost?", a: "Budget group circuits generally fall in the $35 to 70 per person per day band, so around $140 to 280 for four days before single supplements and ticket extras. Fixed hotels, fixed times and a shared coach are part of that price. Compare the inclusion list, not the headline." },
+    { q: "Can a group tour see the Taj Mahal at sunrise?", a: "Rarely on multi-day circuits, because coaches run to shared timetables and most arrive mid-morning. Dedicated sunrise departures exist, including our own group coach day tour from Delhi, which leaves pre-dawn on a fixed schedule. A private tour times entry to gate opening, 30 minutes before sunrise." },
+    { q: "Do private tours have shopping stops?", a: "Ours do not, unless you ask for one. Commission stops at emporiums are a frequent complaint on packaged circuits, and declining them is awkward in a shared group. On a private tour you set the stops, and we put that in writing." },
+  ],
+  relatedTours: ["golden-triangle-tour-4-days", "taj-mahal-group-luxury-coach-tour-from-delhi"],
+  relatedGuides: ["golden-triangle-tour-cost", "solo-golden-triangle-private-tour", "private-driver-india-questions-before-you-pay"],
+  keywords: ["private vs group tour india", "golden triangle group tour vs private", "small group golden triangle tour", "private golden triangle tour worth it"],
+  sources: [{ title: "Taj Mahal official site (hours and Friday closure)", url: "https://www.tajmahal.gov.in" }],
+};
+export default guide;

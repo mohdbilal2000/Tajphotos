@@ -1,0 +1,58 @@
+import type { Guide } from "@/content/types";
+
+const guide: Guide = {
+  slug: "india-trip-cost-from-uk",
+  title: "How Much Does an India Trip Cost from the UK?",
+  summary: "A mid-range Golden Triangle week from the UK runs roughly £1,200 to £1,500 per person with flights. Every line of that figure, in pounds, with no surprises.",
+  category: "planning",
+  heroImage: "delhi-red-fort-1",
+  author: "tajphotos-team",
+  datePublished: "2026-12-31",
+  dateModified: "2026-12-31",
+  keyTakeaways: [
+    "A realistic mid-range week for a couple works out near £1,200 to £1,500 per person including flights; the arithmetic is shown line by line below.",
+    "Direct London to Heathrow flights to Delhi take about 9.5 hours; aggregator returns have ranged from roughly £440 to £700 in late 2026, so check live fares.",
+    "The e-Tourist Visa costs US$25 (about £19) for arrivals from July to March and US$10 from April to June; the five-year version is US$484 for UK passports.",
+    "Our private 4-day Golden Triangle tour is listed from US$420 per person for two, about £310 at the indicative rate used on this site.",
+    "Entry to all six headline monuments adds about ₹3,700, roughly £32, and tips run a few pounds a day.",
+  ],
+  body: [
+    { type: "p", text: "A mid-range Golden Triangle trip from the UK lands near £1,200 to £1,500 per person for a week, flights included, when two people share. The number moves with your flight date and hotel level more than anything else, so this guide prices each line separately in pounds and shows where the figure stretches or shrinks. Pound figures are indicative conversions at the rate this site uses (US$1 ≈ £0.74, December 2026); quotes are confirmed in writing before you pay." },
+    { type: "h2", text: "What do flights from London cost?" },
+    { type: "p", text: "British Airways and Air India fly nonstop from Heathrow to Delhi in about 9.5 hours. Late-2026 aggregator data showed economy returns from about £440 in shoulder weeks, with typical November returns in the £500 to £680 range; Christmas and New Year peak higher. One-stop Gulf routings often undercut the directs in exchange for 4 to 6 extra hours. Fares move daily, so treat these as planning bands and check live prices." },
+    { type: "h2", text: "What does the visa cost for a UK passport?" },
+    { type: "p", text: "The 30-day e-Tourist Visa costs US$25 (about £19) for arrivals from July to March and US$10 (about £8) from April to June, plus small bank charges, applied for only at indianvisaonline.gov.in at least 4 days before arrival. Frequent visitors can take the 1-year visa at US$40 or the 5-year at US$484 for UK passports. Within 72 hours before landing you also file the free e-Arrival card. Full steps are in our [e-Visa guide](/guides/india-e-visa)." },
+    { type: "h2", text: "The week, line by line" },
+    { type: "table", caption: "Indicative per-person arithmetic for a couple sharing, mid-range, 7 days. Adjust each line to your dates.", headers: ["Line", "In pounds", "Based on"], rows: [
+      ["Return flight, London to Delhi", "£440 to £700", "Late-2026 aggregator bands, direct economy"],
+      ["e-Tourist Visa", "£8 to £19 by season", "Official fee list, UK passport"],
+      ["7-day private tour with Udaipur", "about £580", "Published US$780 pp for two, hotels with breakfast, car, guides, flight leg Jaipur to Udaipur"],
+      ["Monument tickets not in the tour, meals, tips", "£100 to £150", "Fee table below, tipping guide ranges"],
+      ["Total", "£1,130 to £1,450", "Before shopping and travel insurance"],
+    ] },
+    { type: "p", text: "Swap the 7-day tour for our [4-day Golden Triangle](/tours/golden-triangle-tour-4-days), listed from US$420 per person for two (about £310), and the same arithmetic lands near £900 to £1,200. A solo traveller adds the unshared room and car: the 4-day solo rate is US$680, about £503." },
+    { type: "h2", text: "What does each day cost once you are there?" },
+    { type: "p", text: "Using the bands from our [cost guide](/guides/golden-triangle-tour-cost): budget travel runs $35 to 70 a day (£26 to 52), mid-range $80 to 150 (£59 to 111), and luxury $180 to 400 and up (£133 to 296+). On a tour that already covers hotels, car and guides, daily spending drops to meals beyond breakfast, tips and tickets: £15 to 30 covers most days. A good dinner for two in Agra is often under £15, and a thali lunch under £3 a head." },
+    { type: "h2", text: "Which costs sit outside any tour price?" },
+    { type: "ul", items: [
+      "Monument entry where not listed: all six headline sites together cost about ₹3,700 (£32) for a foreign visitor, with the Taj Mahal at ₹1,300 (about £11).",
+      "Tips: about £4 to 8 a day across driver and guide, handed over in rupees. Ranges are in our [tipping guide](/guides/tipping-in-india-guide).",
+      "Travel insurance, which we recommend buying in the UK before you fly.",
+      "Lunches and dinners, unless your tour lists them.",
+      "Souvenirs, and anything a stranger insists is a bargain.",
+    ] },
+    { type: "callout", variant: "tip", title: "Arriving between April and June?", text: "The visa drops to US$10 and hotel rates fall, because Delhi and Rajasthan run at 40°C and above. October to March is the comfortable season and the one we recommend for a first trip." },
+    { type: "cta", title: "Get the whole week priced in writing", text: "Send your dates and hotel level on WhatsApp. The quote lists every inclusion, with a pound figure alongside the dollar price.", tour: "golden-triangle-tour-7-days-with-udaipur", label: "See the 7-day tour" },
+  ],
+  faqs: [
+    { q: "How much is a Golden Triangle tour from the UK?", a: "Our private 4-day Golden Triangle tour is listed from US$420 per person for two people, about £310 at the indicative rate used on this site, including hotels with breakfast, a private car with driver, local guides and the listed monument tickets. Flights from London add roughly £440 to £700 return. Every quote is confirmed in pounds-equivalent writing before you pay." },
+    { q: "Is India cheap for British tourists once you arrive?", a: "Yes, by UK standards. A substantial dinner for two is often under £15, a taxi across Agra a few pounds, and mid-range daily spending runs about £59 to £111 including a decent hotel. The big lines in any budget are the flight and the tour itself, not day-to-day spending." },
+    { q: "How much spending money do I need per day in India?", a: "On a tour that covers hotels, breakfast, car and guides, £15 to 30 a day per person comfortably covers remaining meals, tips and small tickets. Independent travellers should budget £26 to 52 a day at budget level and £59 to 111 mid-range, using the dollar bands from our cost guide." },
+    { q: "Should I carry cash or cards in India?", a: "Both. Cards work at hotels and bigger restaurants, and a card without foreign-exchange fees saves a few percent. Draw rupees from a bank ATM at the airport and keep small notes for tips, small shops and entry counters. Tips are handed over in rupees, not pounds." },
+  ],
+  relatedTours: ["golden-triangle-tour-4-days", "golden-triangle-tour-7-days-with-udaipur"],
+  relatedGuides: ["golden-triangle-tour-cost", "india-e-visa", "tipping-in-india-guide", "private-vs-group-golden-triangle-tour"],
+  keywords: ["india trip cost from uk", "golden triangle tour cost uk", "india holiday cost per person uk", "london to delhi flight cost", "india spending money per day"],
+  sources: [{ title: "India e-Tourist Visa fee list (Government of India)", url: "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf" }, { title: "Kayak London to Delhi route data", url: "https://www.kayak.co.uk/flight-routes/LON/DEL" }, { title: "Taj Mahal official site", url: "https://www.tajmahal.gov.in" }],
+};
+export default guide;
