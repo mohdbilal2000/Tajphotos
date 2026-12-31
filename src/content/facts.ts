@@ -43,9 +43,13 @@ export const transport = {
 } as const;
 
 export const visa = {
-  eTouristVisa30Day: 25,
+  // Official fee list (indianvisaonline.gov.in), checked 31 December 2026. US, UK and EU passports.
+  eTouristVisa30Day: 25, // July to March
+  eTouristVisa30DayLowSeason: 10, // April to June
   eTouristVisa1Year: 40,
-  eTouristVisa5Year: 80,
+  eTouristVisa5Year: { usa: 160, uk: 484, most: 200 },
+  applyMinDaysBefore: 4,
+  eArrivalHours: 72,
   officialSite: "https://indianvisaonline.gov.in",
   warning: "Book only through indianvisaonline.gov.in. Many look-alike sites charge extra fees.",
 } as const;

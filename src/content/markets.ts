@@ -29,7 +29,7 @@ export interface Market {
   faqs: FAQ[];
 }
 
-const VISA = "The e-Tourist Visa is applied for online on the official government site; eligibility and fees depend on your passport, so confirm there before booking flights.";
+const VISA = "India needs an e-Tourist Visa (US$25 for 30 days from July to March, US$10 April to June), applied for at indianvisaonline.gov.in at least 4 days ahead, plus the free e-Arrival card within 72 hours before landing.";
 
 export const markets: Market[] = [
   {
@@ -41,7 +41,7 @@ export const markets: Market[] = [
     image: "taj-mahal-sunrise-1", theme: "sandstone", currency: "USD",
     whatChanges: ["Prices are shown in USD by default.", "Sockets are 230V Type C, D and M: bring an adapter, and leave single-voltage 110V appliances at home.", VISA, "Our reply window on WhatsApp (7 AM to 11 PM IST) overlaps the US morning and evening, so you can plan after work."],
     tours: ["golden-triangle-tour-7-days-with-udaipur", "taj-mahal-sunrise-luxury-tour-from-delhi", "taj-mahal-pre-wedding-photoshoot"],
-    guides: ["india-honeymoon-golden-triangle-itinerary", "india-trip-cost-from-usa", "india-travel-checklist-for-americans", "taj-mahal-proposal-guide"],
+    guides: ["private-driver-india-questions-before-you-pay", "india-e-visa", "india-honeymoon-golden-triangle-itinerary", "india-trip-cost-from-usa", "india-travel-checklist-for-americans", "taj-mahal-proposal-guide"],
     faqs: [
       { q: "How long should Americans plan for a first trip to India?", a: "Seven to ten days covers the Golden Triangle comfortably, and ten days adds Udaipur or Rajasthan without rushing. Because flights from the USA are long, many couples treat the first day as arrival and rest. Our itinerary guides show both lengths." },
       { q: "Can you quote the whole trip in US dollars?", a: "Yes. Every tour is custom-quoted, and the price is shown in USD on the site and in your quote. The final figure depends on your dates, group size and hotels, and we confirm it on WhatsApp before you pay anything." },
@@ -56,10 +56,10 @@ export const markets: Market[] = [
     image: "delhi-red-fort-1", theme: "indigo", currency: "GBP",
     whatChanges: ["Prices can be shown in pounds from the currency selector.", "Sockets differ from UK Type G: bring an adapter.", VISA, "Delhi is 4.5 to 5.5 hours ahead of the UK depending on the season, so early WhatsApp messages from you reach us in the afternoon."],
     tours: ["golden-triangle-tour-4-days", "delhi-full-day-city-tour", "agra-city-tour"],
-    guides: ["india-war-and-military-history-delhi-agra", "agra-fort-vs-red-fort", "golden-triangle-itinerary", "best-time-to-visit-taj-mahal"],
+    guides: ["india-e-visa", "solo-golden-triangle-private-tour", "india-war-and-military-history-delhi-agra", "golden-triangle-itinerary", "best-time-to-visit-taj-mahal"],
     faqs: [
       { q: "Can you build a Delhi and Agra trip around history?", a: "Yes. A history-led route links the Red Fort, Humayun's Tomb, India Gate and the 1857 sites in Delhi with Agra Fort and the Taj Mahal. Tell us how deep you want to go, and we match you with a Government-licensed guide comfortable with political and military history." },
-      { q: "Do I need a visa for India as a UK passport holder?", a: "Most visitors use the online e-Tourist Visa, but rules and fees change. Apply only on the official government site, and check the current requirements for your passport before you book." },
+      { q: "Do I need a visa for India as a UK passport holder?", a: "Yes. UK passport holders apply online for the e-Tourist Visa: US$25 for 30 days from July to March, US$10 from April to June, and US$484 for five years. Apply only at indianvisaonline.gov.in at least 4 days before you fly, and file the free e-Arrival card within 72 hours before landing." },
     ],
   },
   {
@@ -71,7 +71,7 @@ export const markets: Market[] = [
     image: "agra-fort-1", theme: "studio", guideLanguage: "German", currency: "EUR",
     whatChanges: ["A German-speaking licensed guide is available on request, from ₹6,000 a day (about US$63), subject to availability. Book early in peak season.", "Prices can be shown in euros from the currency selector.", "Sockets are 230V, like at home, but the shape differs: bring an adapter.", VISA],
     tours: ["golden-triangle-tour-4-days", "agra-city-tour", "delhi-full-day-city-tour"],
-    guides: ["india-war-and-military-history-delhi-agra", "agra-fort-vs-red-fort", "fatehpur-sikri-guide", "taj-mahal-tickets"],
+    guides: ["india-e-visa", "private-driver-india-questions-before-you-pay", "india-war-and-military-history-delhi-agra", "taj-mahal-tickets"],
     faqs: [
       { q: "Can I book a German-speaking guide in India?", a: "Yes, subject to availability. We arrange licensed German-speaking guides, who also speak English, and languages other than English start from ₹6,000 a day. German guides are a small pool, so give us your dates as early as you can." },
       { q: "Which sites cover India's war history?", a: "Delhi has the Red Fort and the 1857 sites, India Gate and the National War Memorial, and the Delhi War Cemetery; Agra has Agra Fort, and the Taj Mahal's wartime camouflage is a story in itself. Our war-history guide lays out the route." },
