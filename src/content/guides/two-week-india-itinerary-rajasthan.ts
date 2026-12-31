@@ -1,0 +1,58 @@
+import type { Guide } from "@/content/types";
+
+const guide: Guide = {
+  slug: "two-week-india-itinerary-rajasthan",
+  title: "Two Weeks in India: Delhi, Agra and Rajasthan Itinerary",
+  summary: "A 12-night route: Delhi, the Taj Mahal at sunrise, Jaipur, Jodhpur and Udaipur, with every drive time, where to fly, costs and the swaps that work.",
+  category: "planning",
+  heroImage: "jodhpur-blue-city-1",
+  author: "tajphotos-team",
+  datePublished: "2026-12-31",
+  dateModified: "2026-12-31",
+  keyTakeaways: [
+    "Twelve nights covers Delhi, Agra, Jaipur, Jodhpur and Udaipur at a pace with free evenings, two nights minimum per Rajasthan city.",
+    "Fly into Delhi and home from Udaipur (connecting through Delhi); it saves a full day of backtracking by road.",
+    "The long drives are Jaipur to Jodhpur (about 340 km, 6 hours) and Jodhpur to Udaipur via the Ranakpur temples (about 275 km, 6 hours), both in daylight.",
+    "Put the Taj Mahal sunrise on a morning that is not a Friday, and build the rest of the route around that one fixed point.",
+    "As price anchors, our 6-day Rajasthan circuit is listed from US$365 per person and the 7-day Golden Triangle with Udaipur from US$780; a 12-night combination is quoted individually.",
+  ],
+  body: [
+    { type: "p", text: "Two weeks is the first trip length where North India stops being a race: 12 nights on the ground covers Delhi, the Taj Mahal, Jaipur, Jodhpur and Udaipur with two to three nights in each place and the long drives split by real sights. The shape below is the one we build most often for US and UK travellers; every leg uses the same drive times published on our tour pages." },
+    { type: "h2", text: "The route, night by night" },
+    { type: "table", caption: "Twelve nights, five bases. Drives from our published itineraries.", headers: ["Nights", "Base", "What the days hold", "The leg to get there"], rows: [
+      ["1 to 2", "Delhi", "Land, recover, then Old Delhi and Humayun's Tomb", "Airport pickup, 30 to 60 minutes"],
+      ["3 to 4", "Agra", "Agra Fort and Mehtab Bagh at sunset, then the Taj Mahal at sunrise", "230 to 240 km, 3 to 4 hours, Yamuna Expressway"],
+      ["5 to 7", "Jaipur", "Amber Fort by jeep, City Palace, Jantar Mantar, bazaars at your own pace", "About 240 km, 4 to 6 hours, with the Fatehpur Sikri stop"],
+      ["8 to 9", "Jodhpur", "Mehrangarh Fort and the blue old town", "About 340 km, 6 hours"],
+      ["10 to 12", "Udaipur", "City Palace, Lake Pichola at sunset, one slow day", "About 275 km, 6 hours, via the Ranakpur temples"],
+      ["Day 13", "Fly home", "Udaipur to Delhi, about 80 minutes, then the long-haul", ""],
+    ] },
+    { type: "h2", text: "Why fly home from Udaipur?" },
+    { type: "p", text: "Driving back to Delhi from Udaipur costs a long day and a hotel night and shows you motorway. A morning flight to Delhi connects to the evening long-hauls to the US and Europe, which is why the route runs one way. If your ticket is a fixed Delhi return and the connection timing worries you, add night 13 in Delhi as a buffer rather than compress Udaipur." },
+    { type: "h2", text: "Where does the Taj Mahal fit?" },
+    { type: "p", text: "Night 3 in Agra exists so that you walk in at gate opening, 30 minutes before sunrise, on day 4, the quietest hour the monument has. The Taj Mahal is closed to visitors every Friday, so if day 4 lands on one, shift the whole frame by a day instead of visiting at midday; the [Friday guide](/guides/is-taj-mahal-closed-on-friday) explains the workarounds. Sunset the evening before is from Mehtab Bagh, across the river." },
+    { type: "h2", text: "The swaps that work" },
+    { type: "ul", items: [
+      "**Tigers:** two nights in Ranthambore slot between Agra and Jaipur; take the nights from Jaipur and Udaipur. The [safari guide](/guides/golden-triangle-with-tiger-safari) covers season and booking lead times.",
+      "**Pushkar:** a lunch halt or one night between Jaipur and Jodhpur, breaking the longest drive.",
+      "**Ten days instead of fourteen:** drop Jodhpur, fly Jaipur to Udaipur, and the route becomes our published [7-day tour](/tours/golden-triangle-tour-7-days-with-udaipur) with Delhi padding.",
+      "**Slower still:** drop Jodhpur and keep three unplanned nights; the best two-week trips have an empty evening in every city.",
+    ] },
+    { type: "h2", text: "What does it cost?" },
+    { type: "p", text: "A 12-night private route is quoted for your dates, group and hotel level rather than sold at a flat rate. For anchors: the [6-day Jaipur, Jodhpur and Udaipur circuit](/tours/jaipur-jodhpur-udaipur-tour) is listed from US$365 per person and the 7-day Golden Triangle with Udaipur from US$780, both for two sharing with hotels, car, driver and listed tickets. Flights, visa and daily spending sit on top; US readers can price those lines in the [US cost guide](/guides/india-trip-cost-from-usa), UK readers in the [UK one](/guides/india-trip-cost-from-uk)." },
+    { type: "callout", variant: "tip", title: "When to run this route", text: "October to March. The 6-hour Rajasthan legs are air-conditioned but still legs; in the 40°C months they stop being fun, and the monsoon closes Ranthambore's core zones." },
+    { type: "cta", title: "Turn the frame into your trip", text: "Send dates, group size and hotel level on WhatsApp; the quote comes back with every night and drive written out.", tour: "golden-triangle-tour-7-days-with-udaipur", label: "See the 7-day base tour" },
+  ],
+  faqs: [
+    { q: "Is two weeks enough for a first trip to India?", a: "Yes, for North India done properly: 12 nights covers Delhi, Agra, Jaipur, Jodhpur and Udaipur with two to three nights in each and the drives in daylight. It is the length at which you stop choosing between the Taj Mahal and Rajasthan and do both without a dawn start every day." },
+    { q: "Should I end a two-week India trip in Udaipur or Delhi?", a: "Udaipur, flying home through Delhi, which saves a full backtracking day on the road. The morning Udaipur to Delhi flight takes about 80 minutes and connects to evening long-hauls. Book the domestic leg on the same reservation where possible, or leave a Delhi buffer night if the connection is tight." },
+    { q: "Can I add a tiger safari to a two-week itinerary?", a: "Comfortably. Ranthambore sits between Agra and Jaipur, two nights buy two safaris, and the park runs from 1 October to 30 June. Seats are booked with passport details and sell out in peak weeks, so fix the safari dates before the hotels. Take the nights from Jaipur and Udaipur rather than Agra." },
+    { q: "How much driving is there on a Delhi to Udaipur route?", a: "Four road legs: 3 to 4 hours to Agra, 4 to 6 to Jaipur with the Fatehpur Sikri stop, about 6 to Jodhpur and about 6 to Udaipur via Ranakpur. All run in daylight with the same car and driver, and the two 6-hour days are broken by real stops, not service stations." },
+    { q: "What does a two-week private India trip cost?", a: "Quoted individually, since hotel level moves the number more than anything else. As published anchors for two sharing: US$365 per person for the 6-day Rajasthan circuit and US$780 for the 7-day Golden Triangle with Udaipur, each with hotels, breakfast, car, driver and listed tickets. Add flights, visa and daily spending from the cost guides." },
+  ],
+  relatedTours: ["golden-triangle-tour-7-days-with-udaipur", "jaipur-jodhpur-udaipur-tour", "golden-triangle-tour-6-days-with-ranthambore"],
+  relatedGuides: ["golden-triangle-itinerary", "golden-triangle-with-tiger-safari", "udaipur-in-3-days", "10-day-india-itinerary-for-couples"],
+  keywords: ["two week india itinerary", "2 weeks north india itinerary", "delhi agra rajasthan itinerary", "14 days india first time", "golden triangle and rajasthan route"],
+  sources: [{ title: "Taj Mahal official site (hours and Friday closure)", url: "https://www.tajmahal.gov.in" }, { title: "Rajasthan Tourism", url: "https://www.tourism.rajasthan.gov.in" }],
+};
+export default guide;

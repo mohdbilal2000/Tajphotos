@@ -8,7 +8,7 @@ const guide: Guide = {
   heroImage: "jaipur-hawa-mahal-1",
   author: "tajphotos-team",
   datePublished: "2026-11-27",
-  dateModified: "2026-11-27",
+  dateModified: "2026-12-31",
   keyTakeaways: [
     "Couples travel the Delhi–Agra–Jaipur circuit routinely; the Taj Mahal alone drew 6.9 million visitors in FY2024–25, and the realistic problems are scams and overcharging, not violent crime.",
     "Check the current U.S. State Department advisory at travel.state.gov before you book. Conditions change, and no operator can promise otherwise.",
@@ -39,6 +39,9 @@ const guide: Guide = {
     { type: "callout", variant: "info", title: "Two five-minute precautions", text: "Before you fly, check the current India advisory at travel.state.gov, and US citizens can enrol in the free Smart Traveler Enrollment Program (STEP) so the embassy can reach you in an emergency. Both take minutes and cost nothing." },
     { type: "h2", text: "What about public affection and local norms?" },
     { type: "p", text: "India is socially conservative in public: holding hands draws no attention in tourist areas, but kissing and embracing in public are frowned upon, especially at religious sites. Save it for the rooftop restaurant. Hotels that host international guests routinely accommodate unmarried couples; every foreign guest completes a passport registration form at check-in, which is routine, not scrutiny. For honeymooners the practical conclusion is simple: plan the romance into private settings (a lake-view room in Udaipur, a sunrise with a photographer at the Taj Mahal) as our [honeymoon itinerary](/guides/india-honeymoon-golden-triangle-itinerary) does, and let the monuments be monuments." },
+    { type: "h2", text: "What about women travelling solo or ahead of a partner?" },
+    { type: "p", text: "The pattern from our guests and from public traveller reports is consistent: the wearing parts are staring, photo requests and persistent selling, not violence, and they shrink with pre-arranged transport, modest dress and flat refusals delivered once. A private car with a named driver removes the stations and street negotiations where most friction lives. The [solo trip guide](/guides/solo-golden-triangle-private-tour) covers rates, habits and what we send home before you fly." },
+    { type: "p", text: "Whichever passport you carry, read your own government's current page before booking: the [US State Department](https://travel.state.gov/en/international-travel/travel-advisories/destination.ind.html), the [UK FCDO](https://www.gov.uk/foreign-travel-advice/india) or Germany's [Auswärtiges Amt](https://www.auswaertiges-amt.de/de/service/laender/indien-node/indienreiseinformationen/205998). All three warn about specific border regions this route never enters, and insurers can refuse claims from areas under a warning." },
     { type: "cta", title: "Travel with people who are accountable", text: "Private car, professional driver, Government-licensed guides, daylight transfers and the whole plan in writing before you pay. That is the safety system that works.", tour: "golden-triangle-tour-4-days", label: "See the 4-day private tour" },
   ],
   faqs: [

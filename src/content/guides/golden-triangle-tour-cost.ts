@@ -8,11 +8,12 @@ const guide: Guide = {
   heroImage: "india-private-car-1",
   author: "tajphotos-team",
   datePublished: "2026-09-03",
-  dateModified: "2026-09-03",
+  dateModified: "2026-12-31",
   keyTakeaways: ["Budget Golden Triangle trips run $35-70 per person per day; mid-range $80-150; luxury $180-400 and up.", "Taj Mahal entry for foreigners is ₹1,300 total (₹1,100 gate ticket plus ₹200 mausoleum fee), about $16.", "A private AC car with driver for the Delhi-Agra-Jaipur circuit costs roughly $35-55 per day depending on vehicle class.", "The Gatimaan Express covers Delhi-Agra in 1 hour 40 minutes, versus 3-4 hours by road on the Yamuna Expressway.", "Local English-speaking guides typically charge $25-40 per site or per day, on top of the base tour price."],
   body: [
     { type: "h2", text: "How much does a Golden Triangle tour cost per day?" },
     { type: "p", text: "A Golden Triangle tour (Delhi-Agra-Jaipur) costs $35-70 per person per day on a budget trip, $80-150 per day mid-range, and $180-400 or more per day at a luxury level. These figures cover accommodation, private transport, a driver, and entry tickets, but exclude international flights and the e-Visa fee." },
+    { type: "p", text: "For UK and European readers, those bands convert to roughly £26 to 52, £59 to 111 and £133 to 296+ per day, or €30 to 60, €69 to 129 and €155 to 344+, at the indicative rates this site uses (December 2026). The [UK cost guide](/guides/india-trip-cost-from-uk) builds a full week in pounds, flights included." },
     { type: "p", text: "The gap between bands comes from four variables: hotel star category, the type of car and whether it is shared or private, whether a professional guide accompanies you, and how many paid monuments you add beyond the Taj Mahal. Two travellers on the same itinerary can pay double or triple the price of each other depending on these choices alone." },
     { type: "table", headers: ["Band", "Per-day cost (USD, per person)", "Hotel category", "Vehicle"], rows: [["Budget", "$35-70", "2-star or budget guesthouse", "Shared coach or economy sedan"], ["Mid-range", "$80-150", "3-4 star hotel", "Private AC sedan or SUV with driver"], ["Luxury", "$180-400+", "5-star or heritage property", "Private luxury SUV/sedan, priority entry"]] },
     { type: "h2", text: "What drives the price of a Golden Triangle tour?" },

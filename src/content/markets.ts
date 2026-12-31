@@ -39,7 +39,7 @@ export const markets: Market[] = [
     eyebrow: "Planning from the USA", heading: "A first India trip, planned like a honeymoon",
     lead: "For couples on a first trip to India, often with ten days or fewer, we build the route around the Taj Mahal at sunrise, add Rajasthan's palaces if you want them, and quote everything in dollars with the costs spelled out.",
     image: "taj-mahal-sunrise-1", theme: "sandstone", currency: "USD",
-    whatChanges: ["Prices are shown in USD by default.", "Sockets are 230V Type C, D and M: bring an adapter, and leave single-voltage 110V appliances at home.", VISA, "Our reply window on WhatsApp (7 AM to 11 PM IST) overlaps the US morning and evening, so you can plan after work."],
+    whatChanges: ["Prices are shown in USD by default.", "Nonstops to Delhi fly from New York JFK, Newark and San Francisco as of late 2026; most land between late evening and 3 AM, and your driver waits whatever the delay.", "Sockets are 230V Type C, D and M: bring an adapter, and leave single-voltage 110V appliances at home.", VISA, "Our reply window on WhatsApp (7 AM to 11 PM IST) overlaps the US morning and evening, so you can plan after work."],
     tours: ["golden-triangle-tour-7-days-with-udaipur", "taj-mahal-sunrise-luxury-tour-from-delhi", "taj-mahal-pre-wedding-photoshoot"],
     guides: ["flights-to-india-from-usa", "india-e-visa", "india-honeymoon-golden-triangle-itinerary", "india-trip-cost-from-usa", "india-travel-checklist-for-americans", "private-vs-group-golden-triangle-tour"],
     faqs: [
@@ -54,9 +54,9 @@ export const markets: Market[] = [
     eyebrow: "Planning from the UK", heading: "Mughal India and the Raj, with a guide who knows both",
     lead: "For travellers from the UK, India's history is in part a shared one. We shape Delhi and Agra around the Mughal fortresses, Lutyens' Delhi and the 1857 uprising, led by a Government-licensed guide who is happy to go deep.",
     image: "delhi-red-fort-1", theme: "indigo", currency: "GBP",
-    whatChanges: ["Prices can be shown in pounds from the currency selector.", "Sockets differ from UK Type G: bring an adapter.", VISA, "Delhi is 4.5 to 5.5 hours ahead of the UK depending on the season, so early WhatsApp messages from you reach us in the afternoon."],
+    whatChanges: ["Prices can be shown in pounds from the currency selector.", "Sockets differ from UK Type G: bring an adapter (voltage matches, so no converter).", VISA, "The five-year e-Tourist Visa costs US$484 for UK passports, so most visitors take the 30-day version.", "Delhi is 4.5 to 5.5 hours ahead of the UK depending on the season, so early WhatsApp messages from you reach us in the afternoon."],
     tours: ["golden-triangle-tour-4-days", "delhi-full-day-city-tour", "agra-city-tour"],
-    guides: ["india-trip-cost-from-uk", "india-e-visa", "india-war-and-military-history-delhi-agra", "solo-golden-triangle-private-tour", "golden-triangle-itinerary"],
+    guides: ["india-trip-cost-from-uk", "india-travel-checklist-for-uk-travellers", "india-e-visa", "india-war-and-military-history-delhi-agra", "solo-golden-triangle-private-tour"],
     faqs: [
       { q: "Can you build a Delhi and Agra trip around history?", a: "Yes. A history-led route links the Red Fort, Humayun's Tomb, India Gate and the 1857 sites in Delhi with Agra Fort and the Taj Mahal. Tell us how deep you want to go, and we match you with a Government-licensed guide comfortable with political and military history." },
       { q: "Do I need a visa for India as a UK passport holder?", a: "Yes. UK passport holders apply online for the e-Tourist Visa: US$25 for 30 days from July to March, US$10 from April to June, and US$484 for five years. Apply only at indianvisaonline.gov.in at least 4 days before you fly, and file the free e-Arrival card within 72 hours before landing." },

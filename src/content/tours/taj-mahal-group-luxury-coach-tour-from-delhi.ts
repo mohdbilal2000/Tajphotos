@@ -94,7 +94,7 @@ const tour: Tour = {
     "taj-mahal-guided-tour-with-photographer",
     "same-day-taj-mahal-tour-by-car"
   ],
-  "relatedGuides": [
+  "relatedGuides": ["private-vs-group-golden-triangle-tour", 
     "delhi-to-agra",
     "golden-triangle-with-kids",
     "taj-mahal-tickets"

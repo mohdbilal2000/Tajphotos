@@ -51,7 +51,7 @@ const guide: Guide = {
     { q: "What should you book first for a 10-day India trip?", a: "In order: international flights, the e-Visa at indianvisaonline.gov.in (from $25, allow 4–7 days), hotels or a tour for October–March dates, the Jaipur–Udaipur flight, and Taj Mahal tickets at asi.payumoney.com once your Agra morning is fixed and is not a Friday. A sunrise photographer, if you want one, books out earliest in peak season." },
   ],
   relatedTours: ["golden-triangle-tour-7-days-with-udaipur", "golden-triangle-tour-4-days", "udaipur-city-tour"],
-  relatedGuides: ["india-honeymoon-golden-triangle-itinerary", "best-time-for-honeymoon-in-india", "udaipur-in-3-days", "india-trip-cost-from-usa", "golden-triangle-itinerary"],
+  relatedGuides: ["two-week-india-itinerary-rajasthan", "india-honeymoon-golden-triangle-itinerary", "best-time-for-honeymoon-in-india", "udaipur-in-3-days", "india-trip-cost-from-usa", "golden-triangle-itinerary"],
   keywords: ["10 day India itinerary for couples", "10 days in India", "India itinerary Golden Triangle Udaipur", "two week India trip", "romantic India itinerary 10 days", "Golden Triangle with Udaipur itinerary", "India trip for couples", "where to slow down in India"],
   sources: [
     { title: "Archaeological Survey of India – Taj Mahal official site", url: "https://www.tajmahal.gov.in" },

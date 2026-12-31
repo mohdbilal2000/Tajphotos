@@ -51,7 +51,7 @@ const guide: Guide = {
     { q: "Should I carry cash or cards in India?", a: "Both. Cards work at hotels and bigger restaurants, and a card without foreign-exchange fees saves a few percent. Draw rupees from a bank ATM at the airport and keep small notes for tips, small shops and entry counters. Tips are handed over in rupees, not pounds." },
   ],
   relatedTours: ["golden-triangle-tour-4-days", "golden-triangle-tour-7-days-with-udaipur"],
-  relatedGuides: ["golden-triangle-tour-cost", "india-e-visa", "tipping-in-india-guide", "private-vs-group-golden-triangle-tour"],
+  relatedGuides: ["india-travel-checklist-for-uk-travellers", "golden-triangle-tour-cost", "india-e-visa", "private-vs-group-golden-triangle-tour"],
   keywords: ["india trip cost from uk", "golden triangle tour cost uk", "india holiday cost per person uk", "london to delhi flight cost", "india spending money per day"],
   sources: [{ title: "India e-Tourist Visa fee list (Government of India)", url: "https://indianvisaonline.gov.in/evisa/images/Etourist_fee_final.pdf" }, { title: "Kayak London to Delhi route data", url: "https://www.kayak.co.uk/flight-routes/LON/DEL" }, { title: "Taj Mahal official site", url: "https://www.tajmahal.gov.in" }],
 };
